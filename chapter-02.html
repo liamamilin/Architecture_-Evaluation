@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>8&nbsp; Chapter 2 — The Evaluation Stack – Architecture_Evaluation</title>
+<title>8&nbsp; The Evaluation Stack – Architecture Evaluation</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -39,10 +39,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-234501a227967ac462f24af7be37efa8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -70,11 +74,174 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -83,7 +250,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-01.html">Part I — Evaluation Foundations: What Are We Measuring?</a></li><li class="breadcrumb-item"><a href="./chapter-02.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 2 — The Evaluation Stack</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-01.html">Part I — Evaluation Foundations: What Are We Measuring?</a></li><li class="breadcrumb-item"><a href="./chapter-02.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Evaluation Stack</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -100,7 +267,10 @@ ul.task-list li input[type="checkbox"] {
       <a href="./index.html" class="sidebar-logo-link">
       </a>
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">Architecture_Evaluation</a> 
+      <a href="./">Architecture Evaluation</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -123,33 +293,40 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
-      <span class="sidebar-item-text sidebar-link text-start">
- <span class="menu-text">front-matter</span></span>
-  </li>
-        <li class="sidebar-item">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">front-matter</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Preface.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Why Evaluation Is the Missing Science</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./ReaderContract.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Reader Contract</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Notation.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Notation</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./EvaluationasanEngineering_Artifact.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Evaluation as an Engineering Artifact</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
@@ -162,19 +339,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 1 — Evaluation Targets: Blueprint, Views, and Systems</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Evaluation Targets: Blueprint, Views, and Systems</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-02.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 2 — The Evaluation Stack</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Evaluation Stack</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-03.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 3 — Tradeoffs as First-Class Objects</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Tradeoffs as First-Class Objects</span></span></a>
   </div>
 </li>
       </ul>
@@ -191,43 +368,43 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-04.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 4 — Kernel Completeness &amp; Integrity Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Kernel Completeness &amp; Integrity Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-05.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 5 — Consistency Metrics (Cross-Slot Alignment)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Consistency Metrics (Cross-Slot Alignment)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-06.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 6 — Modularity &amp; Coupling Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Modularity &amp; Coupling Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-07.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 7 — Interface &amp; Contract Quality Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Interface &amp; Contract Quality Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-08.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 8 — Data Ownership &amp; Consistency Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Data Ownership &amp; Consistency Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-09.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 9 — Workflow &amp; Control-Plane Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Workflow &amp; Control-Plane Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-10.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 10 — Constraint &amp; SLO Fitness Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Constraint &amp; SLO Fitness Metrics</span></span></a>
   </div>
 </li>
       </ul>
@@ -244,13 +421,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-11.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 11 — Requirements Quality Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Requirements Quality Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-12.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 12 — Acceptance &amp; Verification Design</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Acceptance &amp; Verification Design</span></span></a>
   </div>
 </li>
       </ul>
@@ -267,13 +444,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 13 — Failure Modes &amp; Resilience Scoring</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Failure Modes &amp; Resilience Scoring</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-14.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Chapter 14 — Security &amp; Trust Boundaries</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Security &amp; Trust Boundaries</span></span></a>
   </div>
 </li>
       </ul>
@@ -290,19 +467,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-15.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Chapter 15 — The Evaluation Workflow</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">The Evaluation Workflow</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-16.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Chapter 16 — Human-in-the-Loop Review &amp; Calibration</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Human-in-the-Loop Review &amp; Calibration</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-17.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Chapter 17 — Levels and Gates: AQL v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Levels and Gates: AQL v0.1</span></span></a>
   </div>
 </li>
       </ul>
@@ -319,13 +496,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-18.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Chapter 18 — Evaluation Case Studies</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Evaluation Case Studies</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-19.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Chapter 19 — Building an Evaluation Benchmark Set</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Building an Evaluation Benchmark Set</span></span></a>
   </div>
 </li>
       </ul>
@@ -342,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-20.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Chapter 20 — Architecture Evaluation Spec v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Architecture Evaluation Spec v0.1</span></span></a>
   </div>
 </li>
       </ul>
@@ -359,57 +536,51 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-a.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Appendix A — Metrics Catalog v0.1 (YAML)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Metrics Catalog v0.1 (YAML)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-b.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Appendix B — Scoring &amp; Weighting Spec v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Scoring &amp; Weighting Spec v0.1</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-c.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Appendix C — Gate Rules v0.1 (Hard vs Soft Gates)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Gate Rules v0.1 (Hard vs Soft Gates)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-d.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix D — Evaluation Report Schema (Machine + Human)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Evaluation Report Schema (Machine + Human)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-e.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix E — AQL Score Sheet &amp; Evaluation Templates v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">AQL Score Sheet &amp; Evaluation Templates v0.1</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-f.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix F — Smell Catalog v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Smell Catalog v0.1</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-g.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix G — Comprehensive Evaluation Reports v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Comprehensive Evaluation Reports v0.1</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./intro.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="./summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -428,42 +599,35 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#static-evaluation-structural-integrity" id="toc-static-evaluation-structural-integrity" class="nav-link active" data-scroll-target="#static-evaluation-structural-integrity"><span class="header-section-number">9</span> 2.1 Static Evaluation: Structural Integrity</a>
-  <ul class="collapse">
-  <li><a href="#structural-completeness" id="toc-structural-completeness" class="nav-link" data-scroll-target="#structural-completeness"><span class="header-section-number">9.1</span> Structural Completeness</a></li>
-  <li><a href="#structural-consistency" id="toc-structural-consistency" class="nav-link" data-scroll-target="#structural-consistency"><span class="header-section-number">9.2</span> Structural Consistency</a></li>
-  <li><a href="#coupling-analysis" id="toc-coupling-analysis" class="nav-link" data-scroll-target="#coupling-analysis"><span class="header-section-number">9.3</span> Coupling Analysis</a></li>
-  <li><a href="#boundary-clarity" id="toc-boundary-clarity" class="nav-link" data-scroll-target="#boundary-clarity"><span class="header-section-number">9.4</span> Boundary Clarity</a></li>
-  </ul></li>
-  <li><a href="#semantic-evaluation-meaning-and-authority" id="toc-semantic-evaluation-meaning-and-authority" class="nav-link" data-scroll-target="#semantic-evaluation-meaning-and-authority"><span class="header-section-number">10</span> 2.2 Semantic Evaluation: Meaning and Authority</a>
-  <ul class="collapse">
-  <li><a href="#ownership" id="toc-ownership" class="nav-link" data-scroll-target="#ownership"><span class="header-section-number">10.1</span> Ownership</a></li>
-  <li><a href="#control" id="toc-control" class="nav-link" data-scroll-target="#control"><span class="header-section-number">10.2</span> Control</a></li>
-  <li><a href="#contracts" id="toc-contracts" class="nav-link" data-scroll-target="#contracts"><span class="header-section-number">10.3</span> Contracts</a></li>
-  <li><a href="#constraints" id="toc-constraints" class="nav-link" data-scroll-target="#constraints"><span class="header-section-number">10.4</span> Constraints</a></li>
-  </ul></li>
-  <li><a href="#risk-evaluation-failure-and-trust" id="toc-risk-evaluation-failure-and-trust" class="nav-link" data-scroll-target="#risk-evaluation-failure-and-trust"><span class="header-section-number">11</span> 2.3 Risk Evaluation: Failure and Trust</a>
-  <ul class="collapse">
-  <li><a href="#failure-modes" id="toc-failure-modes" class="nav-link" data-scroll-target="#failure-modes"><span class="header-section-number">11.1</span> Failure Modes</a></li>
-  <li><a href="#trust-boundaries" id="toc-trust-boundaries" class="nav-link" data-scroll-target="#trust-boundaries"><span class="header-section-number">11.2</span> Trust Boundaries</a></li>
-  <li><a href="#blast-radius" id="toc-blast-radius" class="nav-link" data-scroll-target="#blast-radius"><span class="header-section-number">11.3</span> Blast Radius</a></li>
-  </ul></li>
-  <li><a href="#operational-evaluation-system-manageability" id="toc-operational-evaluation-system-manageability" class="nav-link" data-scroll-target="#operational-evaluation-system-manageability"><span class="header-section-number">12</span> 2.4 Operational Evaluation: System Manageability</a>
-  <ul class="collapse">
-  <li><a href="#testability" id="toc-testability" class="nav-link" data-scroll-target="#testability"><span class="header-section-number">12.1</span> Testability</a></li>
-  <li><a href="#observability" id="toc-observability" class="nav-link" data-scroll-target="#observability"><span class="header-section-number">12.2</span> Observability</a></li>
-  <li><a href="#evolvability" id="toc-evolvability" class="nav-link" data-scroll-target="#evolvability"><span class="header-section-number">12.3</span> Evolvability</a></li>
-  </ul></li>
-  <li><a href="#conclusion-evaluation-as-a-structured-process" id="toc-conclusion-evaluation-as-a-structured-process" class="nav-link" data-scroll-target="#conclusion-evaluation-as-a-structured-process"><span class="header-section-number">13</span> 2.5 Conclusion: Evaluation as a Structured Process</a></li>
+  <li><a href="#static-evaluation-structural-integrity" id="toc-static-evaluation-structural-integrity" class="nav-link active" data-scroll-target="#static-evaluation-structural-integrity"><span class="header-section-number">8.1</span> Static Evaluation: Structural Integrity</a></li>
+  <li><a href="#structural-completeness" id="toc-structural-completeness" class="nav-link" data-scroll-target="#structural-completeness"><span class="header-section-number">8.2</span> Structural Completeness</a></li>
+  <li><a href="#structural-consistency" id="toc-structural-consistency" class="nav-link" data-scroll-target="#structural-consistency"><span class="header-section-number">8.3</span> Structural Consistency</a></li>
+  <li><a href="#coupling-analysis" id="toc-coupling-analysis" class="nav-link" data-scroll-target="#coupling-analysis"><span class="header-section-number">8.4</span> Coupling Analysis</a></li>
+  <li><a href="#boundary-clarity" id="toc-boundary-clarity" class="nav-link" data-scroll-target="#boundary-clarity"><span class="header-section-number">8.5</span> Boundary Clarity</a></li>
+  <li><a href="#semantic-evaluation-meaning-and-authority" id="toc-semantic-evaluation-meaning-and-authority" class="nav-link" data-scroll-target="#semantic-evaluation-meaning-and-authority"><span class="header-section-number">8.6</span> Semantic Evaluation: Meaning and Authority</a></li>
+  <li><a href="#ownership" id="toc-ownership" class="nav-link" data-scroll-target="#ownership"><span class="header-section-number">8.7</span> Ownership</a></li>
+  <li><a href="#control" id="toc-control" class="nav-link" data-scroll-target="#control"><span class="header-section-number">8.8</span> Control</a></li>
+  <li><a href="#contracts" id="toc-contracts" class="nav-link" data-scroll-target="#contracts"><span class="header-section-number">8.9</span> Contracts</a></li>
+  <li><a href="#constraints" id="toc-constraints" class="nav-link" data-scroll-target="#constraints"><span class="header-section-number">8.10</span> Constraints</a></li>
+  <li><a href="#risk-evaluation-failure-and-trust" id="toc-risk-evaluation-failure-and-trust" class="nav-link" data-scroll-target="#risk-evaluation-failure-and-trust"><span class="header-section-number">8.11</span> Risk Evaluation: Failure and Trust</a></li>
+  <li><a href="#failure-modes" id="toc-failure-modes" class="nav-link" data-scroll-target="#failure-modes"><span class="header-section-number">8.12</span> Failure Modes</a></li>
+  <li><a href="#trust-boundaries" id="toc-trust-boundaries" class="nav-link" data-scroll-target="#trust-boundaries"><span class="header-section-number">8.13</span> Trust Boundaries</a></li>
+  <li><a href="#blast-radius" id="toc-blast-radius" class="nav-link" data-scroll-target="#blast-radius"><span class="header-section-number">8.14</span> Blast Radius</a></li>
+  <li><a href="#operational-evaluation-system-manageability" id="toc-operational-evaluation-system-manageability" class="nav-link" data-scroll-target="#operational-evaluation-system-manageability"><span class="header-section-number">8.15</span> Operational Evaluation: System Manageability</a></li>
+  <li><a href="#testability" id="toc-testability" class="nav-link" data-scroll-target="#testability"><span class="header-section-number">8.16</span> Testability</a></li>
+  <li><a href="#observability" id="toc-observability" class="nav-link" data-scroll-target="#observability"><span class="header-section-number">8.17</span> Observability</a></li>
+  <li><a href="#evolvability" id="toc-evolvability" class="nav-link" data-scroll-target="#evolvability"><span class="header-section-number">8.18</span> Evolvability</a></li>
+  <li><a href="#conclusion-evaluation-as-a-structured-process" id="toc-conclusion-evaluation-as-a-structured-process" class="nav-link" data-scroll-target="#conclusion-evaluation-as-a-structured-process"><span class="header-section-number">8.19</span> Conclusion: Evaluation as a Structured Process</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-01.html">Part I — Evaluation Foundations: What Are We Measuring?</a></li><li class="breadcrumb-item"><a href="./chapter-02.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 2 — The Evaluation Stack</span></a></li></ol></nav>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-01.html">Part I — Evaluation Foundations: What Are We Measuring?</a></li><li class="breadcrumb-item"><a href="./chapter-02.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Evaluation Stack</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 2 — The Evaluation Stack</span></h1>
+<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Evaluation Stack</span></h1>
 </div>
 
 
@@ -508,8 +672,8 @@ Interpretation rules</p>
 Evidence coverage</p>
 <p>Together these layers form the <strong>Evaluation Stack</strong>.</p>
 <hr>
-<section id="static-evaluation-structural-integrity" class="level1" data-number="9">
-<h1 data-number="9"><span class="header-section-number">9</span> 2.1 Static Evaluation: Structural Integrity</h1>
+<section id="static-evaluation-structural-integrity" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="static-evaluation-structural-integrity"><span class="header-section-number">8.1</span> Static Evaluation: Structural Integrity</h2>
 <p>Static evaluation examines the <strong>structural properties</strong> of the architecture.</p>
 <p>This layer operates directly on the blueprint representation without interpreting runtime behavior or operational dynamics.</p>
 <p>The goal is to determine whether the system structure is <strong>well-formed and internally coherent</strong>.</p>
@@ -530,8 +694,9 @@ Dependency graph properties</p>
 <p>Structural completeness</p>
 <p>Static evaluation focuses on four core structural properties.</p>
 <hr>
-<section id="structural-completeness" class="level2" data-number="9.1">
-<h2 data-number="9.1" class="anchored" data-anchor-id="structural-completeness"><span class="header-section-number">9.1</span> Structural Completeness</h2>
+</section>
+<section id="structural-completeness" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="structural-completeness"><span class="header-section-number">8.2</span> Structural Completeness</h2>
 <p>Completeness measures whether the blueprint provides the required architectural elements.</p>
 <p>A structurally incomplete architecture cannot be reliably evaluated or implemented.</p>
 <p>Typical completeness checks include:</p>
@@ -545,8 +710,8 @@ Dependency graph properties</p>
 <p>Is the architecture sufficiently described to be analyzed?</p>
 <hr>
 </section>
-<section id="structural-consistency" class="level2" data-number="9.2">
-<h2 data-number="9.2" class="anchored" data-anchor-id="structural-consistency"><span class="header-section-number">9.2</span> Structural Consistency</h2>
+<section id="structural-consistency" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="structural-consistency"><span class="header-section-number">8.3</span> Structural Consistency</h2>
 <p>Consistency evaluates whether different parts of the architecture contradict one another.</p>
 <p>Examples of inconsistency include:</p>
 <ul>
@@ -568,8 +733,8 @@ Cross-reference fields</p>
 ↔︎ Data</p>
 <hr>
 </section>
-<section id="coupling-analysis" class="level2" data-number="9.3">
-<h2 data-number="9.3" class="anchored" data-anchor-id="coupling-analysis"><span class="header-section-number">9.3</span> Coupling Analysis</h2>
+<section id="coupling-analysis" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="coupling-analysis"><span class="header-section-number">8.4</span> Coupling Analysis</h2>
 <p>Coupling measures the strength and distribution of dependencies between system components.</p>
 <p>High coupling often indicates fragile architectures in which small changes propagate widely.</p>
 <p>Coupling analysis typically examines:</p>
@@ -590,8 +755,8 @@ Measure dependency density</p>
 → Component B</p>
 <hr>
 </section>
-<section id="boundary-clarity" class="level2" data-number="9.4">
-<h2 data-number="9.4" class="anchored" data-anchor-id="boundary-clarity"><span class="header-section-number">9.4</span> Boundary Clarity</h2>
+<section id="boundary-clarity" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="boundary-clarity"><span class="header-section-number">8.5</span> Boundary Clarity</h2>
 <p>Boundaries define the separation of responsibilities between system components.</p>
 <p>Unclear boundaries lead to architectural ambiguity.</p>
 <p>Boundary clarity evaluation examines whether components have:</p>
@@ -613,9 +778,8 @@ Inspect responsibility declarations</p>
 <p>Static evaluation therefore ensures that the architecture has a <strong>stable structural foundation</strong>.</p>
 <hr>
 </section>
-</section>
-<section id="semantic-evaluation-meaning-and-authority" class="level1" data-number="10">
-<h1 data-number="10"><span class="header-section-number">10</span> 2.2 Semantic Evaluation: Meaning and Authority</h1>
+<section id="semantic-evaluation-meaning-and-authority" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="semantic-evaluation-meaning-and-authority"><span class="header-section-number">8.6</span> Semantic Evaluation: Meaning and Authority</h2>
 <p>Static structure alone does not guarantee architectural correctness.</p>
 <p>An architecture may be structurally valid while still containing semantic problems.</p>
 <p>Semantic evaluation examines the <strong>meaning of architectural relationships</strong>.</p>
@@ -637,8 +801,9 @@ Constraint declarations</p>
 <p>Semantic coherence</p>
 <p>Semantic evaluation focuses on four major dimensions.</p>
 <hr>
-<section id="ownership" class="level2" data-number="10.1">
-<h2 data-number="10.1" class="anchored" data-anchor-id="ownership"><span class="header-section-number">10.1</span> Ownership</h2>
+</section>
+<section id="ownership" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="ownership"><span class="header-section-number">8.7</span> Ownership</h2>
 <p>Ownership defines which component is responsible for a given resource or function.</p>
 <p>Examples include:</p>
 <ul>
@@ -660,8 +825,8 @@ Verify ownership declarations</p>
 <p>Ownership clarity is critical for <strong>consistency and accountability</strong>.</p>
 <hr>
 </section>
-<section id="control" class="level2" data-number="10.2">
-<h2 data-number="10.2" class="anchored" data-anchor-id="control"><span class="header-section-number">10.2</span> Control</h2>
+<section id="control" class="level2" data-number="8.8">
+<h2 data-number="8.8" class="anchored" data-anchor-id="control"><span class="header-section-number">8.8</span> Control</h2>
 <p>Control refers to which components orchestrate system workflows.</p>
 <p>Architectures typically contain control planes responsible for:</p>
 <ul>
@@ -678,8 +843,8 @@ Centralized, fragmented</p>
 Analyze orchestration structures</p>
 <hr>
 </section>
-<section id="contracts" class="level2" data-number="10.3">
-<h2 data-number="10.3" class="anchored" data-anchor-id="contracts"><span class="header-section-number">10.3</span> Contracts</h2>
+<section id="contracts" class="level2" data-number="8.9">
+<h2 data-number="8.9" class="anchored" data-anchor-id="contracts"><span class="header-section-number">8.9</span> Contracts</h2>
 <p>Contracts define the expected behavior between interacting components.</p>
 <p>Contracts typically include:</p>
 <ul>
@@ -703,8 +868,8 @@ Inspect interface definitions</p>
 <p>Contracts ensure that interactions between components remain predictable.</p>
 <hr>
 </section>
-<section id="constraints" class="level2" data-number="10.4">
-<h2 data-number="10.4" class="anchored" data-anchor-id="constraints"><span class="header-section-number">10.4</span> Constraints</h2>
+<section id="constraints" class="level2" data-number="8.10">
+<h2 data-number="8.10" class="anchored" data-anchor-id="constraints"><span class="header-section-number">8.10</span> Constraints</h2>
 <p>Constraints define the boundaries within which the architecture must operate.</p>
 <p>Constraints may represent:</p>
 <ul>
@@ -723,9 +888,8 @@ Compare architecture with constraints</p>
 <p>Semantic evaluation therefore verifies that the architecture <strong>means what it claims to mean</strong>.</p>
 <hr>
 </section>
-</section>
-<section id="risk-evaluation-failure-and-trust" class="level1" data-number="11">
-<h1 data-number="11"><span class="header-section-number">11</span> 2.3 Risk Evaluation: Failure and Trust</h1>
+<section id="risk-evaluation-failure-and-trust" class="level2" data-number="8.11">
+<h2 data-number="8.11" class="anchored" data-anchor-id="risk-evaluation-failure-and-trust"><span class="header-section-number">8.11</span> Risk Evaluation: Failure and Trust</h2>
 <p>Even a structurally sound and semantically consistent architecture may still expose systemic risks.</p>
 <p>Risk evaluation analyzes how the architecture behaves under failure conditions and trust violations.</p>
 <p>Objects<br>
@@ -745,8 +909,9 @@ Impact scope</p>
 <p>Isolation mechanisms</p>
 <p>Risk evaluation focuses on three key aspects.</p>
 <hr>
-<section id="failure-modes" class="level2" data-number="11.1">
-<h2 data-number="11.1" class="anchored" data-anchor-id="failure-modes"><span class="header-section-number">11.1</span> Failure Modes</h2>
+</section>
+<section id="failure-modes" class="level2" data-number="8.12">
+<h2 data-number="8.12" class="anchored" data-anchor-id="failure-modes"><span class="header-section-number">8.12</span> Failure Modes</h2>
 <p>Failure mode analysis examines how individual components can fail.</p>
 <p>Typical failure sources include:</p>
 <ul>
@@ -770,8 +935,8 @@ Handled, unhandled</p>
 Identify failure handling mechanisms</p>
 <hr>
 </section>
-<section id="trust-boundaries" class="level2" data-number="11.2">
-<h2 data-number="11.2" class="anchored" data-anchor-id="trust-boundaries"><span class="header-section-number">11.2</span> Trust Boundaries</h2>
+<section id="trust-boundaries" class="level2" data-number="8.13">
+<h2 data-number="8.13" class="anchored" data-anchor-id="trust-boundaries"><span class="header-section-number">8.13</span> Trust Boundaries</h2>
 <p>Trust boundaries separate system components with different levels of authority or reliability.</p>
 <p>Examples include:</p>
 <ul>
@@ -788,8 +953,8 @@ Protected, exposed</p>
 Map request flows across boundaries</p>
 <hr>
 </section>
-<section id="blast-radius" class="level2" data-number="11.3">
-<h2 data-number="11.3" class="anchored" data-anchor-id="blast-radius"><span class="header-section-number">11.3</span> Blast Radius</h2>
+<section id="blast-radius" class="level2" data-number="8.14">
+<h2 data-number="8.14" class="anchored" data-anchor-id="blast-radius"><span class="header-section-number">8.14</span> Blast Radius</h2>
 <p>Blast radius measures the potential impact of component failures.</p>
 <p>In tightly coupled systems, a single failure may cascade across the entire architecture.</p>
 <p>Evaluation estimates how widely failures can propagate through:</p>
@@ -807,9 +972,8 @@ Simulate failure propagation paths</p>
 <p>Risk evaluation therefore measures <strong>structural resilience</strong>.</p>
 <hr>
 </section>
-</section>
-<section id="operational-evaluation-system-manageability" class="level1" data-number="12">
-<h1 data-number="12"><span class="header-section-number">12</span> 2.4 Operational Evaluation: System Manageability</h1>
+<section id="operational-evaluation-system-manageability" class="level2" data-number="8.15">
+<h2 data-number="8.15" class="anchored" data-anchor-id="operational-evaluation-system-manageability"><span class="header-section-number">8.15</span> Operational Evaluation: System Manageability</h2>
 <p>Architectures must ultimately operate within real environments.</p>
 <p>Operational evaluation analyzes whether the architecture supports <strong>practical system operation</strong>.</p>
 <p>Objects<br>
@@ -829,8 +993,9 @@ Testing hooks</p>
 <p>Operational feasibility</p>
 <p>Three properties are particularly important.</p>
 <hr>
-<section id="testability" class="level2" data-number="12.1">
-<h2 data-number="12.1" class="anchored" data-anchor-id="testability"><span class="header-section-number">12.1</span> Testability</h2>
+</section>
+<section id="testability" class="level2" data-number="8.16">
+<h2 data-number="8.16" class="anchored" data-anchor-id="testability"><span class="header-section-number">8.16</span> Testability</h2>
 <p>Testability measures whether system behavior can be verified through tests.</p>
 <p>Architectures should support:</p>
 <ul>
@@ -846,8 +1011,8 @@ Testable, opaque</p>
 Analyze testing hooks</p>
 <hr>
 </section>
-<section id="observability" class="level2" data-number="12.2">
-<h2 data-number="12.2" class="anchored" data-anchor-id="observability"><span class="header-section-number">12.2</span> Observability</h2>
+<section id="observability" class="level2" data-number="8.17">
+<h2 data-number="8.17" class="anchored" data-anchor-id="observability"><span class="header-section-number">8.17</span> Observability</h2>
 <p>Observability measures the system’s ability to expose internal state through monitoring.</p>
 <p>Observability mechanisms include:</p>
 <ul>
@@ -864,8 +1029,8 @@ Evaluate monitoring coverage</p>
 <p>Observability ensures that failures can be detected and diagnosed.</p>
 <hr>
 </section>
-<section id="evolvability" class="level2" data-number="12.3">
-<h2 data-number="12.3" class="anchored" data-anchor-id="evolvability"><span class="header-section-number">12.3</span> Evolvability</h2>
+<section id="evolvability" class="level2" data-number="8.18">
+<h2 data-number="8.18" class="anchored" data-anchor-id="evolvability"><span class="header-section-number">8.18</span> Evolvability</h2>
 <p>Evolvability measures how easily the system can adapt to change.</p>
 <p>Architectures with strong modularity and clear contracts tend to evolve more easily.</p>
 <p>Evaluation examines:</p>
@@ -883,9 +1048,8 @@ Analyze change propagation</p>
 <p>Operational evaluation therefore measures <strong>architectural sustainability over time</strong>.</p>
 <hr>
 </section>
-</section>
-<section id="conclusion-evaluation-as-a-structured-process" class="level1" data-number="13">
-<h1 data-number="13"><span class="header-section-number">13</span> 2.5 Conclusion: Evaluation as a Structured Process</h1>
+<section id="conclusion-evaluation-as-a-structured-process" class="level2" data-number="8.19">
+<h2 data-number="8.19" class="anchored" data-anchor-id="conclusion-evaluation-as-a-structured-process"><span class="header-section-number">8.19</span> Conclusion: Evaluation as a Structured Process</h2>
 <p>The evaluation stack demonstrates that architecture analysis must integrate multiple perspectives.</p>
 <p>Each layer answers a different question.</p>
 <p>Static evaluation asks:</p>
@@ -932,6 +1096,19 @@ Structural rules that determine architectural acceptability.</p>
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
@@ -1332,13 +1509,13 @@ Structural rules that determine architectural acceptability.</p>
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./chapter-01.html" class="pagination-link" aria-label="Chapter 1 — Evaluation Targets: Blueprint, Views, and Systems">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 1 — Evaluation Targets: Blueprint, Views, and Systems</span></span>
+      <a href="./chapter-01.html" class="pagination-link" aria-label="Evaluation Targets: Blueprint, Views, and Systems">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Evaluation Targets: Blueprint, Views, and Systems</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./chapter-03.html" class="pagination-link" aria-label="Chapter 3 — Tradeoffs as First-Class Objects">
-        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 3 — Tradeoffs as First-Class Objects</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./chapter-03.html" class="pagination-link" aria-label="Tradeoffs as First-Class Objects">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Tradeoffs as First-Class Objects</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1347,4 +1524,5 @@ Structural rules that determine architectural acceptability.</p>
 
 
 
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

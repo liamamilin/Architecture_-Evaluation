@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>31&nbsp; Appendix E — AQL Score Sheet &amp; Evaluation Templates v0.1 – Architecture_Evaluation</title>
+<title>31&nbsp; AQL Score Sheet &amp; Evaluation Templates v0.1 – Architecture Evaluation</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -74,10 +74,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-234501a227967ac462f24af7be37efa8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -105,11 +109,174 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -118,7 +285,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./appendix-a.html">Appendices</a></li><li class="breadcrumb-item"><a href="./appendix-e.html"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix E — AQL Score Sheet &amp; Evaluation Templates v0.1</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./appendix-a.html">Appendices</a></li><li class="breadcrumb-item"><a href="./appendix-e.html"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">AQL Score Sheet &amp; Evaluation Templates v0.1</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -135,7 +302,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <a href="./index.html" class="sidebar-logo-link">
       </a>
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">Architecture_Evaluation</a> 
+      <a href="./">Architecture Evaluation</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -158,33 +328,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
-      <span class="sidebar-item-text sidebar-link text-start">
- <span class="menu-text">front-matter</span></span>
-  </li>
-        <li class="sidebar-item">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">front-matter</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Preface.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Why Evaluation Is the Missing Science</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./ReaderContract.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Reader Contract</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Notation.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Notation</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./EvaluationasanEngineering_Artifact.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Evaluation as an Engineering Artifact</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
@@ -197,19 +374,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 1 — Evaluation Targets: Blueprint, Views, and Systems</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Evaluation Targets: Blueprint, Views, and Systems</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 2 — The Evaluation Stack</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Evaluation Stack</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-03.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 3 — Tradeoffs as First-Class Objects</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Tradeoffs as First-Class Objects</span></span></a>
   </div>
 </li>
       </ul>
@@ -226,43 +403,43 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-04.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 4 — Kernel Completeness &amp; Integrity Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Kernel Completeness &amp; Integrity Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-05.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 5 — Consistency Metrics (Cross-Slot Alignment)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Consistency Metrics (Cross-Slot Alignment)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-06.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 6 — Modularity &amp; Coupling Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Modularity &amp; Coupling Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-07.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 7 — Interface &amp; Contract Quality Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Interface &amp; Contract Quality Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-08.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 8 — Data Ownership &amp; Consistency Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Data Ownership &amp; Consistency Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-09.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 9 — Workflow &amp; Control-Plane Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Workflow &amp; Control-Plane Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-10.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 10 — Constraint &amp; SLO Fitness Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Constraint &amp; SLO Fitness Metrics</span></span></a>
   </div>
 </li>
       </ul>
@@ -279,13 +456,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-11.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 11 — Requirements Quality Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Requirements Quality Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-12.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 12 — Acceptance &amp; Verification Design</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Acceptance &amp; Verification Design</span></span></a>
   </div>
 </li>
       </ul>
@@ -302,13 +479,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 13 — Failure Modes &amp; Resilience Scoring</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Failure Modes &amp; Resilience Scoring</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-14.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Chapter 14 — Security &amp; Trust Boundaries</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Security &amp; Trust Boundaries</span></span></a>
   </div>
 </li>
       </ul>
@@ -325,19 +502,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-15.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Chapter 15 — The Evaluation Workflow</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">The Evaluation Workflow</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-16.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Chapter 16 — Human-in-the-Loop Review &amp; Calibration</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Human-in-the-Loop Review &amp; Calibration</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-17.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Chapter 17 — Levels and Gates: AQL v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Levels and Gates: AQL v0.1</span></span></a>
   </div>
 </li>
       </ul>
@@ -354,13 +531,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-18.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Chapter 18 — Evaluation Case Studies</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Evaluation Case Studies</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-19.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Chapter 19 — Building an Evaluation Benchmark Set</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Building an Evaluation Benchmark Set</span></span></a>
   </div>
 </li>
       </ul>
@@ -377,7 +554,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-20.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Chapter 20 — Architecture Evaluation Spec v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Architecture Evaluation Spec v0.1</span></span></a>
   </div>
 </li>
       </ul>
@@ -394,57 +571,51 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-a.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Appendix A — Metrics Catalog v0.1 (YAML)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Metrics Catalog v0.1 (YAML)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-b.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Appendix B — Scoring &amp; Weighting Spec v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Scoring &amp; Weighting Spec v0.1</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-c.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Appendix C — Gate Rules v0.1 (Hard vs Soft Gates)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Gate Rules v0.1 (Hard vs Soft Gates)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-d.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix D — Evaluation Report Schema (Machine + Human)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Evaluation Report Schema (Machine + Human)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-e.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix E — AQL Score Sheet &amp; Evaluation Templates v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">AQL Score Sheet &amp; Evaluation Templates v0.1</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-f.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix F — Smell Catalog v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Smell Catalog v0.1</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-g.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix G — Comprehensive Evaluation Reports v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Comprehensive Evaluation Reports v0.1</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./intro.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="./summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -463,38 +634,39 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#e.1-evaluation-flowchart" id="toc-e.1-evaluation-flowchart" class="nav-link active" data-scroll-target="#e.1-evaluation-flowchart"><span class="header-section-number">32</span> E.1 Evaluation Flowchart</a></li>
-  <li><a href="#e.2-aql-classification-decision-tree" id="toc-e.2-aql-classification-decision-tree" class="nav-link" data-scroll-target="#e.2-aql-classification-decision-tree"><span class="header-section-number">33</span> E.2 AQL Classification Decision Tree</a></li>
-  <li><a href="#e.3-evaluation-metadata-template" id="toc-e.3-evaluation-metadata-template" class="nav-link" data-scroll-target="#e.3-evaluation-metadata-template"><span class="header-section-number">34</span> E.3 Evaluation Metadata Template</a></li>
-  <li><a href="#e.4-kernel-completeness-checklist" id="toc-e.4-kernel-completeness-checklist" class="nav-link" data-scroll-target="#e.4-kernel-completeness-checklist"><span class="header-section-number">35</span> E.4 Kernel Completeness Checklist</a></li>
-  <li><a href="#e.5-structural-evaluation-score-sheet" id="toc-e.5-structural-evaluation-score-sheet" class="nav-link" data-scroll-target="#e.5-structural-evaluation-score-sheet"><span class="header-section-number">36</span> E.5 Structural Evaluation Score Sheet</a></li>
-  <li><a href="#e.6-operational-evaluation-score-sheet" id="toc-e.6-operational-evaluation-score-sheet" class="nav-link" data-scroll-target="#e.6-operational-evaluation-score-sheet"><span class="header-section-number">37</span> E.6 Operational Evaluation Score Sheet</a></li>
-  <li><a href="#e.7-security-trust-validation-template" id="toc-e.7-security-trust-validation-template" class="nav-link" data-scroll-target="#e.7-security-trust-validation-template"><span class="header-section-number">38</span> E.7 Security &amp; Trust Validation Template</a></li>
-  <li><a href="#e.8-resilience-risk-assessment-template" id="toc-e.8-resilience-risk-assessment-template" class="nav-link" data-scroll-target="#e.8-resilience-risk-assessment-template"><span class="header-section-number">39</span> E.8 Resilience &amp; Risk Assessment Template</a></li>
-  <li><a href="#e.9-specification-quality-template" id="toc-e.9-specification-quality-template" class="nav-link" data-scroll-target="#e.9-specification-quality-template"><span class="header-section-number">40</span> E.9 Specification Quality Template</a></li>
-  <li><a href="#e.10-gate-validation-record" id="toc-e.10-gate-validation-record" class="nav-link" data-scroll-target="#e.10-gate-validation-record"><span class="header-section-number">41</span> E.10 Gate Validation Record</a></li>
-  <li><a href="#e.11-category-score-aggregation-template" id="toc-e.11-category-score-aggregation-template" class="nav-link" data-scroll-target="#e.11-category-score-aggregation-template"><span class="header-section-number">42</span> E.11 Category Score Aggregation Template</a></li>
-  <li><a href="#e.12-aql-determination-record" id="toc-e.12-aql-determination-record" class="nav-link" data-scroll-target="#e.12-aql-determination-record"><span class="header-section-number">43</span> E.12 AQL Determination Record</a></li>
-  <li><a href="#e.13-findings-documentation-template" id="toc-e.13-findings-documentation-template" class="nav-link" data-scroll-target="#e.13-findings-documentation-template"><span class="header-section-number">44</span> E.13 Findings Documentation Template</a></li>
-  <li><a href="#e.14-action-recommendation-template" id="toc-e.14-action-recommendation-template" class="nav-link" data-scroll-target="#e.14-action-recommendation-template"><span class="header-section-number">45</span> E.14 Action Recommendation Template</a></li>
-  <li><a href="#e.15-evaluation-report-structure-template" id="toc-e.15-evaluation-report-structure-template" class="nav-link" data-scroll-target="#e.15-evaluation-report-structure-template"><span class="header-section-number">46</span> E.15 Evaluation Report Structure Template</a></li>
-  <li><a href="#e.16-evaluation-quality-checklist" id="toc-e.16-evaluation-quality-checklist" class="nav-link" data-scroll-target="#e.16-evaluation-quality-checklist"><span class="header-section-number">47</span> E.16 Evaluation Quality Checklist</a></li>
-  <li><a href="#e.17-usage-guidelines" id="toc-e.17-usage-guidelines" class="nav-link" data-scroll-target="#e.17-usage-guidelines"><span class="header-section-number">48</span> E.17 Usage Guidelines</a>
+  <li><a href="#e.1-evaluation-flowchart" id="toc-e.1-evaluation-flowchart" class="nav-link active" data-scroll-target="#e.1-evaluation-flowchart"><span class="header-section-number">31.1</span> E.1 Evaluation Flowchart</a></li>
+  <li><a href="#e.2-aql-classification-decision-tree" id="toc-e.2-aql-classification-decision-tree" class="nav-link" data-scroll-target="#e.2-aql-classification-decision-tree"><span class="header-section-number">31.2</span> E.2 AQL Classification Decision Tree</a></li>
+  <li><a href="#e.3-evaluation-metadata-template" id="toc-e.3-evaluation-metadata-template" class="nav-link" data-scroll-target="#e.3-evaluation-metadata-template"><span class="header-section-number">31.3</span> E.3 Evaluation Metadata Template</a></li>
+  <li><a href="#e.4-kernel-completeness-checklist" id="toc-e.4-kernel-completeness-checklist" class="nav-link" data-scroll-target="#e.4-kernel-completeness-checklist"><span class="header-section-number">31.4</span> E.4 Kernel Completeness Checklist</a></li>
+  <li><a href="#e.5-structural-evaluation-score-sheet" id="toc-e.5-structural-evaluation-score-sheet" class="nav-link" data-scroll-target="#e.5-structural-evaluation-score-sheet"><span class="header-section-number">31.5</span> E.5 Structural Evaluation Score Sheet</a></li>
+  <li><a href="#e.6-operational-evaluation-score-sheet" id="toc-e.6-operational-evaluation-score-sheet" class="nav-link" data-scroll-target="#e.6-operational-evaluation-score-sheet"><span class="header-section-number">31.6</span> E.6 Operational Evaluation Score Sheet</a></li>
+  <li><a href="#e.7-security-trust-validation-template" id="toc-e.7-security-trust-validation-template" class="nav-link" data-scroll-target="#e.7-security-trust-validation-template"><span class="header-section-number">31.7</span> E.7 Security &amp; Trust Validation Template</a></li>
+  <li><a href="#e.8-resilience-risk-assessment-template" id="toc-e.8-resilience-risk-assessment-template" class="nav-link" data-scroll-target="#e.8-resilience-risk-assessment-template"><span class="header-section-number">31.8</span> E.8 Resilience &amp; Risk Assessment Template</a></li>
+  <li><a href="#e.9-specification-quality-template" id="toc-e.9-specification-quality-template" class="nav-link" data-scroll-target="#e.9-specification-quality-template"><span class="header-section-number">31.9</span> E.9 Specification Quality Template</a></li>
+  <li><a href="#e.10-gate-validation-record" id="toc-e.10-gate-validation-record" class="nav-link" data-scroll-target="#e.10-gate-validation-record"><span class="header-section-number">31.10</span> E.10 Gate Validation Record</a></li>
+  <li><a href="#e.11-category-score-aggregation-template" id="toc-e.11-category-score-aggregation-template" class="nav-link" data-scroll-target="#e.11-category-score-aggregation-template"><span class="header-section-number">31.11</span> E.11 Category Score Aggregation Template</a></li>
+  <li><a href="#e.12-aql-determination-record" id="toc-e.12-aql-determination-record" class="nav-link" data-scroll-target="#e.12-aql-determination-record"><span class="header-section-number">31.12</span> E.12 AQL Determination Record</a></li>
+  <li><a href="#e.13-findings-documentation-template" id="toc-e.13-findings-documentation-template" class="nav-link" data-scroll-target="#e.13-findings-documentation-template"><span class="header-section-number">31.13</span> E.13 Findings Documentation Template</a></li>
+  <li><a href="#e.14-action-recommendation-template" id="toc-e.14-action-recommendation-template" class="nav-link" data-scroll-target="#e.14-action-recommendation-template"><span class="header-section-number">31.14</span> E.14 Action Recommendation Template</a></li>
+  <li><a href="#e.15-evaluation-report-structure-template" id="toc-e.15-evaluation-report-structure-template" class="nav-link" data-scroll-target="#e.15-evaluation-report-structure-template"><span class="header-section-number">31.15</span> E.15 Evaluation Report Structure Template</a></li>
+  <li><a href="#e.16-evaluation-quality-checklist" id="toc-e.16-evaluation-quality-checklist" class="nav-link" data-scroll-target="#e.16-evaluation-quality-checklist"><span class="header-section-number">31.16</span> E.16 Evaluation Quality Checklist</a></li>
+  <li><a href="#e.17-usage-guidelines" id="toc-e.17-usage-guidelines" class="nav-link" data-scroll-target="#e.17-usage-guidelines"><span class="header-section-number">31.17</span> E.17 Usage Guidelines</a>
   <ul class="collapse">
-  <li><a href="#when-to-use-these-templates" id="toc-when-to-use-these-templates" class="nav-link" data-scroll-target="#when-to-use-these-templates"><span class="header-section-number">48.0.1</span> When to Use These Templates</a></li>
-  <li><a href="#best-practices" id="toc-best-practices" class="nav-link" data-scroll-target="#best-practices"><span class="header-section-number">48.0.2</span> Best Practices</a></li>
-  <li><a href="#template-maintenance" id="toc-template-maintenance" class="nav-link" data-scroll-target="#template-maintenance"><span class="header-section-number">48.0.3</span> Template Maintenance</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">48.1</span> Summary</a></li>
+  <li><a href="#when-to-use-these-templates" id="toc-when-to-use-these-templates" class="nav-link" data-scroll-target="#when-to-use-these-templates"><span class="header-section-number">31.17.1</span> When to Use These Templates</a></li>
+  <li><a href="#best-practices" id="toc-best-practices" class="nav-link" data-scroll-target="#best-practices"><span class="header-section-number">31.17.2</span> Best Practices</a></li>
+  <li><a href="#template-maintenance" id="toc-template-maintenance" class="nav-link" data-scroll-target="#template-maintenance"><span class="header-section-number">31.17.3</span> Template Maintenance</a></li>
   </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">31.18</span> Summary</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./appendix-a.html">Appendices</a></li><li class="breadcrumb-item"><a href="./appendix-e.html"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix E — AQL Score Sheet &amp; Evaluation Templates v0.1</span></a></li></ol></nav>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./appendix-a.html">Appendices</a></li><li class="breadcrumb-item"><a href="./appendix-e.html"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">AQL Score Sheet &amp; Evaluation Templates v0.1</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix E — AQL Score Sheet &amp; Evaluation Templates v0.1</span></h1>
+<h1 class="title"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">AQL Score Sheet &amp; Evaluation Templates v0.1</span></h1>
 </div>
 
 
@@ -542,8 +714,8 @@ Decision thresholds</p>
 <p>Evaluation specification</p>
 <p>These tools ensure that architecture evaluation remains <strong>systematic, transparent, repeatable, and actionable</strong>.</p>
 <hr>
-<section id="e.1-evaluation-flowchart" class="level1" data-number="32">
-<h1 data-number="32"><span class="header-section-number">32</span> E.1 Evaluation Flowchart</h1>
+<section id="e.1-evaluation-flowchart" class="level2" data-number="31.1">
+<h2 data-number="31.1" class="anchored" data-anchor-id="e.1-evaluation-flowchart"><span class="header-section-number">31.1</span> E.1 Evaluation Flowchart</h2>
 <p>The architecture evaluation process follows a structured workflow with clear decision points and validation steps.</p>
 <pre><code>START
   ↓
@@ -594,8 +766,8 @@ END</code></pre>
 <p><strong>Flowchart Notes</strong>: - Each phase produces outputs that feed into subsequent phases - Hard gate failures can occur at any point and immediately block progression - Soft gate failures generate warnings but do not block progression - AQL classification occurs after all metrics and gates have been evaluated</p>
 <hr>
 </section>
-<section id="e.2-aql-classification-decision-tree" class="level1" data-number="33">
-<h1 data-number="33"><span class="header-section-number">33</span> E.2 AQL Classification Decision Tree</h1>
+<section id="e.2-aql-classification-decision-tree" class="level2" data-number="31.2">
+<h2 data-number="31.2" class="anchored" data-anchor-id="e.2-aql-classification-decision-tree"><span class="header-section-number">31.2</span> E.2 AQL Classification Decision Tree</h2>
 <p>The decision tree for AQL classification applies systematic logic to determine the appropriate quality level.</p>
 <pre><code>START AQL Classification
   ↓
@@ -649,8 +821,8 @@ Workflow Determinism = 1.0? ─NO→ [AQL-3: Composable]
 <p><strong>Decision Tree Notes</strong>: - Each level builds upon the previous one - All criteria at a level must be satisfied to advance to the next level - AQL-0 is assigned if any fundamental structural requirement fails - AQL-4 requires complete determinism and evidence support</p>
 <hr>
 </section>
-<section id="e.3-evaluation-metadata-template" class="level1" data-number="34">
-<h1 data-number="34"><span class="header-section-number">34</span> E.3 Evaluation Metadata Template</h1>
+<section id="e.3-evaluation-metadata-template" class="level2" data-number="31.3">
+<h2 data-number="31.3" class="anchored" data-anchor-id="e.3-evaluation-metadata-template"><span class="header-section-number">31.3</span> E.3 Evaluation Metadata Template</h2>
 <p>Each evaluation begins with comprehensive metadata to ensure traceability and reproducibility.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">evaluation_metadata</span><span class="kw">:</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">  # Identification</span></span>
@@ -687,8 +859,8 @@ Workflow Determinism = 1.0? ─NO→ [AQL-3: Composable]
 <p><strong>Metadata Usage</strong>: - Ensures evaluation results can be traced back to specific versions and evaluators - Supports longitudinal analysis of architectural quality over time - Enables compliance and audit requirements - Facilitates communication with stakeholders</p>
 <hr>
 </section>
-<section id="e.4-kernel-completeness-checklist" class="level1" data-number="35">
-<h1 data-number="35"><span class="header-section-number">35</span> E.4 Kernel Completeness Checklist</h1>
+<section id="e.4-kernel-completeness-checklist" class="level2" data-number="31.4">
+<h2 data-number="31.4" class="anchored" data-anchor-id="e.4-kernel-completeness-checklist"><span class="header-section-number">31.4</span> E.4 Kernel Completeness Checklist</h2>
 <p>Kernel completeness verification is the first critical gate in the evaluation process.</p>
 <table class="caption-top table">
 <colgroup>
@@ -825,8 +997,8 @@ Workflow Determinism = 1.0? ─NO→ [AQL-3: Composable]
 <p><strong>Gate Rule</strong>: If any kernel slot fails verification, architecture is assigned <strong>AQL-0</strong>.</p>
 <hr>
 </section>
-<section id="e.5-structural-evaluation-score-sheet" class="level1" data-number="36">
-<h1 data-number="36"><span class="header-section-number">36</span> E.5 Structural Evaluation Score Sheet</h1>
+<section id="e.5-structural-evaluation-score-sheet" class="level2" data-number="31.5">
+<h2 data-number="31.5" class="anchored" data-anchor-id="e.5-structural-evaluation-score-sheet"><span class="header-section-number">31.5</span> E.5 Structural Evaluation Score Sheet</h2>
 <p>This template records scores for all structural architecture metrics.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">structural_evaluation</span><span class="kw">:</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">  # Kernel Metrics</span></span>
@@ -902,8 +1074,8 @@ Workflow Determinism = 1.0? ─NO→ [AQL-3: Composable]
 <p><strong>Scoring Guidelines</strong>: - Scores normalized between 0.0 and 1.0 - Higher scores indicate better architectural quality - Weights reflect relative importance of metrics - Notes should capture context and justification</p>
 <hr>
 </section>
-<section id="e.6-operational-evaluation-score-sheet" class="level1" data-number="37">
-<h1 data-number="37"><span class="header-section-number">37</span> E.6 Operational Evaluation Score Sheet</h1>
+<section id="e.6-operational-evaluation-score-sheet" class="level2" data-number="31.6">
+<h2 data-number="31.6" class="anchored" data-anchor-id="e.6-operational-evaluation-score-sheet"><span class="header-section-number">31.6</span> E.6 Operational Evaluation Score Sheet</h2>
 <p>Operational metrics evaluate whether the architecture supports reliable runtime behavior.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">operational_evaluation</span><span class="kw">:</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">  # Interface &amp; Contract Metrics</span></span>
@@ -993,8 +1165,8 @@ Workflow Determinism = 1.0? ─NO→ [AQL-3: Composable]
 <span id="cb5-86"><a href="#cb5-86" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">constraint_score</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.00</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 </section>
-<section id="e.7-security-trust-validation-template" class="level1" data-number="38">
-<h1 data-number="38"><span class="header-section-number">38</span> E.7 Security &amp; Trust Validation Template</h1>
+<section id="e.7-security-trust-validation-template" class="level2" data-number="31.7">
+<h2 data-number="31.7" class="anchored" data-anchor-id="e.7-security-trust-validation-template"><span class="header-section-number">31.7</span> E.7 Security &amp; Trust Validation Template</h2>
 <p>Security evaluation follows a structured checklist to ensure essential protection mechanisms are in place.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">security_validation</span><span class="kw">:</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">trust_boundaries</span><span class="kw">:</span></span>
@@ -1054,8 +1226,8 @@ Workflow Determinism = 1.0? ─NO→ [AQL-3: Composable]
 <p><strong>Gate Rules</strong>: - All security hard gates must pass for progression - Gate failures may block implementation or deployment - Security warnings should be reviewed even if gates pass</p>
 <hr>
 </section>
-<section id="e.8-resilience-risk-assessment-template" class="level1" data-number="39">
-<h1 data-number="39"><span class="header-section-number">39</span> E.8 Resilience &amp; Risk Assessment Template</h1>
+<section id="e.8-resilience-risk-assessment-template" class="level2" data-number="31.8">
+<h2 data-number="31.8" class="anchored" data-anchor-id="e.8-resilience-risk-assessment-template"><span class="header-section-number">31.8</span> E.8 Resilience &amp; Risk Assessment Template</h2>
 <p>Resilience evaluation identifies failure modes and recovery mechanisms.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">resilience_assessment</span><span class="kw">:</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">failure_mode_coverage</span><span class="kw">:</span></span>
@@ -1100,8 +1272,8 @@ Workflow Determinism = 1.0? ─NO→ [AQL-3: Composable]
 <p><strong>RRL Levels</strong>: - <strong>RRL-0</strong>: No defined failure handling - <strong>RRL-1</strong>: Basic error handling, incomplete - <strong>RRL-2</strong>: Core resilience mechanisms (retries, timeouts) - <strong>RRL-3</strong>: Advanced resilience (isolation, degradation) - <strong>RRL-4</strong>: Systemic resilience with automation</p>
 <hr>
 </section>
-<section id="e.9-specification-quality-template" class="level1" data-number="40">
-<h1 data-number="40"><span class="header-section-number">40</span> E.9 Specification Quality Template</h1>
+<section id="e.9-specification-quality-template" class="level2" data-number="31.9">
+<h2 data-number="31.9" class="anchored" data-anchor-id="e.9-specification-quality-template"><span class="header-section-number">31.9</span> E.9 Specification Quality Template</h2>
 <p>Spec View evaluation ensures requirements are clear, traceable, and verifiable.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">specification_evaluation</span><span class="kw">:</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">requirement_quality</span><span class="kw">:</span></span>
@@ -1143,8 +1315,8 @@ Workflow Determinism = 1.0? ─NO→ [AQL-3: Composable]
 <span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">compliance_gate</span><span class="kw">:</span><span class="at"> </span><span class="st">"pass|fail"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 </section>
-<section id="e.10-gate-validation-record" class="level1" data-number="41">
-<h1 data-number="41"><span class="header-section-number">41</span> E.10 Gate Validation Record</h1>
+<section id="e.10-gate-validation-record" class="level2" data-number="31.10">
+<h2 data-number="31.10" class="anchored" data-anchor-id="e.10-gate-validation-record"><span class="header-section-number">31.10</span> E.10 Gate Validation Record</h2>
 <p>Gate validation determines mandatory conditions for architectural progression.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gate_validation</span><span class="kw">:</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">hard_gates</span><span class="kw">:</span></span>
@@ -1210,8 +1382,8 @@ Workflow Determinism = 1.0? ─NO→ [AQL-3: Composable]
 <p><strong>Gate Decision Logic</strong>: - All hard gates must pass for progression - Soft gate failures generate warnings but do not block - Multiple soft gate warnings may indicate quality concerns</p>
 <hr>
 </section>
-<section id="e.11-category-score-aggregation-template" class="level1" data-number="42">
-<h1 data-number="42"><span class="header-section-number">42</span> E.11 Category Score Aggregation Template</h1>
+<section id="e.11-category-score-aggregation-template" class="level2" data-number="31.11">
+<h2 data-number="31.11" class="anchored" data-anchor-id="e.11-category-score-aggregation-template"><span class="header-section-number">31.11</span> E.11 Category Score Aggregation Template</h2>
 <p>Category scores aggregate individual metrics into coherent quality assessments.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">category_scores</span><span class="kw">:</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">kernel</span><span class="kw">:</span></span>
@@ -1275,8 +1447,8 @@ Workflow Determinism = 1.0? ─NO→ [AQL-3: Composable]
 <span id="cb10-60"><a href="#cb10-60" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">confidence_level</span><span class="kw">:</span><span class="at"> </span><span class="st">"high|medium|low"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 </section>
-<section id="e.12-aql-determination-record" class="level1" data-number="43">
-<h1 data-number="43"><span class="header-section-number">43</span> E.12 AQL Determination Record</h1>
+<section id="e.12-aql-determination-record" class="level2" data-number="31.12">
+<h2 data-number="31.12" class="anchored" data-anchor-id="e.12-aql-determination-record"><span class="header-section-number">31.12</span> E.12 AQL Determination Record</h2>
 <p>The final AQL determination follows from all evaluation results.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">aql_determination</span><span class="kw">:</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">evaluation_summary</span><span class="kw">:</span></span>
@@ -1323,8 +1495,8 @@ Workflow Determinism = 1.0? ─NO→ [AQL-3: Composable]
 <span id="cb11-43"><a href="#cb11-43" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">estimated_effort_to_next_level</span><span class="kw">:</span><span class="at"> </span><span class="st">""</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 </section>
-<section id="e.13-findings-documentation-template" class="level1" data-number="44">
-<h1 data-number="44"><span class="header-section-number">44</span> E.13 Findings Documentation Template</h1>
+<section id="e.13-findings-documentation-template" class="level2" data-number="31.13">
+<h2 data-number="31.13" class="anchored" data-anchor-id="e.13-findings-documentation-template"><span class="header-section-number">31.13</span> E.13 Findings Documentation Template</h2>
 <p>Findings capture detected architectural issues, risks, and improvement opportunities.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">findings</span><span class="kw">:</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">issues</span><span class="kw">:</span></span>
@@ -1374,8 +1546,8 @@ Workflow Determinism = 1.0? ─NO→ [AQL-3: Composable]
 <span id="cb12-46"><a href="#cb12-46" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">recommended_action_id</span><span class="kw">:</span><span class="at"> </span><span class="st">"ACT-002"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 </section>
-<section id="e.14-action-recommendation-template" class="level1" data-number="45">
-<h1 data-number="45"><span class="header-section-number">45</span> E.14 Action Recommendation Template</h1>
+<section id="e.14-action-recommendation-template" class="level2" data-number="31.14">
+<h2 data-number="31.14" class="anchored" data-anchor-id="e.14-action-recommendation-template"><span class="header-section-number">31.14</span> E.14 Action Recommendation Template</h2>
 <p>Actions provide concrete guidance for architectural improvement.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">recommended_actions</span><span class="kw">:</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">action_id</span><span class="kw">:</span><span class="at"> </span><span class="st">"ACT-001"</span></span>
@@ -1447,8 +1619,8 @@ Workflow Determinism = 1.0? ─NO→ [AQL-3: Composable]
 <span id="cb13-68"><a href="#cb13-68" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">lessons_learned</span><span class="kw">:</span><span class="at"> </span><span class="st">""</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 </section>
-<section id="e.15-evaluation-report-structure-template" class="level1" data-number="46">
-<h1 data-number="46"><span class="header-section-number">46</span> E.15 Evaluation Report Structure Template</h1>
+<section id="e.15-evaluation-report-structure-template" class="level2" data-number="31.15">
+<h2 data-number="31.15" class="anchored" data-anchor-id="e.15-evaluation-report-structure-template"><span class="header-section-number">31.15</span> E.15 Evaluation Report Structure Template</h2>
 <p>The final evaluation report follows a standardized structure for consistency.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">evaluation_report_structure</span><span class="kw">:</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">executive_summary</span><span class="kw">:</span></span>
@@ -1493,8 +1665,8 @@ Workflow Determinism = 1.0? ─NO→ [AQL-3: Composable]
 <span id="cb14-41"><a href="#cb14-41" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">historical_comparisons</span><span class="kw">:</span><span class="at"> </span><span class="kw">{}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 </section>
-<section id="e.16-evaluation-quality-checklist" class="level1" data-number="47">
-<h1 data-number="47"><span class="header-section-number">47</span> E.16 Evaluation Quality Checklist</h1>
+<section id="e.16-evaluation-quality-checklist" class="level2" data-number="31.16">
+<h2 data-number="31.16" class="anchored" data-anchor-id="e.16-evaluation-quality-checklist"><span class="header-section-number">31.16</span> E.16 Evaluation Quality Checklist</h2>
 <p>This checklist ensures evaluation completeness and quality.</p>
 <table class="caption-top table">
 <thead>
@@ -1634,44 +1806,57 @@ Workflow Determinism = 1.0? ─NO→ [AQL-3: Composable]
 </table>
 <hr>
 </section>
-<section id="e.17-usage-guidelines" class="level1" data-number="48">
-<h1 data-number="48"><span class="header-section-number">48</span> E.17 Usage Guidelines</h1>
-<section id="when-to-use-these-templates" class="level3" data-number="48.0.1">
-<h3 data-number="48.0.1" class="anchored" data-anchor-id="when-to-use-these-templates"><span class="header-section-number">48.0.1</span> When to Use These Templates</h3>
+<section id="e.17-usage-guidelines" class="level2" data-number="31.17">
+<h2 data-number="31.17" class="anchored" data-anchor-id="e.17-usage-guidelines"><span class="header-section-number">31.17</span> E.17 Usage Guidelines</h2>
+<section id="when-to-use-these-templates" class="level3" data-number="31.17.1">
+<h3 data-number="31.17.1" class="anchored" data-anchor-id="when-to-use-these-templates"><span class="header-section-number">31.17.1</span> When to Use These Templates</h3>
 <p><strong>Full Architecture Evaluation</strong>: Use complete template set for comprehensive reviews</p>
 <p><strong>Focused Evaluation</strong>: Select relevant sections for targeted assessments</p>
 <p><strong>Progressive Evaluation</strong>: Start with kernel completeness, progressively add detail</p>
 <p><strong>Comparative Evaluation</strong>: Use consistent templates for comparing alternatives</p>
 </section>
-<section id="best-practices" class="level3" data-number="48.0.2">
-<h3 data-number="48.0.2" class="anchored" data-anchor-id="best-practices"><span class="header-section-number">48.0.2</span> Best Practices</h3>
+<section id="best-practices" class="level3" data-number="31.17.2">
+<h3 data-number="31.17.2" class="anchored" data-anchor-id="best-practices"><span class="header-section-number">31.17.2</span> Best Practices</h3>
 <p><strong>Standardization</strong>: Use templates consistently across all evaluations</p>
 <p><strong>Documentation</strong>: Complete all notes and rationale fields</p>
 <p><strong>Validation</strong>: Verify calculations and decisions before finalizing</p>
 <p><strong>Review</strong>: Have findings reviewed by multiple evaluators</p>
 <p><strong>Iteration</strong>: Refine evaluation based on stakeholder feedback</p>
 </section>
-<section id="template-maintenance" class="level3" data-number="48.0.3">
-<h3 data-number="48.0.3" class="anchored" data-anchor-id="template-maintenance"><span class="header-section-number">48.0.3</span> Template Maintenance</h3>
+<section id="template-maintenance" class="level3" data-number="31.17.3">
+<h3 data-number="31.17.3" class="anchored" data-anchor-id="template-maintenance"><span class="header-section-number">31.17.3</span> Template Maintenance</h3>
 <p><strong>Version Control</strong>: Track template versions and changes</p>
 <p><strong>Customization</strong>: Adapt templates to organizational context while preserving core structure</p>
 <p><strong>Feedback</strong>: Collect feedback from evaluators and improve templates</p>
 <p><strong>Training</strong>: Ensure evaluators understand template structure and usage</p>
 <hr>
 </section>
-<section id="summary" class="level2" data-number="48.1">
-<h2 data-number="48.1" class="anchored" data-anchor-id="summary"><span class="header-section-number">48.1</span> Summary</h2>
+</section>
+<section id="summary" class="level2" data-number="31.18">
+<h2 data-number="31.18" class="anchored" data-anchor-id="summary"><span class="header-section-number">31.18</span> Summary</h2>
 <p>This appendix provides comprehensive evaluation tools supporting systematic, repeatable architecture evaluation:</p>
 <p><strong>E.1</strong>: Evaluation flowchart with decision points <strong>E.2</strong>: AQL classification decision tree <strong>E.3-E.16</strong>: Detailed templates for all evaluation phases <strong>E.17</strong>: Usage guidelines and best practices</p>
 <p>These tools transform architecture evaluation from an ad-hoc process into a <strong>structured, systematic engineering discipline</strong> with clear processes, documented decisions, and actionable outcomes.</p>
 
 
 </section>
-</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
@@ -2072,13 +2257,13 @@ Workflow Determinism = 1.0? ─NO→ [AQL-3: Composable]
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./appendix-d.html" class="pagination-link" aria-label="Appendix D — Evaluation Report Schema (Machine + Human)">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix D — Evaluation Report Schema (Machine + Human)</span></span>
+      <a href="./appendix-d.html" class="pagination-link" aria-label="Evaluation Report Schema (Machine + Human)">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Evaluation Report Schema (Machine + Human)</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./appendix-f.html" class="pagination-link" aria-label="Appendix F — Smell Catalog v0.1">
-        <span class="nav-page-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix F — Smell Catalog v0.1</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./appendix-f.html" class="pagination-link" aria-label="Smell Catalog v0.1">
+        <span class="nav-page-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Smell Catalog v0.1</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -2087,4 +2272,5 @@ Workflow Determinism = 1.0? ─NO→ [AQL-3: Composable]
 
 
 
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

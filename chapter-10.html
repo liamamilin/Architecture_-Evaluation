@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>16&nbsp; Chapter 10 — Constraint &amp; SLO Fitness Metrics – Architecture_Evaluation</title>
+<title>16&nbsp; Constraint &amp; SLO Fitness Metrics – Architecture Evaluation</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -39,10 +39,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-234501a227967ac462f24af7be37efa8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -70,11 +74,174 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -83,7 +250,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-04.html">Part II — Evaluation Metrics v0.1: The Scorecard</a></li><li class="breadcrumb-item"><a href="./chapter-10.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 10 — Constraint &amp; SLO Fitness Metrics</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-04.html">Part II — Evaluation Metrics v0.1: The Scorecard</a></li><li class="breadcrumb-item"><a href="./chapter-10.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Constraint &amp; SLO Fitness Metrics</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -100,7 +267,10 @@ ul.task-list li input[type="checkbox"] {
       <a href="./index.html" class="sidebar-logo-link">
       </a>
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">Architecture_Evaluation</a> 
+      <a href="./">Architecture Evaluation</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -123,33 +293,40 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
-      <span class="sidebar-item-text sidebar-link text-start">
- <span class="menu-text">front-matter</span></span>
-  </li>
-        <li class="sidebar-item">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">front-matter</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Preface.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Why Evaluation Is the Missing Science</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./ReaderContract.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Reader Contract</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Notation.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Notation</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./EvaluationasanEngineering_Artifact.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Evaluation as an Engineering Artifact</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
@@ -162,19 +339,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 1 — Evaluation Targets: Blueprint, Views, and Systems</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Evaluation Targets: Blueprint, Views, and Systems</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 2 — The Evaluation Stack</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Evaluation Stack</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-03.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 3 — Tradeoffs as First-Class Objects</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Tradeoffs as First-Class Objects</span></span></a>
   </div>
 </li>
       </ul>
@@ -191,43 +368,43 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-04.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 4 — Kernel Completeness &amp; Integrity Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Kernel Completeness &amp; Integrity Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-05.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 5 — Consistency Metrics (Cross-Slot Alignment)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Consistency Metrics (Cross-Slot Alignment)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-06.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 6 — Modularity &amp; Coupling Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Modularity &amp; Coupling Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-07.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 7 — Interface &amp; Contract Quality Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Interface &amp; Contract Quality Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-08.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 8 — Data Ownership &amp; Consistency Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Data Ownership &amp; Consistency Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-09.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 9 — Workflow &amp; Control-Plane Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Workflow &amp; Control-Plane Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-10.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 10 — Constraint &amp; SLO Fitness Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Constraint &amp; SLO Fitness Metrics</span></span></a>
   </div>
 </li>
       </ul>
@@ -244,13 +421,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-11.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 11 — Requirements Quality Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Requirements Quality Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-12.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 12 — Acceptance &amp; Verification Design</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Acceptance &amp; Verification Design</span></span></a>
   </div>
 </li>
       </ul>
@@ -267,13 +444,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 13 — Failure Modes &amp; Resilience Scoring</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Failure Modes &amp; Resilience Scoring</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-14.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Chapter 14 — Security &amp; Trust Boundaries</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Security &amp; Trust Boundaries</span></span></a>
   </div>
 </li>
       </ul>
@@ -290,19 +467,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-15.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Chapter 15 — The Evaluation Workflow</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">The Evaluation Workflow</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-16.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Chapter 16 — Human-in-the-Loop Review &amp; Calibration</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Human-in-the-Loop Review &amp; Calibration</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-17.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Chapter 17 — Levels and Gates: AQL v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Levels and Gates: AQL v0.1</span></span></a>
   </div>
 </li>
       </ul>
@@ -319,13 +496,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-18.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Chapter 18 — Evaluation Case Studies</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Evaluation Case Studies</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-19.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Chapter 19 — Building an Evaluation Benchmark Set</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Building an Evaluation Benchmark Set</span></span></a>
   </div>
 </li>
       </ul>
@@ -342,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-20.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Chapter 20 — Architecture Evaluation Spec v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Architecture Evaluation Spec v0.1</span></span></a>
   </div>
 </li>
       </ul>
@@ -359,57 +536,51 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-a.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Appendix A — Metrics Catalog v0.1 (YAML)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Metrics Catalog v0.1 (YAML)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-b.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Appendix B — Scoring &amp; Weighting Spec v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Scoring &amp; Weighting Spec v0.1</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-c.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Appendix C — Gate Rules v0.1 (Hard vs Soft Gates)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Gate Rules v0.1 (Hard vs Soft Gates)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-d.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix D — Evaluation Report Schema (Machine + Human)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Evaluation Report Schema (Machine + Human)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-e.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix E — AQL Score Sheet &amp; Evaluation Templates v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">AQL Score Sheet &amp; Evaluation Templates v0.1</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-f.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix F — Smell Catalog v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Smell Catalog v0.1</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-g.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix G — Comprehensive Evaluation Reports v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Comprehensive Evaluation Reports v0.1</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./intro.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="./summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -428,42 +599,33 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#constraint-completeness" id="toc-constraint-completeness" class="nav-link active" data-scroll-target="#constraint-completeness"><span class="header-section-number">17</span> 10.1 Constraint Completeness</a>
-  <ul class="collapse">
-  <li><a href="#constraint-categories" id="toc-constraint-categories" class="nav-link" data-scroll-target="#constraint-categories"><span class="header-section-number">17.1</span> Constraint Categories</a></li>
-  <li><a href="#verifiability" id="toc-verifiability" class="nav-link" data-scroll-target="#verifiability"><span class="header-section-number">17.2</span> Verifiability</a></li>
-  <li><a href="#constraint-completeness-metric" id="toc-constraint-completeness-metric" class="nav-link" data-scroll-target="#constraint-completeness-metric"><span class="header-section-number">17.3</span> Constraint Completeness Metric</a></li>
-  </ul></li>
-  <li><a href="#slo-inheritance" id="toc-slo-inheritance" class="nav-link" data-scroll-target="#slo-inheritance"><span class="header-section-number">18</span> 10.2 SLO Inheritance</a>
-  <ul class="collapse">
-  <li><a href="#latency-aggregation" id="toc-latency-aggregation" class="nav-link" data-scroll-target="#latency-aggregation"><span class="header-section-number">18.1</span> Latency Aggregation</a></li>
-  <li><a href="#reliability-aggregation" id="toc-reliability-aggregation" class="nav-link" data-scroll-target="#reliability-aggregation"><span class="header-section-number">18.2</span> Reliability Aggregation</a></li>
-  <li><a href="#inheritance-metric" id="toc-inheritance-metric" class="nav-link" data-scroll-target="#inheritance-metric"><span class="header-section-number">18.3</span> Inheritance Metric</a></li>
-  </ul></li>
-  <li><a href="#budget-coherence" id="toc-budget-coherence" class="nav-link" data-scroll-target="#budget-coherence"><span class="header-section-number">19</span> 10.3 Budget Coherence</a>
-  <ul class="collapse">
-  <li><a href="#latency-budget-example" id="toc-latency-budget-example" class="nav-link" data-scroll-target="#latency-budget-example"><span class="header-section-number">19.1</span> Latency Budget Example</a></li>
-  <li><a href="#cost-budget-example" id="toc-cost-budget-example" class="nav-link" data-scroll-target="#cost-budget-example"><span class="header-section-number">19.2</span> Cost Budget Example</a></li>
-  </ul></li>
-  <li><a href="#constraint-conflict-detection" id="toc-constraint-conflict-detection" class="nav-link" data-scroll-target="#constraint-conflict-detection"><span class="header-section-number">20</span> 10.4 Constraint Conflict Detection</a>
-  <ul class="collapse">
-  <li><a href="#common-conflict-patterns" id="toc-common-conflict-patterns" class="nav-link" data-scroll-target="#common-conflict-patterns"><span class="header-section-number">20.1</span> Common Conflict Patterns</a></li>
-  </ul></li>
-  <li><a href="#hard-constraint-gates" id="toc-hard-constraint-gates" class="nav-link" data-scroll-target="#hard-constraint-gates"><span class="header-section-number">21</span> 10.5 Hard Constraint Gates</a>
-  <ul class="collapse">
-  <li><a href="#examples-of-hard-constraints" id="toc-examples-of-hard-constraints" class="nav-link" data-scroll-target="#examples-of-hard-constraints"><span class="header-section-number">21.1</span> Examples of Hard Constraints</a></li>
-  <li><a href="#gate-enforcement" id="toc-gate-enforcement" class="nav-link" data-scroll-target="#gate-enforcement"><span class="header-section-number">21.2</span> Gate Enforcement</a></li>
-  </ul></li>
-  <li><a href="#constraint-fitness-as-architectural-feasibility" id="toc-constraint-fitness-as-architectural-feasibility" class="nav-link" data-scroll-target="#constraint-fitness-as-architectural-feasibility"><span class="header-section-number">22</span> Constraint Fitness as Architectural Feasibility</a></li>
+  <li><a href="#constraint-completeness" id="toc-constraint-completeness" class="nav-link active" data-scroll-target="#constraint-completeness"><span class="header-section-number">16.1</span> Constraint Completeness</a></li>
+  <li><a href="#constraint-categories" id="toc-constraint-categories" class="nav-link" data-scroll-target="#constraint-categories"><span class="header-section-number">16.2</span> Constraint Categories</a></li>
+  <li><a href="#verifiability" id="toc-verifiability" class="nav-link" data-scroll-target="#verifiability"><span class="header-section-number">16.3</span> Verifiability</a></li>
+  <li><a href="#constraint-completeness-metric" id="toc-constraint-completeness-metric" class="nav-link" data-scroll-target="#constraint-completeness-metric"><span class="header-section-number">16.4</span> Constraint Completeness Metric</a></li>
+  <li><a href="#slo-inheritance" id="toc-slo-inheritance" class="nav-link" data-scroll-target="#slo-inheritance"><span class="header-section-number">16.5</span> SLO Inheritance</a></li>
+  <li><a href="#latency-aggregation" id="toc-latency-aggregation" class="nav-link" data-scroll-target="#latency-aggregation"><span class="header-section-number">16.6</span> Latency Aggregation</a></li>
+  <li><a href="#reliability-aggregation" id="toc-reliability-aggregation" class="nav-link" data-scroll-target="#reliability-aggregation"><span class="header-section-number">16.7</span> Reliability Aggregation</a></li>
+  <li><a href="#inheritance-metric" id="toc-inheritance-metric" class="nav-link" data-scroll-target="#inheritance-metric"><span class="header-section-number">16.8</span> Inheritance Metric</a></li>
+  <li><a href="#budget-coherence" id="toc-budget-coherence" class="nav-link" data-scroll-target="#budget-coherence"><span class="header-section-number">16.9</span> Budget Coherence</a></li>
+  <li><a href="#latency-budget-example" id="toc-latency-budget-example" class="nav-link" data-scroll-target="#latency-budget-example"><span class="header-section-number">16.10</span> Latency Budget Example</a></li>
+  <li><a href="#cost-budget-example" id="toc-cost-budget-example" class="nav-link" data-scroll-target="#cost-budget-example"><span class="header-section-number">16.11</span> Cost Budget Example</a></li>
+  <li><a href="#constraint-conflict-detection" id="toc-constraint-conflict-detection" class="nav-link" data-scroll-target="#constraint-conflict-detection"><span class="header-section-number">16.12</span> Constraint Conflict Detection</a></li>
+  <li><a href="#common-conflict-patterns" id="toc-common-conflict-patterns" class="nav-link" data-scroll-target="#common-conflict-patterns"><span class="header-section-number">16.13</span> Common Conflict Patterns</a></li>
+  <li><a href="#hard-constraint-gates" id="toc-hard-constraint-gates" class="nav-link" data-scroll-target="#hard-constraint-gates"><span class="header-section-number">16.14</span> Hard Constraint Gates</a></li>
+  <li><a href="#examples-of-hard-constraints" id="toc-examples-of-hard-constraints" class="nav-link" data-scroll-target="#examples-of-hard-constraints"><span class="header-section-number">16.15</span> Examples of Hard Constraints</a></li>
+  <li><a href="#gate-enforcement" id="toc-gate-enforcement" class="nav-link" data-scroll-target="#gate-enforcement"><span class="header-section-number">16.16</span> Gate Enforcement</a></li>
+  <li><a href="#constraint-fitness-as-architectural-feasibility" id="toc-constraint-fitness-as-architectural-feasibility" class="nav-link" data-scroll-target="#constraint-fitness-as-architectural-feasibility"><span class="header-section-number">16.17</span> Constraint Fitness as Architectural Feasibility</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-04.html">Part II — Evaluation Metrics v0.1: The Scorecard</a></li><li class="breadcrumb-item"><a href="./chapter-10.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 10 — Constraint &amp; SLO Fitness Metrics</span></a></li></ol></nav>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-04.html">Part II — Evaluation Metrics v0.1: The Scorecard</a></li><li class="breadcrumb-item"><a href="./chapter-10.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Constraint &amp; SLO Fitness Metrics</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 10 — Constraint &amp; SLO Fitness Metrics</span></h1>
+<h1 class="title"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Constraint &amp; SLO Fitness Metrics</span></h1>
 </div>
 
 
@@ -513,8 +675,8 @@ Availability thresholds</p>
 <p>Operational feasibility</p>
 <p>This chapter introduces metrics that evaluate the <strong>fitness of architecture relative to its constraints and SLOs</strong>.</p>
 <hr>
-<section id="constraint-completeness" class="level1" data-number="17">
-<h1 data-number="17"><span class="header-section-number">17</span> 10.1 Constraint Completeness</h1>
+<section id="constraint-completeness" class="level2" data-number="16.1">
+<h2 data-number="16.1" class="anchored" data-anchor-id="constraint-completeness"><span class="header-section-number">16.1</span> Constraint Completeness</h2>
 <p>Constraints define the operational limits within which the system must function.</p>
 <p>A system architecture without clearly defined constraints cannot be meaningfully evaluated.</p>
 <p>Constraint completeness measures whether all relevant constraint categories are <strong>explicitly defined and verifiable</strong>.</p>
@@ -533,8 +695,9 @@ Verify constraint coverage</p>
 <p>Constraints</p>
 <p>Traceability</p>
 <hr>
-<section id="constraint-categories" class="level2" data-number="17.1">
-<h2 data-number="17.1" class="anchored" data-anchor-id="constraint-categories"><span class="header-section-number">17.1</span> Constraint Categories</h2>
+</section>
+<section id="constraint-categories" class="level2" data-number="16.2">
+<h2 data-number="16.2" class="anchored" data-anchor-id="constraint-categories"><span class="header-section-number">16.2</span> Constraint Categories</h2>
 <p>Architectural constraints generally fall into several categories.</p>
 <p>Performance Constraints<br>
 Latency limits, throughput requirements.</p>
@@ -554,8 +717,8 @@ Declared, missing</p>
 Inspect constraint catalog</p>
 <hr>
 </section>
-<section id="verifiability" class="level2" data-number="17.2">
-<h2 data-number="17.2" class="anchored" data-anchor-id="verifiability"><span class="header-section-number">17.2</span> Verifiability</h2>
+<section id="verifiability" class="level2" data-number="16.3">
+<h2 data-number="16.3" class="anchored" data-anchor-id="verifiability"><span class="header-section-number">16.3</span> Verifiability</h2>
 <p>Constraints must be expressed in forms that allow evaluation.</p>
 <p>Examples include:</p>
 <ul>
@@ -572,16 +735,15 @@ Quantifiable, ambiguous</p>
 Verify measurability</p>
 <hr>
 </section>
-<section id="constraint-completeness-metric" class="level2" data-number="17.3">
-<h2 data-number="17.3" class="anchored" data-anchor-id="constraint-completeness-metric"><span class="header-section-number">17.3</span> Constraint Completeness Metric</h2>
+<section id="constraint-completeness-metric" class="level2" data-number="16.4">
+<h2 data-number="16.4" class="anchored" data-anchor-id="constraint-completeness-metric"><span class="header-section-number">16.4</span> Constraint Completeness Metric</h2>
 <p>Constraint Completeness =</p>
 <p>Defined constraints / Expected constraint categories</p>
 <p>Low completeness indicates that the architecture lacks <strong>clear operational boundaries</strong>.</p>
 <hr>
 </section>
-</section>
-<section id="slo-inheritance" class="level1" data-number="18">
-<h1 data-number="18"><span class="header-section-number">18</span> 10.2 SLO Inheritance</h1>
+<section id="slo-inheritance" class="level2" data-number="16.5">
+<h2 data-number="16.5" class="anchored" data-anchor-id="slo-inheritance"><span class="header-section-number">16.5</span> SLO Inheritance</h2>
 <p>Modern architectures often consist of multiple subsystems combined through composition.</p>
 <p>Each subsystem may define its own SLOs.</p>
 <p>The question then becomes whether system-level SLOs can be <strong>derived from the SLOs of individual components</strong>.</p>
@@ -601,8 +763,9 @@ Failure probabilities</p>
 <p>Constraints</p>
 <p>Aggregation rules</p>
 <hr>
-<section id="latency-aggregation" class="level2" data-number="18.1">
-<h2 data-number="18.1" class="anchored" data-anchor-id="latency-aggregation"><span class="header-section-number">18.1</span> Latency Aggregation</h2>
+</section>
+<section id="latency-aggregation" class="level2" data-number="16.6">
+<h2 data-number="16.6" class="anchored" data-anchor-id="latency-aggregation"><span class="header-section-number">16.6</span> Latency Aggregation</h2>
 <p>Workflow latency is typically the sum of component latencies along the execution path.</p>
 <p>Example:</p>
 <p>Service A latency = 50 ms<br>
@@ -616,8 +779,8 @@ Composable latency</p>
 Aggregate response times</p>
 <hr>
 </section>
-<section id="reliability-aggregation" class="level2" data-number="18.2">
-<h2 data-number="18.2" class="anchored" data-anchor-id="reliability-aggregation"><span class="header-section-number">18.2</span> Reliability Aggregation</h2>
+<section id="reliability-aggregation" class="level2" data-number="16.7">
+<h2 data-number="16.7" class="anchored" data-anchor-id="reliability-aggregation"><span class="header-section-number">16.7</span> Reliability Aggregation</h2>
 <p>System availability depends on the reliability of its dependencies.</p>
 <p>Example:</p>
 <p>Availability A = 99.9%<br>
@@ -631,17 +794,16 @@ Reliable, degraded</p>
 Compute availability propagation</p>
 <hr>
 </section>
-<section id="inheritance-metric" class="level2" data-number="18.3">
-<h2 data-number="18.3" class="anchored" data-anchor-id="inheritance-metric"><span class="header-section-number">18.3</span> Inheritance Metric</h2>
+<section id="inheritance-metric" class="level2" data-number="16.8">
+<h2 data-number="16.8" class="anchored" data-anchor-id="inheritance-metric"><span class="header-section-number">16.8</span> Inheritance Metric</h2>
 <p>SLO Inheritance evaluates whether the architecture allows system-level objectives to be calculated from component-level metrics.</p>
 <p>SLO Inheritance =</p>
 <p>Derivable system SLOs / Total defined system SLOs</p>
 <p>Architectures with strong SLO inheritance enable <strong>predictable operational planning</strong>.</p>
 <hr>
 </section>
-</section>
-<section id="budget-coherence" class="level1" data-number="19">
-<h1 data-number="19"><span class="header-section-number">19</span> 10.3 Budget Coherence</h1>
+<section id="budget-coherence" class="level2" data-number="16.9">
+<h2 data-number="16.9" class="anchored" data-anchor-id="budget-coherence"><span class="header-section-number">16.9</span> Budget Coherence</h2>
 <p>Architectural constraints often function as <strong>budgets</strong>.</p>
 <p>Budgets allocate limited resources across system components.</p>
 <p>Common examples include:</p>
@@ -667,8 +829,9 @@ Cost budgets</p>
 <p>Constraints</p>
 <p>Total system limits</p>
 <hr>
-<section id="latency-budget-example" class="level2" data-number="19.1">
-<h2 data-number="19.1" class="anchored" data-anchor-id="latency-budget-example"><span class="header-section-number">19.1</span> Latency Budget Example</h2>
+</section>
+<section id="latency-budget-example" class="level2" data-number="16.10">
+<h2 data-number="16.10" class="anchored" data-anchor-id="latency-budget-example"><span class="header-section-number">16.10</span> Latency Budget Example</h2>
 <p>If a system requires total request latency below 200 milliseconds, the architecture must allocate latency budgets to individual components.</p>
 <p>Example:</p>
 <p>Gateway<br>
@@ -688,8 +851,8 @@ Within budget, exceeded</p>
 Sum latency allocations</p>
 <hr>
 </section>
-<section id="cost-budget-example" class="level2" data-number="19.2">
-<h2 data-number="19.2" class="anchored" data-anchor-id="cost-budget-example"><span class="header-section-number">19.2</span> Cost Budget Example</h2>
+<section id="cost-budget-example" class="level2" data-number="16.11">
+<h2 data-number="16.11" class="anchored" data-anchor-id="cost-budget-example"><span class="header-section-number">16.11</span> Cost Budget Example</h2>
 <p>A system may require that infrastructure cost per request remain below a certain threshold.</p>
 <p>Architectural choices such as:</p>
 <ul>
@@ -701,9 +864,8 @@ Sum latency allocations</p>
 <p>Budget coherence ensures that <strong>design decisions collectively satisfy system constraints</strong>.</p>
 <hr>
 </section>
-</section>
-<section id="constraint-conflict-detection" class="level1" data-number="20">
-<h1 data-number="20"><span class="header-section-number">20</span> 10.4 Constraint Conflict Detection</h1>
+<section id="constraint-conflict-detection" class="level2" data-number="16.12">
+<h2 data-number="16.12" class="anchored" data-anchor-id="constraint-conflict-detection"><span class="header-section-number">16.12</span> Constraint Conflict Detection</h2>
 <p>Architectural constraints may sometimes conflict with one another.</p>
 <p>For example:</p>
 <p>Low latency requirements may conflict with strong encryption mechanisms.</p>
@@ -724,8 +886,9 @@ Analyze constraint interactions</p>
 <p>Constraints</p>
 <p>Feasibility limits</p>
 <hr>
-<section id="common-conflict-patterns" class="level2" data-number="20.1">
-<h2 data-number="20.1" class="anchored" data-anchor-id="common-conflict-patterns"><span class="header-section-number">20.1</span> Common Conflict Patterns</h2>
+</section>
+<section id="common-conflict-patterns" class="level2" data-number="16.13">
+<h2 data-number="16.13" class="anchored" data-anchor-id="common-conflict-patterns"><span class="header-section-number">16.13</span> Common Conflict Patterns</h2>
 <p>Latency vs Reliability</p>
 <p>Replication improves reliability but increases communication overhead.</p>
 <p>Security vs Usability</p>
@@ -741,9 +904,8 @@ Detect incompatibility patterns</p>
 <p>Conflict detection enables architects to identify <strong>design tensions early in the design process</strong>.</p>
 <hr>
 </section>
-</section>
-<section id="hard-constraint-gates" class="level1" data-number="21">
-<h1 data-number="21"><span class="header-section-number">21</span> 10.5 Hard Constraint Gates</h1>
+<section id="hard-constraint-gates" class="level2" data-number="16.14">
+<h2 data-number="16.14" class="anchored" data-anchor-id="hard-constraint-gates"><span class="header-section-number">16.14</span> Hard Constraint Gates</h2>
 <p>Not all constraints are negotiable.</p>
 <p>Some constraints represent <strong>non-negotiable system requirements</strong>.</p>
 <p>Violating such constraints invalidates the architecture regardless of other evaluation scores.</p>
@@ -763,8 +925,9 @@ Validate gate conditions</p>
 <p>Constraints</p>
 <p>Mandatory compliance</p>
 <hr>
-<section id="examples-of-hard-constraints" class="level2" data-number="21.1">
-<h2 data-number="21.1" class="anchored" data-anchor-id="examples-of-hard-constraints"><span class="header-section-number">21.1</span> Examples of Hard Constraints</h2>
+</section>
+<section id="examples-of-hard-constraints" class="level2" data-number="16.15">
+<h2 data-number="16.15" class="anchored" data-anchor-id="examples-of-hard-constraints"><span class="header-section-number">16.15</span> Examples of Hard Constraints</h2>
 <p>Security Requirements</p>
 <p>Systems handling sensitive data must enforce encryption and access control.</p>
 <p>Regulatory Compliance</p>
@@ -779,8 +942,8 @@ Compliant, non-compliant</p>
 Verify enforcement mechanisms</p>
 <hr>
 </section>
-<section id="gate-enforcement" class="level2" data-number="21.2">
-<h2 data-number="21.2" class="anchored" data-anchor-id="gate-enforcement"><span class="header-section-number">21.2</span> Gate Enforcement</h2>
+<section id="gate-enforcement" class="level2" data-number="16.16">
+<h2 data-number="16.16" class="anchored" data-anchor-id="gate-enforcement"><span class="header-section-number">16.16</span> Gate Enforcement</h2>
 <p>Hard constraints override evaluation scores.</p>
 <p>Example:</p>
 <p>An architecture with excellent modularity and performance metrics may still fail evaluation if it lacks required security controls.</p>
@@ -793,9 +956,8 @@ Enforce gate rules</p>
 <p>Hard gates therefore represent <strong>absolute architectural requirements</strong>.</p>
 <hr>
 </section>
-</section>
-<section id="constraint-fitness-as-architectural-feasibility" class="level1" data-number="22">
-<h1 data-number="22"><span class="header-section-number">22</span> Constraint Fitness as Architectural Feasibility</h1>
+<section id="constraint-fitness-as-architectural-feasibility" class="level2" data-number="16.17">
+<h2 data-number="16.17" class="anchored" data-anchor-id="constraint-fitness-as-architectural-feasibility"><span class="header-section-number">16.17</span> Constraint Fitness as Architectural Feasibility</h2>
 <p>Constraint and SLO fitness metrics determine whether the architecture is <strong>operationally feasible within its declared limits</strong>.</p>
 <p>Objects<br>
 Constraints and SLOs</p>
@@ -830,6 +992,19 @@ Aggregation rules</p>
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
@@ -1230,13 +1405,13 @@ Aggregation rules</p>
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./chapter-09.html" class="pagination-link" aria-label="Chapter 9 — Workflow &amp; Control-Plane Metrics">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 9 — Workflow &amp; Control-Plane Metrics</span></span>
+      <a href="./chapter-09.html" class="pagination-link" aria-label="Workflow &amp; Control-Plane Metrics">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Workflow &amp; Control-Plane Metrics</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./chapter-11.html" class="pagination-link" aria-label="Chapter 11 — Requirements Quality Metrics">
-        <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 11 — Requirements Quality Metrics</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./chapter-11.html" class="pagination-link" aria-label="Requirements Quality Metrics">
+        <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Requirements Quality Metrics</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1245,4 +1420,5 @@ Aggregation rules</p>
 
 
 
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

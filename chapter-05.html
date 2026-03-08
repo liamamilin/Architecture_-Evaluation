@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>11&nbsp; Chapter 5 — Consistency Metrics (Cross-Slot Alignment) – Architecture_Evaluation</title>
+<title>11&nbsp; Consistency Metrics (Cross-Slot Alignment) – Architecture Evaluation</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -39,10 +39,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-234501a227967ac462f24af7be37efa8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -70,11 +74,174 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -83,7 +250,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-04.html">Part II — Evaluation Metrics v0.1: The Scorecard</a></li><li class="breadcrumb-item"><a href="./chapter-05.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 5 — Consistency Metrics (Cross-Slot Alignment)</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-04.html">Part II — Evaluation Metrics v0.1: The Scorecard</a></li><li class="breadcrumb-item"><a href="./chapter-05.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Consistency Metrics (Cross-Slot Alignment)</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -100,7 +267,10 @@ ul.task-list li input[type="checkbox"] {
       <a href="./index.html" class="sidebar-logo-link">
       </a>
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">Architecture_Evaluation</a> 
+      <a href="./">Architecture Evaluation</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -123,33 +293,40 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
-      <span class="sidebar-item-text sidebar-link text-start">
- <span class="menu-text">front-matter</span></span>
-  </li>
-        <li class="sidebar-item">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">front-matter</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Preface.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Why Evaluation Is the Missing Science</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./ReaderContract.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Reader Contract</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Notation.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Notation</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./EvaluationasanEngineering_Artifact.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Evaluation as an Engineering Artifact</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
@@ -162,19 +339,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 1 — Evaluation Targets: Blueprint, Views, and Systems</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Evaluation Targets: Blueprint, Views, and Systems</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 2 — The Evaluation Stack</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Evaluation Stack</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-03.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 3 — Tradeoffs as First-Class Objects</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Tradeoffs as First-Class Objects</span></span></a>
   </div>
 </li>
       </ul>
@@ -191,43 +368,43 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-04.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 4 — Kernel Completeness &amp; Integrity Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Kernel Completeness &amp; Integrity Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-05.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 5 — Consistency Metrics (Cross-Slot Alignment)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Consistency Metrics (Cross-Slot Alignment)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-06.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 6 — Modularity &amp; Coupling Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Modularity &amp; Coupling Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-07.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 7 — Interface &amp; Contract Quality Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Interface &amp; Contract Quality Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-08.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 8 — Data Ownership &amp; Consistency Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Data Ownership &amp; Consistency Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-09.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 9 — Workflow &amp; Control-Plane Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Workflow &amp; Control-Plane Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-10.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 10 — Constraint &amp; SLO Fitness Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Constraint &amp; SLO Fitness Metrics</span></span></a>
   </div>
 </li>
       </ul>
@@ -244,13 +421,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-11.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 11 — Requirements Quality Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Requirements Quality Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-12.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 12 — Acceptance &amp; Verification Design</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Acceptance &amp; Verification Design</span></span></a>
   </div>
 </li>
       </ul>
@@ -267,13 +444,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 13 — Failure Modes &amp; Resilience Scoring</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Failure Modes &amp; Resilience Scoring</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-14.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Chapter 14 — Security &amp; Trust Boundaries</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Security &amp; Trust Boundaries</span></span></a>
   </div>
 </li>
       </ul>
@@ -290,19 +467,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-15.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Chapter 15 — The Evaluation Workflow</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">The Evaluation Workflow</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-16.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Chapter 16 — Human-in-the-Loop Review &amp; Calibration</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Human-in-the-Loop Review &amp; Calibration</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-17.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Chapter 17 — Levels and Gates: AQL v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Levels and Gates: AQL v0.1</span></span></a>
   </div>
 </li>
       </ul>
@@ -319,13 +496,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-18.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Chapter 18 — Evaluation Case Studies</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Evaluation Case Studies</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-19.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Chapter 19 — Building an Evaluation Benchmark Set</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Building an Evaluation Benchmark Set</span></span></a>
   </div>
 </li>
       </ul>
@@ -342,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-20.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Chapter 20 — Architecture Evaluation Spec v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Architecture Evaluation Spec v0.1</span></span></a>
   </div>
 </li>
       </ul>
@@ -359,57 +536,51 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-a.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Appendix A — Metrics Catalog v0.1 (YAML)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Metrics Catalog v0.1 (YAML)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-b.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Appendix B — Scoring &amp; Weighting Spec v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Scoring &amp; Weighting Spec v0.1</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-c.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Appendix C — Gate Rules v0.1 (Hard vs Soft Gates)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Gate Rules v0.1 (Hard vs Soft Gates)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-d.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix D — Evaluation Report Schema (Machine + Human)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Evaluation Report Schema (Machine + Human)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-e.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix E — AQL Score Sheet &amp; Evaluation Templates v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">AQL Score Sheet &amp; Evaluation Templates v0.1</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-f.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix F — Smell Catalog v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Smell Catalog v0.1</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-g.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix G — Comprehensive Evaluation Reports v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Comprehensive Evaluation Reports v0.1</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./intro.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="./summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -428,46 +599,37 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#capabilityworkflowinterface-alignment" id="toc-capabilityworkflowinterface-alignment" class="nav-link active" data-scroll-target="#capabilityworkflowinterface-alignment"><span class="header-section-number">12</span> 5.1 Capability–Workflow–Interface Alignment</a>
-  <ul class="collapse">
-  <li><a href="#capability-coverage" id="toc-capability-coverage" class="nav-link" data-scroll-target="#capability-coverage"><span class="header-section-number">12.1</span> Capability Coverage</a></li>
-  <li><a href="#workflow-realization" id="toc-workflow-realization" class="nav-link" data-scroll-target="#workflow-realization"><span class="header-section-number">12.2</span> Workflow Realization</a></li>
-  <li><a href="#interface-justification" id="toc-interface-justification" class="nav-link" data-scroll-target="#interface-justification"><span class="header-section-number">12.3</span> Interface Justification</a></li>
-  </ul></li>
-  <li><a href="#data-ownership-and-component-responsibility-alignment" id="toc-data-ownership-and-component-responsibility-alignment" class="nav-link" data-scroll-target="#data-ownership-and-component-responsibility-alignment"><span class="header-section-number">13</span> 5.2 Data Ownership and Component Responsibility Alignment</a>
-  <ul class="collapse">
-  <li><a href="#ownership-uniqueness" id="toc-ownership-uniqueness" class="nav-link" data-scroll-target="#ownership-uniqueness"><span class="header-section-number">13.1</span> Ownership Uniqueness</a></li>
-  <li><a href="#responsibility-alignment" id="toc-responsibility-alignment" class="nav-link" data-scroll-target="#responsibility-alignment"><span class="header-section-number">13.2</span> Responsibility Alignment</a></li>
-  </ul></li>
-  <li><a href="#constraint-and-design-alignment" id="toc-constraint-and-design-alignment" class="nav-link" data-scroll-target="#constraint-and-design-alignment"><span class="header-section-number">14</span> 5.3 Constraint and Design Alignment</a>
-  <ul class="collapse">
-  <li><a href="#constraint-satisfaction" id="toc-constraint-satisfaction" class="nav-link" data-scroll-target="#constraint-satisfaction"><span class="header-section-number">14.1</span> Constraint Satisfaction</a></li>
-  <li><a href="#budget-coherence" id="toc-budget-coherence" class="nav-link" data-scroll-target="#budget-coherence"><span class="header-section-number">14.2</span> Budget Coherence</a></li>
-  </ul></li>
-  <li><a href="#naming-and-canonicalization-consistency" id="toc-naming-and-canonicalization-consistency" class="nav-link" data-scroll-target="#naming-and-canonicalization-consistency"><span class="header-section-number">15</span> 5.4 Naming and Canonicalization Consistency</a>
-  <ul class="collapse">
-  <li><a href="#canonical-naming" id="toc-canonical-naming" class="nav-link" data-scroll-target="#canonical-naming"><span class="header-section-number">15.1</span> Canonical Naming</a></li>
-  <li><a href="#duplicate-entities" id="toc-duplicate-entities" class="nav-link" data-scroll-target="#duplicate-entities"><span class="header-section-number">15.2</span> Duplicate Entities</a></li>
-  <li><a href="#retrievability" id="toc-retrievability" class="nav-link" data-scroll-target="#retrievability"><span class="header-section-number">15.3</span> Retrievability</a></li>
-  </ul></li>
-  <li><a href="#consistency-findings-common-misalignment-patterns" id="toc-consistency-findings-common-misalignment-patterns" class="nav-link" data-scroll-target="#consistency-findings-common-misalignment-patterns"><span class="header-section-number">16</span> 5.5 Consistency Findings: Common Misalignment Patterns</a>
-  <ul class="collapse">
-  <li><a href="#capability-without-workflow" id="toc-capability-without-workflow" class="nav-link" data-scroll-target="#capability-without-workflow"><span class="header-section-number">16.1</span> Capability Without Workflow</a></li>
-  <li><a href="#workflow-without-interface" id="toc-workflow-without-interface" class="nav-link" data-scroll-target="#workflow-without-interface"><span class="header-section-number">16.2</span> Workflow Without Interface</a></li>
-  <li><a href="#interface-without-purpose" id="toc-interface-without-purpose" class="nav-link" data-scroll-target="#interface-without-purpose"><span class="header-section-number">16.3</span> Interface Without Purpose</a></li>
-  <li><a href="#data-without-owner" id="toc-data-without-owner" class="nav-link" data-scroll-target="#data-without-owner"><span class="header-section-number">16.4</span> Data Without Owner</a></li>
-  <li><a href="#constraint-without-enforcement" id="toc-constraint-without-enforcement" class="nav-link" data-scroll-target="#constraint-without-enforcement"><span class="header-section-number">16.5</span> Constraint Without Enforcement</a></li>
-  </ul></li>
-  <li><a href="#cross-slot-alignment-as-structural-coherence" id="toc-cross-slot-alignment-as-structural-coherence" class="nav-link" data-scroll-target="#cross-slot-alignment-as-structural-coherence"><span class="header-section-number">17</span> Cross-Slot Alignment as Structural Coherence</a></li>
+  <li><a href="#capabilityworkflowinterface-alignment" id="toc-capabilityworkflowinterface-alignment" class="nav-link active" data-scroll-target="#capabilityworkflowinterface-alignment"><span class="header-section-number">11.1</span> Capability–Workflow–Interface Alignment</a></li>
+  <li><a href="#capability-coverage" id="toc-capability-coverage" class="nav-link" data-scroll-target="#capability-coverage"><span class="header-section-number">11.2</span> Capability Coverage</a></li>
+  <li><a href="#workflow-realization" id="toc-workflow-realization" class="nav-link" data-scroll-target="#workflow-realization"><span class="header-section-number">11.3</span> Workflow Realization</a></li>
+  <li><a href="#interface-justification" id="toc-interface-justification" class="nav-link" data-scroll-target="#interface-justification"><span class="header-section-number">11.4</span> Interface Justification</a></li>
+  <li><a href="#data-ownership-and-component-responsibility-alignment" id="toc-data-ownership-and-component-responsibility-alignment" class="nav-link" data-scroll-target="#data-ownership-and-component-responsibility-alignment"><span class="header-section-number">11.5</span> Data Ownership and Component Responsibility Alignment</a></li>
+  <li><a href="#ownership-uniqueness" id="toc-ownership-uniqueness" class="nav-link" data-scroll-target="#ownership-uniqueness"><span class="header-section-number">11.6</span> Ownership Uniqueness</a></li>
+  <li><a href="#responsibility-alignment" id="toc-responsibility-alignment" class="nav-link" data-scroll-target="#responsibility-alignment"><span class="header-section-number">11.7</span> Responsibility Alignment</a></li>
+  <li><a href="#constraint-and-design-alignment" id="toc-constraint-and-design-alignment" class="nav-link" data-scroll-target="#constraint-and-design-alignment"><span class="header-section-number">11.8</span> Constraint and Design Alignment</a></li>
+  <li><a href="#constraint-satisfaction" id="toc-constraint-satisfaction" class="nav-link" data-scroll-target="#constraint-satisfaction"><span class="header-section-number">11.9</span> Constraint Satisfaction</a></li>
+  <li><a href="#budget-coherence" id="toc-budget-coherence" class="nav-link" data-scroll-target="#budget-coherence"><span class="header-section-number">11.10</span> Budget Coherence</a></li>
+  <li><a href="#naming-and-canonicalization-consistency" id="toc-naming-and-canonicalization-consistency" class="nav-link" data-scroll-target="#naming-and-canonicalization-consistency"><span class="header-section-number">11.11</span> Naming and Canonicalization Consistency</a></li>
+  <li><a href="#canonical-naming" id="toc-canonical-naming" class="nav-link" data-scroll-target="#canonical-naming"><span class="header-section-number">11.12</span> Canonical Naming</a></li>
+  <li><a href="#duplicate-entities" id="toc-duplicate-entities" class="nav-link" data-scroll-target="#duplicate-entities"><span class="header-section-number">11.13</span> Duplicate Entities</a></li>
+  <li><a href="#retrievability" id="toc-retrievability" class="nav-link" data-scroll-target="#retrievability"><span class="header-section-number">11.14</span> Retrievability</a></li>
+  <li><a href="#consistency-findings-common-misalignment-patterns" id="toc-consistency-findings-common-misalignment-patterns" class="nav-link" data-scroll-target="#consistency-findings-common-misalignment-patterns"><span class="header-section-number">11.15</span> Consistency Findings: Common Misalignment Patterns</a></li>
+  <li><a href="#capability-without-workflow" id="toc-capability-without-workflow" class="nav-link" data-scroll-target="#capability-without-workflow"><span class="header-section-number">11.16</span> Capability Without Workflow</a></li>
+  <li><a href="#workflow-without-interface" id="toc-workflow-without-interface" class="nav-link" data-scroll-target="#workflow-without-interface"><span class="header-section-number">11.17</span> Workflow Without Interface</a></li>
+  <li><a href="#interface-without-purpose" id="toc-interface-without-purpose" class="nav-link" data-scroll-target="#interface-without-purpose"><span class="header-section-number">11.18</span> Interface Without Purpose</a></li>
+  <li><a href="#data-without-owner" id="toc-data-without-owner" class="nav-link" data-scroll-target="#data-without-owner"><span class="header-section-number">11.19</span> Data Without Owner</a></li>
+  <li><a href="#constraint-without-enforcement" id="toc-constraint-without-enforcement" class="nav-link" data-scroll-target="#constraint-without-enforcement"><span class="header-section-number">11.20</span> Constraint Without Enforcement</a></li>
+  <li><a href="#cross-slot-alignment-as-structural-coherence" id="toc-cross-slot-alignment-as-structural-coherence" class="nav-link" data-scroll-target="#cross-slot-alignment-as-structural-coherence"><span class="header-section-number">11.21</span> Cross-Slot Alignment as Structural Coherence</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-04.html">Part II — Evaluation Metrics v0.1: The Scorecard</a></li><li class="breadcrumb-item"><a href="./chapter-05.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 5 — Consistency Metrics (Cross-Slot Alignment)</span></a></li></ol></nav>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-04.html">Part II — Evaluation Metrics v0.1: The Scorecard</a></li><li class="breadcrumb-item"><a href="./chapter-05.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Consistency Metrics (Cross-Slot Alignment)</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 5 — Consistency Metrics (Cross-Slot Alignment)</span></h1>
+<h1 class="title"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Consistency Metrics (Cross-Slot Alignment)</span></h1>
 </div>
 
 
@@ -517,8 +679,8 @@ Cross-reference architectural elements</p>
 <p>Semantic coherence</p>
 <p>Consistency metrics measure whether architectural descriptions across slots <strong>describe the same system reality</strong>.</p>
 <hr>
-<section id="capabilityworkflowinterface-alignment" class="level1" data-number="12">
-<h1 data-number="12"><span class="header-section-number">12</span> 5.1 Capability–Workflow–Interface Alignment</h1>
+<section id="capabilityworkflowinterface-alignment" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="capabilityworkflowinterface-alignment"><span class="header-section-number">11.1</span> Capability–Workflow–Interface Alignment</h2>
 <p>A core property of architecture is the alignment between system intent, behavior, and interaction mechanisms.</p>
 <p>Three blueprint slots define these dimensions.</p>
 <p>Capability<br>
@@ -543,24 +705,25 @@ Trace functional pathways</p>
 <p>Constraints</p>
 <p>Behavioral consistency</p>
 <hr>
-<section id="capability-coverage" class="level2" data-number="12.1">
-<h2 data-number="12.1" class="anchored" data-anchor-id="capability-coverage"><span class="header-section-number">12.1</span> Capability Coverage</h2>
+</section>
+<section id="capability-coverage" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="capability-coverage"><span class="header-section-number">11.2</span> Capability Coverage</h2>
 <p>Each capability should be supported by at least one workflow that operationalizes it.</p>
 <p>Capability Coverage =</p>
 <p>Capabilities with workflows / Total capabilities</p>
 <p>Low coverage indicates that declared system goals cannot be executed.</p>
 <hr>
 </section>
-<section id="workflow-realization" class="level2" data-number="12.2">
-<h2 data-number="12.2" class="anchored" data-anchor-id="workflow-realization"><span class="header-section-number">12.2</span> Workflow Realization</h2>
+<section id="workflow-realization" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="workflow-realization"><span class="header-section-number">11.3</span> Workflow Realization</h2>
 <p>Each workflow should map to concrete interfaces between components.</p>
 <p>Workflow Realization =</p>
 <p>Workflow steps mapped to interfaces / Total workflow steps</p>
 <p>Unmapped steps indicate missing implementation pathways.</p>
 <hr>
 </section>
-<section id="interface-justification" class="level2" data-number="12.3">
-<h2 data-number="12.3" class="anchored" data-anchor-id="interface-justification"><span class="header-section-number">12.3</span> Interface Justification</h2>
+<section id="interface-justification" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="interface-justification"><span class="header-section-number">11.4</span> Interface Justification</h2>
 <p>Interfaces should exist because workflows require them.</p>
 <p>Interfaces that are not associated with workflows may indicate:</p>
 <ul>
@@ -578,9 +741,8 @@ Trace workflow dependencies</p>
 <p>High alignment indicates that the architecture connects <strong>intent, behavior, and interaction mechanisms</strong> coherently.</p>
 <hr>
 </section>
-</section>
-<section id="data-ownership-and-component-responsibility-alignment" class="level1" data-number="13">
-<h1 data-number="13"><span class="header-section-number">13</span> 5.2 Data Ownership and Component Responsibility Alignment</h1>
+<section id="data-ownership-and-component-responsibility-alignment" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="data-ownership-and-component-responsibility-alignment"><span class="header-section-number">11.5</span> Data Ownership and Component Responsibility Alignment</h2>
 <p>Architecture must clearly define which components are responsible for specific data resources.</p>
 <p>Data ownership determines:</p>
 <ul>
@@ -605,8 +767,9 @@ Match ownership declarations</p>
 <p>Constraints</p>
 <p>Single-writer rule</p>
 <hr>
-<section id="ownership-uniqueness" class="level2" data-number="13.1">
-<h2 data-number="13.1" class="anchored" data-anchor-id="ownership-uniqueness"><span class="header-section-number">13.1</span> Ownership Uniqueness</h2>
+</section>
+<section id="ownership-uniqueness" class="level2" data-number="11.6">
+<h2 data-number="11.6" class="anchored" data-anchor-id="ownership-uniqueness"><span class="header-section-number">11.6</span> Ownership Uniqueness</h2>
 <p>Each critical data resource should have a single authoritative owner.</p>
 <p>Multiple owners often introduce problems such as:</p>
 <ul>
@@ -618,8 +781,8 @@ Match ownership declarations</p>
 <p>Resources with single owner / Total resources</p>
 <hr>
 </section>
-<section id="responsibility-alignment" class="level2" data-number="13.2">
-<h2 data-number="13.2" class="anchored" data-anchor-id="responsibility-alignment"><span class="header-section-number">13.2</span> Responsibility Alignment</h2>
+<section id="responsibility-alignment" class="level2" data-number="11.7">
+<h2 data-number="11.7" class="anchored" data-anchor-id="responsibility-alignment"><span class="header-section-number">11.7</span> Responsibility Alignment</h2>
 <p>Components responsible for data should also appear in workflows that modify that data.</p>
 <p>If workflows modify data owned by other components without explicit interfaces, the architecture may violate encapsulation principles.</p>
 <p>Objects<br>
@@ -631,9 +794,8 @@ Verify workflow ownership consistency</p>
 <p>Ownership alignment ensures that <strong>authority, responsibility, and workflow behavior are consistent</strong>.</p>
 <hr>
 </section>
-</section>
-<section id="constraint-and-design-alignment" class="level1" data-number="14">
-<h1 data-number="14"><span class="header-section-number">14</span> 5.3 Constraint and Design Alignment</h1>
+<section id="constraint-and-design-alignment" class="level2" data-number="11.8">
+<h2 data-number="11.8" class="anchored" data-anchor-id="constraint-and-design-alignment"><span class="header-section-number">11.8</span> Constraint and Design Alignment</h2>
 <p>Architectures often declare operational constraints.</p>
 <p>Examples include:</p>
 <ul>
@@ -658,8 +820,9 @@ Compare constraints with structural decisions</p>
 <p>Constraints</p>
 <p>Operational feasibility</p>
 <hr>
-<section id="constraint-satisfaction" class="level2" data-number="14.1">
-<h2 data-number="14.1" class="anchored" data-anchor-id="constraint-satisfaction"><span class="header-section-number">14.1</span> Constraint Satisfaction</h2>
+</section>
+<section id="constraint-satisfaction" class="level2" data-number="11.9">
+<h2 data-number="11.9" class="anchored" data-anchor-id="constraint-satisfaction"><span class="header-section-number">11.9</span> Constraint Satisfaction</h2>
 <p>Evaluation verifies whether design choices support declared constraints.</p>
 <p>Example cases:</p>
 <p>Latency Constraint<br>
@@ -671,8 +834,8 @@ Architecture introduces excessive replication layers.</p>
 <p>Each mismatch indicates that the architecture <strong>violates its own declared constraints</strong>.</p>
 <hr>
 </section>
-<section id="budget-coherence" class="level2" data-number="14.2">
-<h2 data-number="14.2" class="anchored" data-anchor-id="budget-coherence"><span class="header-section-number">14.2</span> Budget Coherence</h2>
+<section id="budget-coherence" class="level2" data-number="11.10">
+<h2 data-number="11.10" class="anchored" data-anchor-id="budget-coherence"><span class="header-section-number">11.10</span> Budget Coherence</h2>
 <p>Some constraints operate as budgets.</p>
 <p>Examples include:</p>
 <ul>
@@ -690,9 +853,8 @@ Aggregate resource consumption</p>
 <p>Constraint alignment ensures that architecture is <strong>self-consistent with its operational limits</strong>.</p>
 <hr>
 </section>
-</section>
-<section id="naming-and-canonicalization-consistency" class="level1" data-number="15">
-<h1 data-number="15"><span class="header-section-number">15</span> 5.4 Naming and Canonicalization Consistency</h1>
+<section id="naming-and-canonicalization-consistency" class="level2" data-number="11.11">
+<h2 data-number="11.11" class="anchored" data-anchor-id="naming-and-canonicalization-consistency"><span class="header-section-number">11.11</span> Naming and Canonicalization Consistency</h2>
 <p>Architectural artifacts often contain large numbers of identifiers.</p>
 <p>Examples include:</p>
 <ul>
@@ -717,8 +879,9 @@ Normalize names</p>
 <p>Constraints</p>
 <p>Uniqueness rules</p>
 <hr>
-<section id="canonical-naming" class="level2" data-number="15.1">
-<h2 data-number="15.1" class="anchored" data-anchor-id="canonical-naming"><span class="header-section-number">15.1</span> Canonical Naming</h2>
+</section>
+<section id="canonical-naming" class="level2" data-number="11.12">
+<h2 data-number="11.12" class="anchored" data-anchor-id="canonical-naming"><span class="header-section-number">11.12</span> Canonical Naming</h2>
 <p>Canonical naming ensures that each architectural object has a unique and consistent identifier.</p>
 <p>Examples include:</p>
 <ul>
@@ -734,8 +897,8 @@ Canonical, alias</p>
 Resolve references</p>
 <hr>
 </section>
-<section id="duplicate-entities" class="level2" data-number="15.2">
-<h2 data-number="15.2" class="anchored" data-anchor-id="duplicate-entities"><span class="header-section-number">15.2</span> Duplicate Entities</h2>
+<section id="duplicate-entities" class="level2" data-number="11.13">
+<h2 data-number="11.13" class="anchored" data-anchor-id="duplicate-entities"><span class="header-section-number">11.13</span> Duplicate Entities</h2>
 <p>Inconsistent naming may lead to accidental duplication of architectural objects.</p>
 <p>Examples include:</p>
 <ul>
@@ -746,8 +909,8 @@ Resolve references</p>
 <p>Evaluation should detect such inconsistencies.</p>
 <hr>
 </section>
-<section id="retrievability" class="level2" data-number="15.3">
-<h2 data-number="15.3" class="anchored" data-anchor-id="retrievability"><span class="header-section-number">15.3</span> Retrievability</h2>
+<section id="retrievability" class="level2" data-number="11.14">
+<h2 data-number="11.14" class="anchored" data-anchor-id="retrievability"><span class="header-section-number">11.14</span> Retrievability</h2>
 <p>Consistent naming improves architectural search and retrieval.</p>
 <p>Objects<br>
 Architecture catalog</p>
@@ -758,9 +921,8 @@ Index identifiers</p>
 <p>Naming consistency therefore supports <strong>architectural clarity and tool automation</strong>.</p>
 <hr>
 </section>
-</section>
-<section id="consistency-findings-common-misalignment-patterns" class="level1" data-number="16">
-<h1 data-number="16"><span class="header-section-number">16</span> 5.5 Consistency Findings: Common Misalignment Patterns</h1>
+<section id="consistency-findings-common-misalignment-patterns" class="level2" data-number="11.15">
+<h2 data-number="11.15" class="anchored" data-anchor-id="consistency-findings-common-misalignment-patterns"><span class="header-section-number">11.15</span> Consistency Findings: Common Misalignment Patterns</h2>
 <p>Consistency evaluation frequently reveals recurring architectural problems.</p>
 <p>These patterns can be cataloged as <strong>consistency smells</strong>.</p>
 <p>Objects<br>
@@ -779,36 +941,37 @@ Detect pattern matches</p>
 <p>Semantic coherence</p>
 <p>Common misalignment patterns include the following.</p>
 <hr>
-<section id="capability-without-workflow" class="level2" data-number="16.1">
-<h2 data-number="16.1" class="anchored" data-anchor-id="capability-without-workflow"><span class="header-section-number">16.1</span> Capability Without Workflow</h2>
+</section>
+<section id="capability-without-workflow" class="level2" data-number="11.16">
+<h2 data-number="11.16" class="anchored" data-anchor-id="capability-without-workflow"><span class="header-section-number">11.16</span> Capability Without Workflow</h2>
 <p>A capability is declared but no workflow implements it.</p>
 <p>Implication<br>
 The architecture describes system goals that cannot be executed.</p>
 <hr>
 </section>
-<section id="workflow-without-interface" class="level2" data-number="16.2">
-<h2 data-number="16.2" class="anchored" data-anchor-id="workflow-without-interface"><span class="header-section-number">16.2</span> Workflow Without Interface</h2>
+<section id="workflow-without-interface" class="level2" data-number="11.17">
+<h2 data-number="11.17" class="anchored" data-anchor-id="workflow-without-interface"><span class="header-section-number">11.17</span> Workflow Without Interface</h2>
 <p>A workflow step requires interaction between components but no interface is defined.</p>
 <p>Implication<br>
 Implementation will require undocumented dependencies.</p>
 <hr>
 </section>
-<section id="interface-without-purpose" class="level2" data-number="16.3">
-<h2 data-number="16.3" class="anchored" data-anchor-id="interface-without-purpose"><span class="header-section-number">16.3</span> Interface Without Purpose</h2>
+<section id="interface-without-purpose" class="level2" data-number="11.18">
+<h2 data-number="11.18" class="anchored" data-anchor-id="interface-without-purpose"><span class="header-section-number">11.18</span> Interface Without Purpose</h2>
 <p>An interface exists but is not referenced by any workflow.</p>
 <p>Implication<br>
 Possible architectural drift or unnecessary complexity.</p>
 <hr>
 </section>
-<section id="data-without-owner" class="level2" data-number="16.4">
-<h2 data-number="16.4" class="anchored" data-anchor-id="data-without-owner"><span class="header-section-number">16.4</span> Data Without Owner</h2>
+<section id="data-without-owner" class="level2" data-number="11.19">
+<h2 data-number="11.19" class="anchored" data-anchor-id="data-without-owner"><span class="header-section-number">11.19</span> Data Without Owner</h2>
 <p>A data resource exists without a declared owning component.</p>
 <p>Implication<br>
 Responsibility for consistency and recovery is undefined.</p>
 <hr>
 </section>
-<section id="constraint-without-enforcement" class="level2" data-number="16.5">
-<h2 data-number="16.5" class="anchored" data-anchor-id="constraint-without-enforcement"><span class="header-section-number">16.5</span> Constraint Without Enforcement</h2>
+<section id="constraint-without-enforcement" class="level2" data-number="11.20">
+<h2 data-number="11.20" class="anchored" data-anchor-id="constraint-without-enforcement"><span class="header-section-number">11.20</span> Constraint Without Enforcement</h2>
 <p>A constraint is declared but no architectural mechanism enforces it.</p>
 <p>Example<br>
 Security requirement declared without access control architecture.</p>
@@ -816,9 +979,8 @@ Security requirement declared without access control architecture.</p>
 The constraint is informational rather than enforceable.</p>
 <hr>
 </section>
-</section>
-<section id="cross-slot-alignment-as-structural-coherence" class="level1" data-number="17">
-<h1 data-number="17"><span class="header-section-number">17</span> Cross-Slot Alignment as Structural Coherence</h1>
+<section id="cross-slot-alignment-as-structural-coherence" class="level2" data-number="11.21">
+<h2 data-number="11.21" class="anchored" data-anchor-id="cross-slot-alignment-as-structural-coherence"><span class="header-section-number">11.21</span> Cross-Slot Alignment as Structural Coherence</h2>
 <p>Consistency metrics measure whether the blueprint describes a <strong>coherent system model</strong>.</p>
 <p>Objects<br>
 Blueprint slots</p>
@@ -848,6 +1010,19 @@ Cross-validate structural descriptions</p>
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
@@ -1248,13 +1423,13 @@ Cross-validate structural descriptions</p>
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./chapter-04.html" class="pagination-link" aria-label="Chapter 4 — Kernel Completeness &amp; Integrity Metrics">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 4 — Kernel Completeness &amp; Integrity Metrics</span></span>
+      <a href="./chapter-04.html" class="pagination-link" aria-label="Kernel Completeness &amp; Integrity Metrics">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Kernel Completeness &amp; Integrity Metrics</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./chapter-06.html" class="pagination-link" aria-label="Chapter 6 — Modularity &amp; Coupling Metrics">
-        <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 6 — Modularity &amp; Coupling Metrics</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./chapter-06.html" class="pagination-link" aria-label="Modularity &amp; Coupling Metrics">
+        <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Modularity &amp; Coupling Metrics</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1263,4 +1438,5 @@ Cross-validate structural descriptions</p>
 
 
 
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

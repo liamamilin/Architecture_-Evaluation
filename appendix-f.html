@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>32&nbsp; Appendix F — Smell Catalog v0.1 – Architecture_Evaluation</title>
+<title>32&nbsp; Smell Catalog v0.1 – Architecture Evaluation</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -39,10 +39,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-234501a227967ac462f24af7be37efa8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -70,11 +74,174 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -83,7 +250,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./appendix-a.html">Appendices</a></li><li class="breadcrumb-item"><a href="./appendix-f.html"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix F — Smell Catalog v0.1</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./appendix-a.html">Appendices</a></li><li class="breadcrumb-item"><a href="./appendix-f.html"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Smell Catalog v0.1</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -100,7 +267,10 @@ ul.task-list li input[type="checkbox"] {
       <a href="./index.html" class="sidebar-logo-link">
       </a>
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">Architecture_Evaluation</a> 
+      <a href="./">Architecture Evaluation</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -123,33 +293,40 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
-      <span class="sidebar-item-text sidebar-link text-start">
- <span class="menu-text">front-matter</span></span>
-  </li>
-        <li class="sidebar-item">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">front-matter</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Preface.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Why Evaluation Is the Missing Science</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./ReaderContract.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Reader Contract</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Notation.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Notation</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./EvaluationasanEngineering_Artifact.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Evaluation as an Engineering Artifact</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
@@ -162,19 +339,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 1 — Evaluation Targets: Blueprint, Views, and Systems</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Evaluation Targets: Blueprint, Views, and Systems</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 2 — The Evaluation Stack</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Evaluation Stack</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-03.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 3 — Tradeoffs as First-Class Objects</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Tradeoffs as First-Class Objects</span></span></a>
   </div>
 </li>
       </ul>
@@ -191,43 +368,43 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-04.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 4 — Kernel Completeness &amp; Integrity Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Kernel Completeness &amp; Integrity Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-05.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 5 — Consistency Metrics (Cross-Slot Alignment)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Consistency Metrics (Cross-Slot Alignment)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-06.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 6 — Modularity &amp; Coupling Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Modularity &amp; Coupling Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-07.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 7 — Interface &amp; Contract Quality Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Interface &amp; Contract Quality Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-08.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 8 — Data Ownership &amp; Consistency Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Data Ownership &amp; Consistency Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-09.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 9 — Workflow &amp; Control-Plane Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Workflow &amp; Control-Plane Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-10.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 10 — Constraint &amp; SLO Fitness Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Constraint &amp; SLO Fitness Metrics</span></span></a>
   </div>
 </li>
       </ul>
@@ -244,13 +421,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-11.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 11 — Requirements Quality Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Requirements Quality Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-12.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 12 — Acceptance &amp; Verification Design</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Acceptance &amp; Verification Design</span></span></a>
   </div>
 </li>
       </ul>
@@ -267,13 +444,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 13 — Failure Modes &amp; Resilience Scoring</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Failure Modes &amp; Resilience Scoring</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-14.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Chapter 14 — Security &amp; Trust Boundaries</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Security &amp; Trust Boundaries</span></span></a>
   </div>
 </li>
       </ul>
@@ -290,19 +467,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-15.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Chapter 15 — The Evaluation Workflow</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">The Evaluation Workflow</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-16.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Chapter 16 — Human-in-the-Loop Review &amp; Calibration</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Human-in-the-Loop Review &amp; Calibration</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-17.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Chapter 17 — Levels and Gates: AQL v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Levels and Gates: AQL v0.1</span></span></a>
   </div>
 </li>
       </ul>
@@ -319,13 +496,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-18.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Chapter 18 — Evaluation Case Studies</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Evaluation Case Studies</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-19.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Chapter 19 — Building an Evaluation Benchmark Set</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Building an Evaluation Benchmark Set</span></span></a>
   </div>
 </li>
       </ul>
@@ -342,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-20.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Chapter 20 — Architecture Evaluation Spec v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Architecture Evaluation Spec v0.1</span></span></a>
   </div>
 </li>
       </ul>
@@ -359,57 +536,51 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-a.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Appendix A — Metrics Catalog v0.1 (YAML)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Metrics Catalog v0.1 (YAML)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-b.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Appendix B — Scoring &amp; Weighting Spec v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Scoring &amp; Weighting Spec v0.1</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-c.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Appendix C — Gate Rules v0.1 (Hard vs Soft Gates)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Gate Rules v0.1 (Hard vs Soft Gates)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-d.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix D — Evaluation Report Schema (Machine + Human)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Evaluation Report Schema (Machine + Human)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-e.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix E — AQL Score Sheet &amp; Evaluation Templates v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">AQL Score Sheet &amp; Evaluation Templates v0.1</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-f.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix F — Smell Catalog v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Smell Catalog v0.1</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-g.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix G — Comprehensive Evaluation Reports v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Comprehensive Evaluation Reports v0.1</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./intro.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="./summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -428,46 +599,39 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#f.1-requirements-smells" id="toc-f.1-requirements-smells" class="nav-link active" data-scroll-target="#f.1-requirements-smells"><span class="header-section-number">33</span> F.1 Requirements Smells</a>
-  <ul class="collapse">
-  <li><a href="#rq-01-vague-requirement" id="toc-rq-01-vague-requirement" class="nav-link" data-scroll-target="#rq-01-vague-requirement"><span class="header-section-number">33.1</span> RQ-01 — Vague Requirement</a></li>
-  <li><a href="#rq-02-unverifiable-requirement" id="toc-rq-02-unverifiable-requirement" class="nav-link" data-scroll-target="#rq-02-unverifiable-requirement"><span class="header-section-number">33.2</span> RQ-02 — Unverifiable Requirement</a></li>
-  <li><a href="#rq-03-orphan-requirement" id="toc-rq-03-orphan-requirement" class="nav-link" data-scroll-target="#rq-03-orphan-requirement"><span class="header-section-number">33.3</span> RQ-03 — Orphan Requirement</a></li>
-  <li><a href="#rq-04-hidden-constraint" id="toc-rq-04-hidden-constraint" class="nav-link" data-scroll-target="#rq-04-hidden-constraint"><span class="header-section-number">33.4</span> RQ-04 — Hidden Constraint</a></li>
-  </ul></li>
-  <li><a href="#f.2-contract-smells" id="toc-f.2-contract-smells" class="nav-link" data-scroll-target="#f.2-contract-smells"><span class="header-section-number">34</span> F.2 Contract Smells</a>
-  <ul class="collapse">
-  <li><a href="#ct-01-schema-less-interface" id="toc-ct-01-schema-less-interface" class="nav-link" data-scroll-target="#ct-01-schema-less-interface"><span class="header-section-number">34.1</span> CT-01 — Schema-Less Interface</a></li>
-  <li><a href="#ct-02-versionless-interface" id="toc-ct-02-versionless-interface" class="nav-link" data-scroll-target="#ct-02-versionless-interface"><span class="header-section-number">34.2</span> CT-02 — Versionless Interface</a></li>
-  <li><a href="#ct-03-overloaded-interface" id="toc-ct-03-overloaded-interface" class="nav-link" data-scroll-target="#ct-03-overloaded-interface"><span class="header-section-number">34.3</span> CT-03 — Overloaded Interface</a></li>
-  <li><a href="#ct-04-implicit-contract-semantics" id="toc-ct-04-implicit-contract-semantics" class="nav-link" data-scroll-target="#ct-04-implicit-contract-semantics"><span class="header-section-number">34.4</span> CT-04 — Implicit Contract Semantics</a></li>
-  </ul></li>
-  <li><a href="#f.3-data-architecture-smells" id="toc-f.3-data-architecture-smells" class="nav-link" data-scroll-target="#f.3-data-architecture-smells"><span class="header-section-number">35</span> F.3 Data Architecture Smells</a>
-  <ul class="collapse">
-  <li><a href="#dt-01-multi-writer-data" id="toc-dt-01-multi-writer-data" class="nav-link" data-scroll-target="#dt-01-multi-writer-data"><span class="header-section-number">35.1</span> DT-01 — Multi-Writer Data</a></li>
-  <li><a href="#dt-02-dual-writes" id="toc-dt-02-dual-writes" class="nav-link" data-scroll-target="#dt-02-dual-writes"><span class="header-section-number">35.2</span> DT-02 — Dual Writes</a></li>
-  <li><a href="#dt-03-hidden-data-ownership" id="toc-dt-03-hidden-data-ownership" class="nav-link" data-scroll-target="#dt-03-hidden-data-ownership"><span class="header-section-number">35.3</span> DT-03 — Hidden Data Ownership</a></li>
-  <li><a href="#dt-04-unclassified-sensitive-data" id="toc-dt-04-unclassified-sensitive-data" class="nav-link" data-scroll-target="#dt-04-unclassified-sensitive-data"><span class="header-section-number">35.4</span> DT-04 — Unclassified Sensitive Data</a></li>
-  </ul></li>
-  <li><a href="#f.4-workflow-control-plane-smells" id="toc-f.4-workflow-control-plane-smells" class="nav-link" data-scroll-target="#f.4-workflow-control-plane-smells"><span class="header-section-number">36</span> F.4 Workflow &amp; Control-Plane Smells</a>
-  <ul class="collapse">
-  <li><a href="#wf-01-orchestration-spaghetti" id="toc-wf-01-orchestration-spaghetti" class="nav-link" data-scroll-target="#wf-01-orchestration-spaghetti"><span class="header-section-number">36.1</span> WF-01 — Orchestration Spaghetti</a></li>
-  <li><a href="#wf-02-retry-storm" id="toc-wf-02-retry-storm" class="nav-link" data-scroll-target="#wf-02-retry-storm"><span class="header-section-number">36.2</span> WF-02 — Retry Storm</a></li>
-  <li><a href="#wf-03-unobservable-workflow" id="toc-wf-03-unobservable-workflow" class="nav-link" data-scroll-target="#wf-03-unobservable-workflow"><span class="header-section-number">36.3</span> WF-03 — Unobservable Workflow</a></li>
-  <li><a href="#wf-04-synchronous-dependency-chain" id="toc-wf-04-synchronous-dependency-chain" class="nav-link" data-scroll-target="#wf-04-synchronous-dependency-chain"><span class="header-section-number">36.4</span> WF-04 — Synchronous Dependency Chain</a></li>
-  </ul></li>
-  <li><a href="#f.5-smell-detection-workflow" id="toc-f.5-smell-detection-workflow" class="nav-link" data-scroll-target="#f.5-smell-detection-workflow"><span class="header-section-number">37</span> F.5 Smell Detection Workflow</a></li>
-  <li><a href="#f.6-smell-severity-classification" id="toc-f.6-smell-severity-classification" class="nav-link" data-scroll-target="#f.6-smell-severity-classification"><span class="header-section-number">38</span> F.6 Smell Severity Classification</a></li>
-  <li><a href="#f.7-role-of-the-smell-catalog" id="toc-f.7-role-of-the-smell-catalog" class="nav-link" data-scroll-target="#f.7-role-of-the-smell-catalog"><span class="header-section-number">39</span> F.7 Role of the Smell Catalog</a></li>
+  <li><a href="#f.1-requirements-smells" id="toc-f.1-requirements-smells" class="nav-link active" data-scroll-target="#f.1-requirements-smells"><span class="header-section-number">32.1</span> F.1 Requirements Smells</a></li>
+  <li><a href="#rq-01-vague-requirement" id="toc-rq-01-vague-requirement" class="nav-link" data-scroll-target="#rq-01-vague-requirement"><span class="header-section-number">32.2</span> RQ-01 — Vague Requirement</a></li>
+  <li><a href="#rq-02-unverifiable-requirement" id="toc-rq-02-unverifiable-requirement" class="nav-link" data-scroll-target="#rq-02-unverifiable-requirement"><span class="header-section-number">32.3</span> RQ-02 — Unverifiable Requirement</a></li>
+  <li><a href="#rq-03-orphan-requirement" id="toc-rq-03-orphan-requirement" class="nav-link" data-scroll-target="#rq-03-orphan-requirement"><span class="header-section-number">32.4</span> RQ-03 — Orphan Requirement</a></li>
+  <li><a href="#rq-04-hidden-constraint" id="toc-rq-04-hidden-constraint" class="nav-link" data-scroll-target="#rq-04-hidden-constraint"><span class="header-section-number">32.5</span> RQ-04 — Hidden Constraint</a></li>
+  <li><a href="#f.2-contract-smells" id="toc-f.2-contract-smells" class="nav-link" data-scroll-target="#f.2-contract-smells"><span class="header-section-number">32.6</span> F.2 Contract Smells</a></li>
+  <li><a href="#ct-01-schema-less-interface" id="toc-ct-01-schema-less-interface" class="nav-link" data-scroll-target="#ct-01-schema-less-interface"><span class="header-section-number">32.7</span> CT-01 — Schema-Less Interface</a></li>
+  <li><a href="#ct-02-versionless-interface" id="toc-ct-02-versionless-interface" class="nav-link" data-scroll-target="#ct-02-versionless-interface"><span class="header-section-number">32.8</span> CT-02 — Versionless Interface</a></li>
+  <li><a href="#ct-03-overloaded-interface" id="toc-ct-03-overloaded-interface" class="nav-link" data-scroll-target="#ct-03-overloaded-interface"><span class="header-section-number">32.9</span> CT-03 — Overloaded Interface</a></li>
+  <li><a href="#ct-04-implicit-contract-semantics" id="toc-ct-04-implicit-contract-semantics" class="nav-link" data-scroll-target="#ct-04-implicit-contract-semantics"><span class="header-section-number">32.10</span> CT-04 — Implicit Contract Semantics</a></li>
+  <li><a href="#f.3-data-architecture-smells" id="toc-f.3-data-architecture-smells" class="nav-link" data-scroll-target="#f.3-data-architecture-smells"><span class="header-section-number">32.11</span> F.3 Data Architecture Smells</a></li>
+  <li><a href="#dt-01-multi-writer-data" id="toc-dt-01-multi-writer-data" class="nav-link" data-scroll-target="#dt-01-multi-writer-data"><span class="header-section-number">32.12</span> DT-01 — Multi-Writer Data</a></li>
+  <li><a href="#dt-02-dual-writes" id="toc-dt-02-dual-writes" class="nav-link" data-scroll-target="#dt-02-dual-writes"><span class="header-section-number">32.13</span> DT-02 — Dual Writes</a></li>
+  <li><a href="#dt-03-hidden-data-ownership" id="toc-dt-03-hidden-data-ownership" class="nav-link" data-scroll-target="#dt-03-hidden-data-ownership"><span class="header-section-number">32.14</span> DT-03 — Hidden Data Ownership</a></li>
+  <li><a href="#dt-04-unclassified-sensitive-data" id="toc-dt-04-unclassified-sensitive-data" class="nav-link" data-scroll-target="#dt-04-unclassified-sensitive-data"><span class="header-section-number">32.15</span> DT-04 — Unclassified Sensitive Data</a></li>
+  <li><a href="#f.4-workflow-control-plane-smells" id="toc-f.4-workflow-control-plane-smells" class="nav-link" data-scroll-target="#f.4-workflow-control-plane-smells"><span class="header-section-number">32.16</span> F.4 Workflow &amp; Control-Plane Smells</a></li>
+  <li><a href="#wf-01-orchestration-spaghetti" id="toc-wf-01-orchestration-spaghetti" class="nav-link" data-scroll-target="#wf-01-orchestration-spaghetti"><span class="header-section-number">32.17</span> WF-01 — Orchestration Spaghetti</a></li>
+  <li><a href="#wf-02-retry-storm" id="toc-wf-02-retry-storm" class="nav-link" data-scroll-target="#wf-02-retry-storm"><span class="header-section-number">32.18</span> WF-02 — Retry Storm</a></li>
+  <li><a href="#wf-03-unobservable-workflow" id="toc-wf-03-unobservable-workflow" class="nav-link" data-scroll-target="#wf-03-unobservable-workflow"><span class="header-section-number">32.19</span> WF-03 — Unobservable Workflow</a></li>
+  <li><a href="#wf-04-synchronous-dependency-chain" id="toc-wf-04-synchronous-dependency-chain" class="nav-link" data-scroll-target="#wf-04-synchronous-dependency-chain"><span class="header-section-number">32.20</span> WF-04 — Synchronous Dependency Chain</a></li>
+  <li><a href="#f.5-smell-detection-workflow" id="toc-f.5-smell-detection-workflow" class="nav-link" data-scroll-target="#f.5-smell-detection-workflow"><span class="header-section-number">32.21</span> F.5 Smell Detection Workflow</a></li>
+  <li><a href="#f.6-smell-severity-classification" id="toc-f.6-smell-severity-classification" class="nav-link" data-scroll-target="#f.6-smell-severity-classification"><span class="header-section-number">32.22</span> F.6 Smell Severity Classification</a></li>
+  <li><a href="#f.7-role-of-the-smell-catalog" id="toc-f.7-role-of-the-smell-catalog" class="nav-link" data-scroll-target="#f.7-role-of-the-smell-catalog"><span class="header-section-number">32.23</span> F.7 Role of the Smell Catalog</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./appendix-a.html">Appendices</a></li><li class="breadcrumb-item"><a href="./appendix-f.html"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix F — Smell Catalog v0.1</span></a></li></ol></nav>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./appendix-a.html">Appendices</a></li><li class="breadcrumb-item"><a href="./appendix-f.html"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Smell Catalog v0.1</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix F — Smell Catalog v0.1</span></h1>
+<h1 class="title"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Smell Catalog v0.1</span></h1>
 </div>
 
 
@@ -517,8 +681,8 @@ Detect, classify, remediate</p>
 <li><p>Workflow/control-plane smells</p></li>
 </ul>
 <hr>
-<section id="f.1-requirements-smells" class="level1" data-number="33">
-<h1 data-number="33"><span class="header-section-number">33</span> F.1 Requirements Smells</h1>
+<section id="f.1-requirements-smells" class="level2" data-number="32.1">
+<h2 data-number="32.1" class="anchored" data-anchor-id="f.1-requirements-smells"><span class="header-section-number">32.1</span> F.1 Requirements Smells</h2>
 <p>Requirements define architectural intent. Poorly structured requirements propagate ambiguity throughout the architecture.</p>
 <p>Objects<br>
 Requirement statements</p>
@@ -531,8 +695,9 @@ Analyze requirement quality</p>
 → Spec Analysis<br>
 → Smell Detection</p>
 <hr>
-<section id="rq-01-vague-requirement" class="level2" data-number="33.1">
-<h2 data-number="33.1" class="anchored" data-anchor-id="rq-01-vague-requirement"><span class="header-section-number">33.1</span> RQ-01 — Vague Requirement</h2>
+</section>
+<section id="rq-01-vague-requirement" class="level2" data-number="32.2">
+<h2 data-number="32.2" class="anchored" data-anchor-id="rq-01-vague-requirement"><span class="header-section-number">32.2</span> RQ-01 — Vague Requirement</h2>
 <p>A requirement describes desired behavior using subjective language without measurable criteria.</p>
 <p>Example</p>
 <p>“The system should be fast.”</p>
@@ -544,8 +709,8 @@ Analyze requirement quality</p>
 <p>“API responses must complete within 200 ms under normal load.”</p>
 <hr>
 </section>
-<section id="rq-02-unverifiable-requirement" class="level2" data-number="33.2">
-<h2 data-number="33.2" class="anchored" data-anchor-id="rq-02-unverifiable-requirement"><span class="header-section-number">33.2</span> RQ-02 — Unverifiable Requirement</h2>
+<section id="rq-02-unverifiable-requirement" class="level2" data-number="32.3">
+<h2 data-number="32.3" class="anchored" data-anchor-id="rq-02-unverifiable-requirement"><span class="header-section-number">32.3</span> RQ-02 — Unverifiable Requirement</h2>
 <p>The requirement cannot be validated through testing or observation.</p>
 <p>Example</p>
 <p>“The interface should feel intuitive.”</p>
@@ -555,8 +720,8 @@ Analyze requirement quality</p>
 <p>Define objective usability or interaction metrics.</p>
 <hr>
 </section>
-<section id="rq-03-orphan-requirement" class="level2" data-number="33.3">
-<h2 data-number="33.3" class="anchored" data-anchor-id="rq-03-orphan-requirement"><span class="header-section-number">33.3</span> RQ-03 — Orphan Requirement</h2>
+<section id="rq-03-orphan-requirement" class="level2" data-number="32.4">
+<h2 data-number="32.4" class="anchored" data-anchor-id="rq-03-orphan-requirement"><span class="header-section-number">32.4</span> RQ-03 — Orphan Requirement</h2>
 <p>A requirement exists without linkage to architectural capabilities.</p>
 <p>Objects<br>
 Requirement artifacts</p>
@@ -571,8 +736,8 @@ Detect missing traceability</p>
 <p>Requirement → Capability → Workflow → Interface</p>
 <hr>
 </section>
-<section id="rq-04-hidden-constraint" class="level2" data-number="33.4">
-<h2 data-number="33.4" class="anchored" data-anchor-id="rq-04-hidden-constraint"><span class="header-section-number">33.4</span> RQ-04 — Hidden Constraint</h2>
+<section id="rq-04-hidden-constraint" class="level2" data-number="32.5">
+<h2 data-number="32.5" class="anchored" data-anchor-id="rq-04-hidden-constraint"><span class="header-section-number">32.5</span> RQ-04 — Hidden Constraint</h2>
 <p>A requirement implicitly assumes architectural constraints without declaring them.</p>
 <p>Example</p>
 <p>Requirement assumes strict consistency but does not specify it.</p>
@@ -582,9 +747,8 @@ Detect missing traceability</p>
 <p>Explicitly define constraint parameters.</p>
 <hr>
 </section>
-</section>
-<section id="f.2-contract-smells" class="level1" data-number="34">
-<h1 data-number="34"><span class="header-section-number">34</span> F.2 Contract Smells</h1>
+<section id="f.2-contract-smells" class="level2" data-number="32.6">
+<h2 data-number="32.6" class="anchored" data-anchor-id="f.2-contract-smells"><span class="header-section-number">32.6</span> F.2 Contract Smells</h2>
 <p>Interface contracts define communication boundaries between components.</p>
 <p>Weak contracts often lead to integration failures and brittle system interactions.</p>
 <p>Objects<br>
@@ -598,8 +762,9 @@ Evaluate contract quality</p>
 → Contract Analysis<br>
 → Smell Detection</p>
 <hr>
-<section id="ct-01-schema-less-interface" class="level2" data-number="34.1">
-<h2 data-number="34.1" class="anchored" data-anchor-id="ct-01-schema-less-interface"><span class="header-section-number">34.1</span> CT-01 — Schema-Less Interface</h2>
+</section>
+<section id="ct-01-schema-less-interface" class="level2" data-number="32.7">
+<h2 data-number="32.7" class="anchored" data-anchor-id="ct-01-schema-less-interface"><span class="header-section-number">32.7</span> CT-01 — Schema-Less Interface</h2>
 <p>The interface lacks formal schema or type definitions.</p>
 <p>Problem</p>
 <p>Consumers and providers interpret data differently.</p>
@@ -611,8 +776,8 @@ Protocol Buffers<br>
 OpenAPI specification</p>
 <hr>
 </section>
-<section id="ct-02-versionless-interface" class="level2" data-number="34.2">
-<h2 data-number="34.2" class="anchored" data-anchor-id="ct-02-versionless-interface"><span class="header-section-number">34.2</span> CT-02 — Versionless Interface</h2>
+<section id="ct-02-versionless-interface" class="level2" data-number="32.8">
+<h2 data-number="32.8" class="anchored" data-anchor-id="ct-02-versionless-interface"><span class="header-section-number">32.8</span> CT-02 — Versionless Interface</h2>
 <p>Interface evolution occurs without versioning discipline.</p>
 <p>Problem</p>
 <p>Backward compatibility becomes unpredictable.</p>
@@ -622,8 +787,8 @@ OpenAPI specification</p>
 <p>v1 / v2 endpoints or semantic versioning.</p>
 <hr>
 </section>
-<section id="ct-03-overloaded-interface" class="level2" data-number="34.3">
-<h2 data-number="34.3" class="anchored" data-anchor-id="ct-03-overloaded-interface"><span class="header-section-number">34.3</span> CT-03 — Overloaded Interface</h2>
+<section id="ct-03-overloaded-interface" class="level2" data-number="32.9">
+<h2 data-number="32.9" class="anchored" data-anchor-id="ct-03-overloaded-interface"><span class="header-section-number">32.9</span> CT-03 — Overloaded Interface</h2>
 <p>A single interface performs multiple unrelated functions.</p>
 <p>Objects<br>
 Interface operations</p>
@@ -635,8 +800,8 @@ Focused, overloaded</p>
 <p>Split into domain-focused interfaces.</p>
 <hr>
 </section>
-<section id="ct-04-implicit-contract-semantics" class="level2" data-number="34.4">
-<h2 data-number="34.4" class="anchored" data-anchor-id="ct-04-implicit-contract-semantics"><span class="header-section-number">34.4</span> CT-04 — Implicit Contract Semantics</h2>
+<section id="ct-04-implicit-contract-semantics" class="level2" data-number="32.10">
+<h2 data-number="32.10" class="anchored" data-anchor-id="ct-04-implicit-contract-semantics"><span class="header-section-number">32.10</span> CT-04 — Implicit Contract Semantics</h2>
 <p>Interface behavior relies on undocumented conventions.</p>
 <p>Example</p>
 <p>Field meanings defined only in code comments.</p>
@@ -646,9 +811,8 @@ Focused, overloaded</p>
 <p>Document semantics in contract specification.</p>
 <hr>
 </section>
-</section>
-<section id="f.3-data-architecture-smells" class="level1" data-number="35">
-<h1 data-number="35"><span class="header-section-number">35</span> F.3 Data Architecture Smells</h1>
+<section id="f.3-data-architecture-smells" class="level2" data-number="32.11">
+<h2 data-number="32.11" class="anchored" data-anchor-id="f.3-data-architecture-smells"><span class="header-section-number">32.11</span> F.3 Data Architecture Smells</h2>
 <p>Data architecture defines ownership, consistency, and lifecycle policies.</p>
 <p>Data smells frequently cause operational and reliability issues.</p>
 <p>Objects<br>
@@ -662,8 +826,9 @@ Analyze ownership and access patterns</p>
 → Ownership Analysis<br>
 → Smell Detection</p>
 <hr>
-<section id="dt-01-multi-writer-data" class="level2" data-number="35.1">
-<h2 data-number="35.1" class="anchored" data-anchor-id="dt-01-multi-writer-data"><span class="header-section-number">35.1</span> DT-01 — Multi-Writer Data</h2>
+</section>
+<section id="dt-01-multi-writer-data" class="level2" data-number="32.12">
+<h2 data-number="32.12" class="anchored" data-anchor-id="dt-01-multi-writer-data"><span class="header-section-number">32.12</span> DT-01 — Multi-Writer Data</h2>
 <p>Multiple services write to the same dataset.</p>
 <p>Problem</p>
 <p>Conflicting updates cause data inconsistencies.</p>
@@ -671,8 +836,8 @@ Analyze ownership and access patterns</p>
 <p>Define a <strong>single-writer ownership model</strong>.</p>
 <hr>
 </section>
-<section id="dt-02-dual-writes" class="level2" data-number="35.2">
-<h2 data-number="35.2" class="anchored" data-anchor-id="dt-02-dual-writes"><span class="header-section-number">35.2</span> DT-02 — Dual Writes</h2>
+<section id="dt-02-dual-writes" class="level2" data-number="32.13">
+<h2 data-number="32.13" class="anchored" data-anchor-id="dt-02-dual-writes"><span class="header-section-number">32.13</span> DT-02 — Dual Writes</h2>
 <p>A service writes the same data to multiple storage systems simultaneously.</p>
 <p>Problem</p>
 <p>Partial failures produce inconsistent states.</p>
@@ -680,8 +845,8 @@ Analyze ownership and access patterns</p>
 <p>Introduce event-based synchronization or transactional outbox patterns.</p>
 <hr>
 </section>
-<section id="dt-03-hidden-data-ownership" class="level2" data-number="35.3">
-<h2 data-number="35.3" class="anchored" data-anchor-id="dt-03-hidden-data-ownership"><span class="header-section-number">35.3</span> DT-03 — Hidden Data Ownership</h2>
+<section id="dt-03-hidden-data-ownership" class="level2" data-number="32.14">
+<h2 data-number="32.14" class="anchored" data-anchor-id="dt-03-hidden-data-ownership"><span class="header-section-number">32.14</span> DT-03 — Hidden Data Ownership</h2>
 <p>Data ownership is unclear or undocumented.</p>
 <p>Problem</p>
 <p>No system component is responsible for data correctness.</p>
@@ -689,8 +854,8 @@ Analyze ownership and access patterns</p>
 <p>Define explicit ownership for each data entity.</p>
 <hr>
 </section>
-<section id="dt-04-unclassified-sensitive-data" class="level2" data-number="35.4">
-<h2 data-number="35.4" class="anchored" data-anchor-id="dt-04-unclassified-sensitive-data"><span class="header-section-number">35.4</span> DT-04 — Unclassified Sensitive Data</h2>
+<section id="dt-04-unclassified-sensitive-data" class="level2" data-number="32.15">
+<h2 data-number="32.15" class="anchored" data-anchor-id="dt-04-unclassified-sensitive-data"><span class="header-section-number">32.15</span> DT-04 — Unclassified Sensitive Data</h2>
 <p>Sensitive data is not classified or protected appropriately.</p>
 <p>Problem</p>
 <p>Security risks and compliance violations.</p>
@@ -703,9 +868,8 @@ Sensitive<br>
 Restricted</p>
 <hr>
 </section>
-</section>
-<section id="f.4-workflow-control-plane-smells" class="level1" data-number="36">
-<h1 data-number="36"><span class="header-section-number">36</span> F.4 Workflow &amp; Control-Plane Smells</h1>
+<section id="f.4-workflow-control-plane-smells" class="level2" data-number="32.16">
+<h2 data-number="32.16" class="anchored" data-anchor-id="f.4-workflow-control-plane-smells"><span class="header-section-number">32.16</span> F.4 Workflow &amp; Control-Plane Smells</h2>
 <p>Workflows define system behavior across components.<br>
 Control-plane weaknesses often cause operational instability.</p>
 <p>Objects<br>
@@ -719,8 +883,9 @@ Analyze execution patterns</p>
 → Failure Analysis<br>
 → Smell Detection</p>
 <hr>
-<section id="wf-01-orchestration-spaghetti" class="level2" data-number="36.1">
-<h2 data-number="36.1" class="anchored" data-anchor-id="wf-01-orchestration-spaghetti"><span class="header-section-number">36.1</span> WF-01 — Orchestration Spaghetti</h2>
+</section>
+<section id="wf-01-orchestration-spaghetti" class="level2" data-number="32.17">
+<h2 data-number="32.17" class="anchored" data-anchor-id="wf-01-orchestration-spaghetti"><span class="header-section-number">32.17</span> WF-01 — Orchestration Spaghetti</h2>
 <p>Workflow logic is scattered across multiple services without a clear control plane.</p>
 <p>Problem</p>
 <p>System behavior becomes difficult to reason about.</p>
@@ -731,8 +896,8 @@ Analyze execution patterns</p>
 Centralized coordinators</p>
 <hr>
 </section>
-<section id="wf-02-retry-storm" class="level2" data-number="36.2">
-<h2 data-number="36.2" class="anchored" data-anchor-id="wf-02-retry-storm"><span class="header-section-number">36.2</span> WF-02 — Retry Storm</h2>
+<section id="wf-02-retry-storm" class="level2" data-number="32.18">
+<h2 data-number="32.18" class="anchored" data-anchor-id="wf-02-retry-storm"><span class="header-section-number">32.18</span> WF-02 — Retry Storm</h2>
 <p>Retry logic lacks proper limits or backoff policies.</p>
 <p>Problem</p>
 <p>Failures trigger cascading overload.</p>
@@ -740,8 +905,8 @@ Centralized coordinators</p>
 <p>Implement bounded retries with exponential backoff.</p>
 <hr>
 </section>
-<section id="wf-03-unobservable-workflow" class="level2" data-number="36.3">
-<h2 data-number="36.3" class="anchored" data-anchor-id="wf-03-unobservable-workflow"><span class="header-section-number">36.3</span> WF-03 — Unobservable Workflow</h2>
+<section id="wf-03-unobservable-workflow" class="level2" data-number="32.19">
+<h2 data-number="32.19" class="anchored" data-anchor-id="wf-03-unobservable-workflow"><span class="header-section-number">32.19</span> WF-03 — Unobservable Workflow</h2>
 <p>Workflow execution lacks tracing or monitoring.</p>
 <p>Problem</p>
 <p>Operational debugging becomes difficult.</p>
@@ -753,8 +918,8 @@ Execution logs<br>
 Metrics</p>
 <hr>
 </section>
-<section id="wf-04-synchronous-dependency-chain" class="level2" data-number="36.4">
-<h2 data-number="36.4" class="anchored" data-anchor-id="wf-04-synchronous-dependency-chain"><span class="header-section-number">36.4</span> WF-04 — Synchronous Dependency Chain</h2>
+<section id="wf-04-synchronous-dependency-chain" class="level2" data-number="32.20">
+<h2 data-number="32.20" class="anchored" data-anchor-id="wf-04-synchronous-dependency-chain"><span class="header-section-number">32.20</span> WF-04 — Synchronous Dependency Chain</h2>
 <p>Long synchronous call chains create latency amplification and cascading failure risk.</p>
 <p>Problem</p>
 <p>Failures propagate through the entire chain.</p>
@@ -762,9 +927,8 @@ Metrics</p>
 <p>Introduce asynchronous messaging or queue-based decoupling.</p>
 <hr>
 </section>
-</section>
-<section id="f.5-smell-detection-workflow" class="level1" data-number="37">
-<h1 data-number="37"><span class="header-section-number">37</span> F.5 Smell Detection Workflow</h1>
+<section id="f.5-smell-detection-workflow" class="level2" data-number="32.21">
+<h2 data-number="32.21" class="anchored" data-anchor-id="f.5-smell-detection-workflow"><span class="header-section-number">32.21</span> F.5 Smell Detection Workflow</h2>
 <p>Architecture smell detection follows a structured analysis process.</p>
 <p>Objects<br>
 Architecture artifacts</p>
@@ -784,8 +948,8 @@ Detect smell patterns</p>
 <p>Smells detected during evaluation are recorded as <strong>findings</strong> in evaluation reports.</p>
 <hr>
 </section>
-<section id="f.6-smell-severity-classification" class="level1" data-number="38">
-<h1 data-number="38"><span class="header-section-number">38</span> F.6 Smell Severity Classification</h1>
+<section id="f.6-smell-severity-classification" class="level2" data-number="32.22">
+<h2 data-number="32.22" class="anchored" data-anchor-id="f.6-smell-severity-classification"><span class="header-section-number">32.22</span> F.6 Smell Severity Classification</h2>
 <p>Smells vary in severity depending on architectural context.</p>
 <p>Objects<br>
 Detected smells</p>
@@ -817,8 +981,8 @@ Classify risk level</p>
 </table>
 <hr>
 </section>
-<section id="f.7-role-of-the-smell-catalog" class="level1" data-number="39">
-<h1 data-number="39"><span class="header-section-number">39</span> F.7 Role of the Smell Catalog</h1>
+<section id="f.7-role-of-the-smell-catalog" class="level2" data-number="32.23">
+<h2 data-number="32.23" class="anchored" data-anchor-id="f.7-role-of-the-smell-catalog"><span class="header-section-number">32.23</span> F.7 Role of the Smell Catalog</h2>
 <p>The Smell Catalog complements architecture metrics by identifying structural weaknesses that metrics alone may not capture.</p>
 <p>Objects<br>
 Architecture patterns</p>
@@ -843,6 +1007,19 @@ Detect design weaknesses</p>
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
@@ -1243,13 +1420,13 @@ Detect design weaknesses</p>
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./appendix-e.html" class="pagination-link" aria-label="Appendix E — AQL Score Sheet &amp; Evaluation Templates v0.1">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix E — AQL Score Sheet &amp; Evaluation Templates v0.1</span></span>
+      <a href="./appendix-e.html" class="pagination-link" aria-label="AQL Score Sheet &amp; Evaluation Templates v0.1">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">AQL Score Sheet &amp; Evaluation Templates v0.1</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./appendix-g.html" class="pagination-link" aria-label="Appendix G — Comprehensive Evaluation Reports v0.1">
-        <span class="nav-page-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix G — Comprehensive Evaluation Reports v0.1</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./appendix-g.html" class="pagination-link" aria-label="Comprehensive Evaluation Reports v0.1">
+        <span class="nav-page-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Comprehensive Evaluation Reports v0.1</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1258,4 +1435,5 @@ Detect design weaknesses</p>
 
 
 
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

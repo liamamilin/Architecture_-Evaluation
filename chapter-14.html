@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>20&nbsp; Chapter 14 — Security &amp; Trust Boundaries – Architecture_Evaluation</title>
+<title>20&nbsp; Security &amp; Trust Boundaries – Architecture Evaluation</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -39,10 +39,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-234501a227967ac462f24af7be37efa8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -70,11 +74,174 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -83,7 +250,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-13.html">Part IV — Risk, Reliability, and Trust Evaluation</a></li><li class="breadcrumb-item"><a href="./chapter-14.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Chapter 14 — Security &amp; Trust Boundaries</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-13.html">Part IV — Risk, Reliability, and Trust Evaluation</a></li><li class="breadcrumb-item"><a href="./chapter-14.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Security &amp; Trust Boundaries</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -100,7 +267,10 @@ ul.task-list li input[type="checkbox"] {
       <a href="./index.html" class="sidebar-logo-link">
       </a>
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">Architecture_Evaluation</a> 
+      <a href="./">Architecture Evaluation</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -123,33 +293,40 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
-      <span class="sidebar-item-text sidebar-link text-start">
- <span class="menu-text">front-matter</span></span>
-  </li>
-        <li class="sidebar-item">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">front-matter</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Preface.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Why Evaluation Is the Missing Science</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./ReaderContract.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Reader Contract</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Notation.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Notation</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./EvaluationasanEngineering_Artifact.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Evaluation as an Engineering Artifact</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
@@ -162,19 +339,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 1 — Evaluation Targets: Blueprint, Views, and Systems</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Evaluation Targets: Blueprint, Views, and Systems</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 2 — The Evaluation Stack</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Evaluation Stack</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-03.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 3 — Tradeoffs as First-Class Objects</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Tradeoffs as First-Class Objects</span></span></a>
   </div>
 </li>
       </ul>
@@ -191,43 +368,43 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-04.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 4 — Kernel Completeness &amp; Integrity Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Kernel Completeness &amp; Integrity Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-05.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 5 — Consistency Metrics (Cross-Slot Alignment)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Consistency Metrics (Cross-Slot Alignment)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-06.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 6 — Modularity &amp; Coupling Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Modularity &amp; Coupling Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-07.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 7 — Interface &amp; Contract Quality Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Interface &amp; Contract Quality Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-08.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 8 — Data Ownership &amp; Consistency Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Data Ownership &amp; Consistency Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-09.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 9 — Workflow &amp; Control-Plane Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Workflow &amp; Control-Plane Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-10.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 10 — Constraint &amp; SLO Fitness Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Constraint &amp; SLO Fitness Metrics</span></span></a>
   </div>
 </li>
       </ul>
@@ -244,13 +421,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-11.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 11 — Requirements Quality Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Requirements Quality Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-12.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 12 — Acceptance &amp; Verification Design</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Acceptance &amp; Verification Design</span></span></a>
   </div>
 </li>
       </ul>
@@ -267,13 +444,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 13 — Failure Modes &amp; Resilience Scoring</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Failure Modes &amp; Resilience Scoring</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-14.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Chapter 14 — Security &amp; Trust Boundaries</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Security &amp; Trust Boundaries</span></span></a>
   </div>
 </li>
       </ul>
@@ -290,19 +467,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-15.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Chapter 15 — The Evaluation Workflow</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">The Evaluation Workflow</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-16.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Chapter 16 — Human-in-the-Loop Review &amp; Calibration</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Human-in-the-Loop Review &amp; Calibration</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-17.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Chapter 17 — Levels and Gates: AQL v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Levels and Gates: AQL v0.1</span></span></a>
   </div>
 </li>
       </ul>
@@ -319,13 +496,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-18.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Chapter 18 — Evaluation Case Studies</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Evaluation Case Studies</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-19.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Chapter 19 — Building an Evaluation Benchmark Set</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Building an Evaluation Benchmark Set</span></span></a>
   </div>
 </li>
       </ul>
@@ -342,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-20.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Chapter 20 — Architecture Evaluation Spec v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Architecture Evaluation Spec v0.1</span></span></a>
   </div>
 </li>
       </ul>
@@ -359,57 +536,51 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-a.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Appendix A — Metrics Catalog v0.1 (YAML)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Metrics Catalog v0.1 (YAML)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-b.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Appendix B — Scoring &amp; Weighting Spec v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Scoring &amp; Weighting Spec v0.1</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-c.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Appendix C — Gate Rules v0.1 (Hard vs Soft Gates)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Gate Rules v0.1 (Hard vs Soft Gates)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-d.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix D — Evaluation Report Schema (Machine + Human)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Evaluation Report Schema (Machine + Human)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-e.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix E — AQL Score Sheet &amp; Evaluation Templates v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">AQL Score Sheet &amp; Evaluation Templates v0.1</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-f.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix F — Smell Catalog v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Smell Catalog v0.1</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-g.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix G — Comprehensive Evaluation Reports v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Comprehensive Evaluation Reports v0.1</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./intro.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="./summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -428,44 +599,35 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#trust-boundary-mapping" id="toc-trust-boundary-mapping" class="nav-link active" data-scroll-target="#trust-boundary-mapping"><span class="header-section-number">21</span> 14.1 Trust Boundary Mapping</a>
-  <ul class="collapse">
-  <li><a href="#trust-domains" id="toc-trust-domains" class="nav-link" data-scroll-target="#trust-domains"><span class="header-section-number">21.1</span> Trust Domains</a></li>
-  <li><a href="#boundary-transitions" id="toc-boundary-transitions" class="nav-link" data-scroll-target="#boundary-transitions"><span class="header-section-number">21.2</span> Boundary Transitions</a></li>
-  <li><a href="#mapping-metric" id="toc-mapping-metric" class="nav-link" data-scroll-target="#mapping-metric"><span class="header-section-number">21.3</span> Mapping Metric</a></li>
-  </ul></li>
-  <li><a href="#authentication-and-authorization-posture" id="toc-authentication-and-authorization-posture" class="nav-link" data-scroll-target="#authentication-and-authorization-posture"><span class="header-section-number">22</span> 14.2 Authentication and Authorization Posture</a>
-  <ul class="collapse">
-  <li><a href="#authentication-coverage" id="toc-authentication-coverage" class="nav-link" data-scroll-target="#authentication-coverage"><span class="header-section-number">22.1</span> Authentication Coverage</a></li>
-  <li><a href="#authorization-coverage" id="toc-authorization-coverage" class="nav-link" data-scroll-target="#authorization-coverage"><span class="header-section-number">22.2</span> Authorization Coverage</a></li>
-  </ul></li>
-  <li><a href="#secret-handling-readiness" id="toc-secret-handling-readiness" class="nav-link" data-scroll-target="#secret-handling-readiness"><span class="header-section-number">23</span> 14.3 Secret Handling Readiness</a>
-  <ul class="collapse">
-  <li><a href="#secret-storage" id="toc-secret-storage" class="nav-link" data-scroll-target="#secret-storage"><span class="header-section-number">23.1</span> Secret Storage</a></li>
-  <li><a href="#secret-rotation" id="toc-secret-rotation" class="nav-link" data-scroll-target="#secret-rotation"><span class="header-section-number">23.2</span> Secret Rotation</a></li>
-  <li><a href="#secret-exposure-risk" id="toc-secret-exposure-risk" class="nav-link" data-scroll-target="#secret-exposure-risk"><span class="header-section-number">23.3</span> Secret Exposure Risk</a></li>
-  </ul></li>
-  <li><a href="#data-classification-fitness" id="toc-data-classification-fitness" class="nav-link" data-scroll-target="#data-classification-fitness"><span class="header-section-number">24</span> 14.4 Data Classification Fitness</a>
-  <ul class="collapse">
-  <li><a href="#data-sensitivity-levels" id="toc-data-sensitivity-levels" class="nav-link" data-scroll-target="#data-sensitivity-levels"><span class="header-section-number">24.1</span> Data Sensitivity Levels</a></li>
-  <li><a href="#access-boundary-enforcement" id="toc-access-boundary-enforcement" class="nav-link" data-scroll-target="#access-boundary-enforcement"><span class="header-section-number">24.2</span> Access Boundary Enforcement</a></li>
-  <li><a href="#classification-fitness-metric" id="toc-classification-fitness-metric" class="nav-link" data-scroll-target="#classification-fitness-metric"><span class="header-section-number">24.3</span> Classification Fitness Metric</a></li>
-  </ul></li>
-  <li><a href="#minimum-security-gates" id="toc-minimum-security-gates" class="nav-link" data-scroll-target="#minimum-security-gates"><span class="header-section-number">25</span> 14.5 Minimum Security Gates</a>
-  <ul class="collapse">
-  <li><a href="#typical-security-gates" id="toc-typical-security-gates" class="nav-link" data-scroll-target="#typical-security-gates"><span class="header-section-number">25.1</span> Typical Security Gates</a></li>
-  <li><a href="#gate-enforcement" id="toc-gate-enforcement" class="nav-link" data-scroll-target="#gate-enforcement"><span class="header-section-number">25.2</span> Gate Enforcement</a></li>
-  </ul></li>
-  <li><a href="#trust-boundaries-as-security-architecture" id="toc-trust-boundaries-as-security-architecture" class="nav-link" data-scroll-target="#trust-boundaries-as-security-architecture"><span class="header-section-number">26</span> Trust Boundaries as Security Architecture</a></li>
+  <li><a href="#trust-boundary-mapping" id="toc-trust-boundary-mapping" class="nav-link active" data-scroll-target="#trust-boundary-mapping"><span class="header-section-number">20.1</span> Trust Boundary Mapping</a></li>
+  <li><a href="#trust-domains" id="toc-trust-domains" class="nav-link" data-scroll-target="#trust-domains"><span class="header-section-number">20.2</span> Trust Domains</a></li>
+  <li><a href="#boundary-transitions" id="toc-boundary-transitions" class="nav-link" data-scroll-target="#boundary-transitions"><span class="header-section-number">20.3</span> Boundary Transitions</a></li>
+  <li><a href="#mapping-metric" id="toc-mapping-metric" class="nav-link" data-scroll-target="#mapping-metric"><span class="header-section-number">20.4</span> Mapping Metric</a></li>
+  <li><a href="#authentication-and-authorization-posture" id="toc-authentication-and-authorization-posture" class="nav-link" data-scroll-target="#authentication-and-authorization-posture"><span class="header-section-number">20.5</span> Authentication and Authorization Posture</a></li>
+  <li><a href="#authentication-coverage" id="toc-authentication-coverage" class="nav-link" data-scroll-target="#authentication-coverage"><span class="header-section-number">20.6</span> Authentication Coverage</a></li>
+  <li><a href="#authorization-coverage" id="toc-authorization-coverage" class="nav-link" data-scroll-target="#authorization-coverage"><span class="header-section-number">20.7</span> Authorization Coverage</a></li>
+  <li><a href="#secret-handling-readiness" id="toc-secret-handling-readiness" class="nav-link" data-scroll-target="#secret-handling-readiness"><span class="header-section-number">20.8</span> Secret Handling Readiness</a></li>
+  <li><a href="#secret-storage" id="toc-secret-storage" class="nav-link" data-scroll-target="#secret-storage"><span class="header-section-number">20.9</span> Secret Storage</a></li>
+  <li><a href="#secret-rotation" id="toc-secret-rotation" class="nav-link" data-scroll-target="#secret-rotation"><span class="header-section-number">20.10</span> Secret Rotation</a></li>
+  <li><a href="#secret-exposure-risk" id="toc-secret-exposure-risk" class="nav-link" data-scroll-target="#secret-exposure-risk"><span class="header-section-number">20.11</span> Secret Exposure Risk</a></li>
+  <li><a href="#data-classification-fitness" id="toc-data-classification-fitness" class="nav-link" data-scroll-target="#data-classification-fitness"><span class="header-section-number">20.12</span> Data Classification Fitness</a></li>
+  <li><a href="#data-sensitivity-levels" id="toc-data-sensitivity-levels" class="nav-link" data-scroll-target="#data-sensitivity-levels"><span class="header-section-number">20.13</span> Data Sensitivity Levels</a></li>
+  <li><a href="#access-boundary-enforcement" id="toc-access-boundary-enforcement" class="nav-link" data-scroll-target="#access-boundary-enforcement"><span class="header-section-number">20.14</span> Access Boundary Enforcement</a></li>
+  <li><a href="#classification-fitness-metric" id="toc-classification-fitness-metric" class="nav-link" data-scroll-target="#classification-fitness-metric"><span class="header-section-number">20.15</span> Classification Fitness Metric</a></li>
+  <li><a href="#minimum-security-gates" id="toc-minimum-security-gates" class="nav-link" data-scroll-target="#minimum-security-gates"><span class="header-section-number">20.16</span> Minimum Security Gates</a></li>
+  <li><a href="#typical-security-gates" id="toc-typical-security-gates" class="nav-link" data-scroll-target="#typical-security-gates"><span class="header-section-number">20.17</span> Typical Security Gates</a></li>
+  <li><a href="#gate-enforcement" id="toc-gate-enforcement" class="nav-link" data-scroll-target="#gate-enforcement"><span class="header-section-number">20.18</span> Gate Enforcement</a></li>
+  <li><a href="#trust-boundaries-as-security-architecture" id="toc-trust-boundaries-as-security-architecture" class="nav-link" data-scroll-target="#trust-boundaries-as-security-architecture"><span class="header-section-number">20.19</span> Trust Boundaries as Security Architecture</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-13.html">Part IV — Risk, Reliability, and Trust Evaluation</a></li><li class="breadcrumb-item"><a href="./chapter-14.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Chapter 14 — Security &amp; Trust Boundaries</span></a></li></ol></nav>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-13.html">Part IV — Risk, Reliability, and Trust Evaluation</a></li><li class="breadcrumb-item"><a href="./chapter-14.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Security &amp; Trust Boundaries</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Chapter 14 — Security &amp; Trust Boundaries</span></h1>
+<h1 class="title"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Security &amp; Trust Boundaries</span></h1>
 </div>
 
 
@@ -520,8 +682,8 @@ Credential management</p>
 Compliance obligations</p>
 <p>This chapter defines metrics used to evaluate <strong>security posture and trust boundary enforcement in system architectures</strong>.</p>
 <hr>
-<section id="trust-boundary-mapping" class="level1" data-number="21">
-<h1 data-number="21"><span class="header-section-number">21</span> 14.1 Trust Boundary Mapping</h1>
+<section id="trust-boundary-mapping" class="level2" data-number="20.1">
+<h2 data-number="20.1" class="anchored" data-anchor-id="trust-boundary-mapping"><span class="header-section-number">20.1</span> Trust Boundary Mapping</h2>
 <p>Trust boundary mapping identifies the points where system interactions cross domains of different trust levels.</p>
 <p>Architectures must explicitly define these boundaries.</p>
 <p>Objects<br>
@@ -539,8 +701,9 @@ Map interaction flows</p>
 <p>Constraints</p>
 <p>Boundary enforcement</p>
 <hr>
-<section id="trust-domains" class="level2" data-number="21.1">
-<h2 data-number="21.1" class="anchored" data-anchor-id="trust-domains"><span class="header-section-number">21.1</span> Trust Domains</h2>
+</section>
+<section id="trust-domains" class="level2" data-number="20.2">
+<h2 data-number="20.2" class="anchored" data-anchor-id="trust-domains"><span class="header-section-number">20.2</span> Trust Domains</h2>
 <p>Typical trust domains include:</p>
 <p>External Actors<br>
 Users, third-party services, external clients.</p>
@@ -558,8 +721,8 @@ Different trust levels</p>
 Classify domain membership</p>
 <hr>
 </section>
-<section id="boundary-transitions" class="level2" data-number="21.2">
-<h2 data-number="21.2" class="anchored" data-anchor-id="boundary-transitions"><span class="header-section-number">21.2</span> Boundary Transitions</h2>
+<section id="boundary-transitions" class="level2" data-number="20.3">
+<h2 data-number="20.3" class="anchored" data-anchor-id="boundary-transitions"><span class="header-section-number">20.3</span> Boundary Transitions</h2>
 <p>A trust boundary exists when a request crosses domains.</p>
 <p>Examples include:</p>
 <p>User → API Gateway<br>
@@ -574,16 +737,15 @@ Protected, unprotected</p>
 Verify enforcement mechanisms</p>
 <hr>
 </section>
-<section id="mapping-metric" class="level2" data-number="21.3">
-<h2 data-number="21.3" class="anchored" data-anchor-id="mapping-metric"><span class="header-section-number">21.3</span> Mapping Metric</h2>
+<section id="mapping-metric" class="level2" data-number="20.4">
+<h2 data-number="20.4" class="anchored" data-anchor-id="mapping-metric"><span class="header-section-number">20.4</span> Mapping Metric</h2>
 <p>Trust Boundary Coverage =</p>
 <p>Interactions with defined boundaries / Total cross-domain interactions</p>
 <p>High coverage ensures that all security-critical transitions are <strong>explicitly controlled</strong>.</p>
 <hr>
 </section>
-</section>
-<section id="authentication-and-authorization-posture" class="level1" data-number="22">
-<h1 data-number="22"><span class="header-section-number">22</span> 14.2 Authentication and Authorization Posture</h1>
+<section id="authentication-and-authorization-posture" class="level2" data-number="20.5">
+<h2 data-number="20.5" class="anchored" data-anchor-id="authentication-and-authorization-posture"><span class="header-section-number">20.5</span> Authentication and Authorization Posture</h2>
 <p>Authentication and authorization mechanisms enforce trust boundaries.</p>
 <p>Authentication verifies identity.<br>
 Authorization determines which actions an authenticated actor may perform.</p>
@@ -605,8 +767,9 @@ Permission policies</p>
 <p>Constraints</p>
 <p>Access control rules</p>
 <hr>
-<section id="authentication-coverage" class="level2" data-number="22.1">
-<h2 data-number="22.1" class="anchored" data-anchor-id="authentication-coverage"><span class="header-section-number">22.1</span> Authentication Coverage</h2>
+</section>
+<section id="authentication-coverage" class="level2" data-number="20.6">
+<h2 data-number="20.6" class="anchored" data-anchor-id="authentication-coverage"><span class="header-section-number">20.6</span> Authentication Coverage</h2>
 <p>Authentication mechanisms ensure that actors are identified before interacting with system resources.</p>
 <p>Examples include:</p>
 <ul>
@@ -625,8 +788,8 @@ Inspect authentication requirements</p>
 <p>Endpoints requiring authentication / Total endpoints</p>
 <hr>
 </section>
-<section id="authorization-coverage" class="level2" data-number="22.2">
-<h2 data-number="22.2" class="anchored" data-anchor-id="authorization-coverage"><span class="header-section-number">22.2</span> Authorization Coverage</h2>
+<section id="authorization-coverage" class="level2" data-number="20.7">
+<h2 data-number="20.7" class="anchored" data-anchor-id="authorization-coverage"><span class="header-section-number">20.7</span> Authorization Coverage</h2>
 <p>Authorization ensures that authenticated actors can only perform permitted operations.</p>
 <p>Authorization mechanisms include:</p>
 <ul>
@@ -645,9 +808,8 @@ Verify permission enforcement</p>
 <p>Together these metrics measure the <strong>strength of access control within the architecture</strong>.</p>
 <hr>
 </section>
-</section>
-<section id="secret-handling-readiness" class="level1" data-number="23">
-<h1 data-number="23"><span class="header-section-number">23</span> 14.3 Secret Handling Readiness</h1>
+<section id="secret-handling-readiness" class="level2" data-number="20.8">
+<h2 data-number="20.8" class="anchored" data-anchor-id="secret-handling-readiness"><span class="header-section-number">20.8</span> Secret Handling Readiness</h2>
 <p>Systems rely on sensitive credentials such as:</p>
 <ul>
 <li><p>API keys</p></li>
@@ -673,8 +835,9 @@ Rotation policies</p>
 <p>Constraints</p>
 <p>Confidentiality</p>
 <hr>
-<section id="secret-storage" class="level2" data-number="23.1">
-<h2 data-number="23.1" class="anchored" data-anchor-id="secret-storage"><span class="header-section-number">23.1</span> Secret Storage</h2>
+</section>
+<section id="secret-storage" class="level2" data-number="20.9">
+<h2 data-number="20.9" class="anchored" data-anchor-id="secret-storage"><span class="header-section-number">20.9</span> Secret Storage</h2>
 <p>Secrets should never appear in:</p>
 <ul>
 <li><p>source code repositories</p></li>
@@ -695,8 +858,8 @@ Secure, insecure</p>
 Verify storage location</p>
 <hr>
 </section>
-<section id="secret-rotation" class="level2" data-number="23.2">
-<h2 data-number="23.2" class="anchored" data-anchor-id="secret-rotation"><span class="header-section-number">23.2</span> Secret Rotation</h2>
+<section id="secret-rotation" class="level2" data-number="20.10">
+<h2 data-number="20.10" class="anchored" data-anchor-id="secret-rotation"><span class="header-section-number">20.10</span> Secret Rotation</h2>
 <p>Security best practices require periodic credential rotation.</p>
 <p>Objects<br>
 Credentials</p>
@@ -706,8 +869,8 @@ Static, rotated</p>
 Verify rotation policies</p>
 <hr>
 </section>
-<section id="secret-exposure-risk" class="level2" data-number="23.3">
-<h2 data-number="23.3" class="anchored" data-anchor-id="secret-exposure-risk"><span class="header-section-number">23.3</span> Secret Exposure Risk</h2>
+<section id="secret-exposure-risk" class="level2" data-number="20.11">
+<h2 data-number="20.11" class="anchored" data-anchor-id="secret-exposure-risk"><span class="header-section-number">20.11</span> Secret Exposure Risk</h2>
 <p>Evaluation must detect situations where secrets may be exposed through:</p>
 <ul>
 <li><p>logs</p></li>
@@ -717,9 +880,8 @@ Verify rotation policies</p>
 <p>Secret handling readiness measures whether <strong>credential lifecycle management is properly implemented</strong>.</p>
 <hr>
 </section>
-</section>
-<section id="data-classification-fitness" class="level1" data-number="24">
-<h1 data-number="24"><span class="header-section-number">24</span> 14.4 Data Classification Fitness</h1>
+<section id="data-classification-fitness" class="level2" data-number="20.12">
+<h2 data-number="20.12" class="anchored" data-anchor-id="data-classification-fitness"><span class="header-section-number">20.12</span> Data Classification Fitness</h2>
 <p>Not all data requires the same level of protection.</p>
 <p>Architectures must classify data according to sensitivity and enforce appropriate access policies.</p>
 <p>Objects<br>
@@ -738,8 +900,9 @@ Classify and protect</p>
 <p>Constraints</p>
 <p>Regulatory compliance</p>
 <hr>
-<section id="data-sensitivity-levels" class="level2" data-number="24.1">
-<h2 data-number="24.1" class="anchored" data-anchor-id="data-sensitivity-levels"><span class="header-section-number">24.1</span> Data Sensitivity Levels</h2>
+</section>
+<section id="data-sensitivity-levels" class="level2" data-number="20.13">
+<h2 data-number="20.13" class="anchored" data-anchor-id="data-sensitivity-levels"><span class="header-section-number">20.13</span> Data Sensitivity Levels</h2>
 <p>Typical classification categories include:</p>
 <p>Public Data<br>
 Freely accessible information.</p>
@@ -755,8 +918,8 @@ Classified, unclassified</p>
 Assign classification</p>
 <hr>
 </section>
-<section id="access-boundary-enforcement" class="level2" data-number="24.2">
-<h2 data-number="24.2" class="anchored" data-anchor-id="access-boundary-enforcement"><span class="header-section-number">24.2</span> Access Boundary Enforcement</h2>
+<section id="access-boundary-enforcement" class="level2" data-number="20.14">
+<h2 data-number="20.14" class="anchored" data-anchor-id="access-boundary-enforcement"><span class="header-section-number">20.14</span> Access Boundary Enforcement</h2>
 <p>Sensitive data must be protected by:</p>
 <ul>
 <li><p>encryption</p></li>
@@ -771,16 +934,15 @@ Authorized, unauthorized</p>
 Verify access boundaries</p>
 <hr>
 </section>
-<section id="classification-fitness-metric" class="level2" data-number="24.3">
-<h2 data-number="24.3" class="anchored" data-anchor-id="classification-fitness-metric"><span class="header-section-number">24.3</span> Classification Fitness Metric</h2>
+<section id="classification-fitness-metric" class="level2" data-number="20.15">
+<h2 data-number="20.15" class="anchored" data-anchor-id="classification-fitness-metric"><span class="header-section-number">20.15</span> Classification Fitness Metric</h2>
 <p>Data Classification Fitness =</p>
 <p>Sensitive data with protection policies / Total sensitive data entities</p>
 <p>High fitness indicates that the architecture aligns <strong>data protection with data sensitivity</strong>.</p>
 <hr>
 </section>
-</section>
-<section id="minimum-security-gates" class="level1" data-number="25">
-<h1 data-number="25"><span class="header-section-number">25</span> 14.5 Minimum Security Gates</h1>
+<section id="minimum-security-gates" class="level2" data-number="20.16">
+<h2 data-number="20.16" class="anchored" data-anchor-id="minimum-security-gates"><span class="header-section-number">20.16</span> Minimum Security Gates</h2>
 <p>Security evaluation must enforce minimum safety thresholds.</p>
 <p>Certain security requirements cannot be traded off against performance or convenience.</p>
 <p>These requirements form <strong>security gates</strong> within the architecture evaluation framework.</p>
@@ -799,8 +961,9 @@ Validate compliance</p>
 <p>Constraints</p>
 <p>Mandatory protection rules</p>
 <hr>
-<section id="typical-security-gates" class="level2" data-number="25.1">
-<h2 data-number="25.1" class="anchored" data-anchor-id="typical-security-gates"><span class="header-section-number">25.1</span> Typical Security Gates</h2>
+</section>
+<section id="typical-security-gates" class="level2" data-number="20.17">
+<h2 data-number="20.17" class="anchored" data-anchor-id="typical-security-gates"><span class="header-section-number">20.17</span> Typical Security Gates</h2>
 <p>Examples of non-negotiable security gates include:</p>
 <p>Authentication Enforcement<br>
 All external access must require identity verification.</p>
@@ -820,8 +983,8 @@ Enforced, missing</p>
 Verify enforcement</p>
 <hr>
 </section>
-<section id="gate-enforcement" class="level2" data-number="25.2">
-<h2 data-number="25.2" class="anchored" data-anchor-id="gate-enforcement"><span class="header-section-number">25.2</span> Gate Enforcement</h2>
+<section id="gate-enforcement" class="level2" data-number="20.18">
+<h2 data-number="20.18" class="anchored" data-anchor-id="gate-enforcement"><span class="header-section-number">20.18</span> Gate Enforcement</h2>
 <p>Security gates override architectural scores.</p>
 <p>If critical security conditions are violated, the architecture fails evaluation regardless of other strengths.</p>
 <p>Objects<br>
@@ -832,9 +995,8 @@ Approved, rejected</p>
 Enforce gate decision</p>
 <hr>
 </section>
-</section>
-<section id="trust-boundaries-as-security-architecture" class="level1" data-number="26">
-<h1 data-number="26"><span class="header-section-number">26</span> Trust Boundaries as Security Architecture</h1>
+<section id="trust-boundaries-as-security-architecture" class="level2" data-number="20.19">
+<h2 data-number="20.19" class="anchored" data-anchor-id="trust-boundaries-as-security-architecture"><span class="header-section-number">20.19</span> Trust Boundaries as Security Architecture</h2>
 <p>Security metrics collectively describe how the system protects resources and controls authority.</p>
 <p>Objects<br>
 Actors, resources, trust zones</p>
@@ -869,6 +1031,19 @@ Access policies</p>
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
@@ -1269,13 +1444,13 @@ Access policies</p>
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./chapter-13.html" class="pagination-link" aria-label="Chapter 13 — Failure Modes &amp; Resilience Scoring">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 13 — Failure Modes &amp; Resilience Scoring</span></span>
+      <a href="./chapter-13.html" class="pagination-link" aria-label="Failure Modes &amp; Resilience Scoring">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Failure Modes &amp; Resilience Scoring</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./chapter-15.html" class="pagination-link" aria-label="Chapter 15 — The Evaluation Workflow">
-        <span class="nav-page-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Chapter 15 — The Evaluation Workflow</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./chapter-15.html" class="pagination-link" aria-label="The Evaluation Workflow">
+        <span class="nav-page-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">The Evaluation Workflow</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1284,4 +1459,5 @@ Access policies</p>
 
 
 
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

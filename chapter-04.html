@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>10&nbsp; Chapter 4 — Kernel Completeness &amp; Integrity Metrics – Architecture_Evaluation</title>
+<title>10&nbsp; Kernel Completeness &amp; Integrity Metrics – Architecture Evaluation</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -39,10 +39,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-234501a227967ac462f24af7be37efa8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -70,11 +74,174 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -83,7 +250,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-04.html">Part II — Evaluation Metrics v0.1: The Scorecard</a></li><li class="breadcrumb-item"><a href="./chapter-04.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 4 — Kernel Completeness &amp; Integrity Metrics</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-04.html">Part II — Evaluation Metrics v0.1: The Scorecard</a></li><li class="breadcrumb-item"><a href="./chapter-04.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Kernel Completeness &amp; Integrity Metrics</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -100,7 +267,10 @@ ul.task-list li input[type="checkbox"] {
       <a href="./index.html" class="sidebar-logo-link">
       </a>
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">Architecture_Evaluation</a> 
+      <a href="./">Architecture Evaluation</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -123,33 +293,40 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
-      <span class="sidebar-item-text sidebar-link text-start">
- <span class="menu-text">front-matter</span></span>
-  </li>
-        <li class="sidebar-item">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">front-matter</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Preface.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Why Evaluation Is the Missing Science</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./ReaderContract.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Reader Contract</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Notation.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Notation</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./EvaluationasanEngineering_Artifact.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Evaluation as an Engineering Artifact</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
@@ -162,19 +339,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 1 — Evaluation Targets: Blueprint, Views, and Systems</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Evaluation Targets: Blueprint, Views, and Systems</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 2 — The Evaluation Stack</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Evaluation Stack</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-03.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 3 — Tradeoffs as First-Class Objects</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Tradeoffs as First-Class Objects</span></span></a>
   </div>
 </li>
       </ul>
@@ -191,43 +368,43 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-04.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 4 — Kernel Completeness &amp; Integrity Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Kernel Completeness &amp; Integrity Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-05.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 5 — Consistency Metrics (Cross-Slot Alignment)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Consistency Metrics (Cross-Slot Alignment)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-06.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 6 — Modularity &amp; Coupling Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Modularity &amp; Coupling Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-07.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 7 — Interface &amp; Contract Quality Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Interface &amp; Contract Quality Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-08.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 8 — Data Ownership &amp; Consistency Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Data Ownership &amp; Consistency Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-09.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 9 — Workflow &amp; Control-Plane Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Workflow &amp; Control-Plane Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-10.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 10 — Constraint &amp; SLO Fitness Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Constraint &amp; SLO Fitness Metrics</span></span></a>
   </div>
 </li>
       </ul>
@@ -244,13 +421,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-11.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 11 — Requirements Quality Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Requirements Quality Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-12.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 12 — Acceptance &amp; Verification Design</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Acceptance &amp; Verification Design</span></span></a>
   </div>
 </li>
       </ul>
@@ -267,13 +444,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 13 — Failure Modes &amp; Resilience Scoring</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Failure Modes &amp; Resilience Scoring</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-14.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Chapter 14 — Security &amp; Trust Boundaries</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Security &amp; Trust Boundaries</span></span></a>
   </div>
 </li>
       </ul>
@@ -290,19 +467,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-15.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Chapter 15 — The Evaluation Workflow</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">The Evaluation Workflow</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-16.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Chapter 16 — Human-in-the-Loop Review &amp; Calibration</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Human-in-the-Loop Review &amp; Calibration</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-17.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Chapter 17 — Levels and Gates: AQL v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Levels and Gates: AQL v0.1</span></span></a>
   </div>
 </li>
       </ul>
@@ -319,13 +496,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-18.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Chapter 18 — Evaluation Case Studies</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Evaluation Case Studies</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-19.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Chapter 19 — Building an Evaluation Benchmark Set</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Building an Evaluation Benchmark Set</span></span></a>
   </div>
 </li>
       </ul>
@@ -342,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-20.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Chapter 20 — Architecture Evaluation Spec v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Architecture Evaluation Spec v0.1</span></span></a>
   </div>
 </li>
       </ul>
@@ -359,57 +536,51 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-a.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Appendix A — Metrics Catalog v0.1 (YAML)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Metrics Catalog v0.1 (YAML)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-b.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Appendix B — Scoring &amp; Weighting Spec v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Scoring &amp; Weighting Spec v0.1</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-c.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Appendix C — Gate Rules v0.1 (Hard vs Soft Gates)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Gate Rules v0.1 (Hard vs Soft Gates)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-d.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix D — Evaluation Report Schema (Machine + Human)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Evaluation Report Schema (Machine + Human)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-e.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix E — AQL Score Sheet &amp; Evaluation Templates v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">AQL Score Sheet &amp; Evaluation Templates v0.1</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-f.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix F — Smell Catalog v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Smell Catalog v0.1</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-g.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix G — Comprehensive Evaluation Reports v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Comprehensive Evaluation Reports v0.1</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./intro.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="./summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -428,39 +599,30 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#kernel-coverage-the-six-slot-completeness-model" id="toc-kernel-coverage-the-six-slot-completeness-model" class="nav-link active" data-scroll-target="#kernel-coverage-the-six-slot-completeness-model"><span class="header-section-number">11</span> 4.1 Kernel Coverage: The Six-Slot Completeness Model</a>
-  <ul class="collapse">
-  <li><a href="#measuring-kernel-coverage" id="toc-measuring-kernel-coverage" class="nav-link" data-scroll-target="#measuring-kernel-coverage"><span class="header-section-number">11.1</span> Measuring Kernel Coverage</a></li>
-  </ul></li>
-  <li><a href="#reference-integrity-no-dangling-links" id="toc-reference-integrity-no-dangling-links" class="nav-link" data-scroll-target="#reference-integrity-no-dangling-links"><span class="header-section-number">12</span> 4.2 Reference Integrity: No Dangling Links</a>
-  <ul class="collapse">
-  <li><a href="#dangling-references" id="toc-dangling-references" class="nav-link" data-scroll-target="#dangling-references"><span class="header-section-number">12.1</span> Dangling References</a></li>
-  <li><a href="#integrity-metric" id="toc-integrity-metric" class="nav-link" data-scroll-target="#integrity-metric"><span class="header-section-number">12.2</span> Integrity Metric</a></li>
-  </ul></li>
-  <li><a href="#view-coverage" id="toc-view-coverage" class="nav-link" data-scroll-target="#view-coverage"><span class="header-section-number">13</span> 4.3 View Coverage</a>
-  <ul class="collapse">
-  <li><a href="#measuring-view-coverage" id="toc-measuring-view-coverage" class="nav-link" data-scroll-target="#measuring-view-coverage"><span class="header-section-number">13.1</span> Measuring View Coverage</a></li>
-  </ul></li>
-  <li><a href="#evidence-ratio-traceability-of-architecture-fields" id="toc-evidence-ratio-traceability-of-architecture-fields" class="nav-link" data-scroll-target="#evidence-ratio-traceability-of-architecture-fields"><span class="header-section-number">14</span> 4.4 Evidence Ratio: Traceability of Architecture Fields</a>
-  <ul class="collapse">
-  <li><a href="#evidence-ratio-metric" id="toc-evidence-ratio-metric" class="nav-link" data-scroll-target="#evidence-ratio-metric"><span class="header-section-number">14.1</span> Evidence Ratio Metric</a></li>
-  </ul></li>
-  <li><a href="#gap-inventory-unknown-and-inferred-fields" id="toc-gap-inventory-unknown-and-inferred-fields" class="nav-link" data-scroll-target="#gap-inventory-unknown-and-inferred-fields"><span class="header-section-number">15</span> 4.5 Gap Inventory: Unknown and Inferred Fields</a>
-  <ul class="collapse">
-  <li><a href="#unknown-fields" id="toc-unknown-fields" class="nav-link" data-scroll-target="#unknown-fields"><span class="header-section-number">15.1</span> Unknown Fields</a></li>
-  <li><a href="#inferred-fields" id="toc-inferred-fields" class="nav-link" data-scroll-target="#inferred-fields"><span class="header-section-number">15.2</span> Inferred Fields</a></li>
-  <li><a href="#risk-classification-of-gaps" id="toc-risk-classification-of-gaps" class="nav-link" data-scroll-target="#risk-classification-of-gaps"><span class="header-section-number">15.3</span> Risk Classification of Gaps</a></li>
-  </ul></li>
-  <li><a href="#kernel-evaluation-as-the-foundation-of-architecture-analysis" id="toc-kernel-evaluation-as-the-foundation-of-architecture-analysis" class="nav-link" data-scroll-target="#kernel-evaluation-as-the-foundation-of-architecture-analysis"><span class="header-section-number">16</span> Kernel Evaluation as the Foundation of Architecture Analysis</a></li>
+  <li><a href="#kernel-coverage-the-six-slot-completeness-model" id="toc-kernel-coverage-the-six-slot-completeness-model" class="nav-link active" data-scroll-target="#kernel-coverage-the-six-slot-completeness-model"><span class="header-section-number">10.1</span> Kernel Coverage: The Six-Slot Completeness Model</a></li>
+  <li><a href="#measuring-kernel-coverage" id="toc-measuring-kernel-coverage" class="nav-link" data-scroll-target="#measuring-kernel-coverage"><span class="header-section-number">10.2</span> Measuring Kernel Coverage</a></li>
+  <li><a href="#reference-integrity-no-dangling-links" id="toc-reference-integrity-no-dangling-links" class="nav-link" data-scroll-target="#reference-integrity-no-dangling-links"><span class="header-section-number">10.3</span> Reference Integrity: No Dangling Links</a></li>
+  <li><a href="#dangling-references" id="toc-dangling-references" class="nav-link" data-scroll-target="#dangling-references"><span class="header-section-number">10.4</span> Dangling References</a></li>
+  <li><a href="#integrity-metric" id="toc-integrity-metric" class="nav-link" data-scroll-target="#integrity-metric"><span class="header-section-number">10.5</span> Integrity Metric</a></li>
+  <li><a href="#view-coverage" id="toc-view-coverage" class="nav-link" data-scroll-target="#view-coverage"><span class="header-section-number">10.6</span> View Coverage</a></li>
+  <li><a href="#measuring-view-coverage" id="toc-measuring-view-coverage" class="nav-link" data-scroll-target="#measuring-view-coverage"><span class="header-section-number">10.7</span> Measuring View Coverage</a></li>
+  <li><a href="#evidence-ratio-traceability-of-architecture-fields" id="toc-evidence-ratio-traceability-of-architecture-fields" class="nav-link" data-scroll-target="#evidence-ratio-traceability-of-architecture-fields"><span class="header-section-number">10.8</span> Evidence Ratio: Traceability of Architecture Fields</a></li>
+  <li><a href="#evidence-ratio-metric" id="toc-evidence-ratio-metric" class="nav-link" data-scroll-target="#evidence-ratio-metric"><span class="header-section-number">10.9</span> Evidence Ratio Metric</a></li>
+  <li><a href="#gap-inventory-unknown-and-inferred-fields" id="toc-gap-inventory-unknown-and-inferred-fields" class="nav-link" data-scroll-target="#gap-inventory-unknown-and-inferred-fields"><span class="header-section-number">10.10</span> Gap Inventory: Unknown and Inferred Fields</a></li>
+  <li><a href="#unknown-fields" id="toc-unknown-fields" class="nav-link" data-scroll-target="#unknown-fields"><span class="header-section-number">10.11</span> Unknown Fields</a></li>
+  <li><a href="#inferred-fields" id="toc-inferred-fields" class="nav-link" data-scroll-target="#inferred-fields"><span class="header-section-number">10.12</span> Inferred Fields</a></li>
+  <li><a href="#risk-classification-of-gaps" id="toc-risk-classification-of-gaps" class="nav-link" data-scroll-target="#risk-classification-of-gaps"><span class="header-section-number">10.13</span> Risk Classification of Gaps</a></li>
+  <li><a href="#kernel-evaluation-as-the-foundation-of-architecture-analysis" id="toc-kernel-evaluation-as-the-foundation-of-architecture-analysis" class="nav-link" data-scroll-target="#kernel-evaluation-as-the-foundation-of-architecture-analysis"><span class="header-section-number">10.14</span> Kernel Evaluation as the Foundation of Architecture Analysis</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-04.html">Part II — Evaluation Metrics v0.1: The Scorecard</a></li><li class="breadcrumb-item"><a href="./chapter-04.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 4 — Kernel Completeness &amp; Integrity Metrics</span></a></li></ol></nav>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-04.html">Part II — Evaluation Metrics v0.1: The Scorecard</a></li><li class="breadcrumb-item"><a href="./chapter-04.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Kernel Completeness &amp; Integrity Metrics</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 4 — Kernel Completeness &amp; Integrity Metrics</span></h1>
+<h1 class="title"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Kernel Completeness &amp; Integrity Metrics</span></h1>
 </div>
 
 
@@ -505,8 +667,8 @@ Reference relationships</p>
 Traceability</p>
 <p>This chapter defines the metrics used to evaluate kernel completeness and integrity.</p>
 <hr>
-<section id="kernel-coverage-the-six-slot-completeness-model" class="level1" data-number="11">
-<h1 data-number="11"><span class="header-section-number">11</span> 4.1 Kernel Coverage: The Six-Slot Completeness Model</h1>
+<section id="kernel-coverage-the-six-slot-completeness-model" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="kernel-coverage-the-six-slot-completeness-model"><span class="header-section-number">10.1</span> Kernel Coverage: The Six-Slot Completeness Model</h2>
 <p>The Blueprint Kernel organizes architecture around six fundamental slots.<br>
 These slots represent the minimal structural elements required to describe a system architecture.</p>
 <p>Objects<br>
@@ -538,8 +700,9 @@ Which component has authority over specific data resources.</p>
 Operational limits such as performance, security, and regulatory requirements.</p>
 <p>Together these six slots form the minimal architecture representation.</p>
 <hr>
-<section id="measuring-kernel-coverage" class="level2" data-number="11.1">
-<h2 data-number="11.1" class="anchored" data-anchor-id="measuring-kernel-coverage"><span class="header-section-number">11.1</span> Measuring Kernel Coverage</h2>
+</section>
+<section id="measuring-kernel-coverage" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="measuring-kernel-coverage"><span class="header-section-number">10.2</span> Measuring Kernel Coverage</h2>
 <p>Kernel coverage measures whether these slots are present and sufficiently defined.</p>
 <p>Kernel Coverage =</p>
 <p>Number of Defined Slots / Total Required Slots</p>
@@ -561,9 +724,8 @@ However, low coverage indicates that the architecture description is insufficien
 <p>Completeness therefore acts as the <strong>first evaluation gate</strong>.</p>
 <hr>
 </section>
-</section>
-<section id="reference-integrity-no-dangling-links" class="level1" data-number="12">
-<h1 data-number="12"><span class="header-section-number">12</span> 4.2 Reference Integrity: No Dangling Links</h1>
+<section id="reference-integrity-no-dangling-links" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="reference-integrity-no-dangling-links"><span class="header-section-number">10.3</span> Reference Integrity: No Dangling Links</h2>
 <p>Once kernel slots exist, the next question is whether the relationships between them are structurally valid.</p>
 <p>Architectures are networks of references.</p>
 <p>Examples include:</p>
@@ -589,8 +751,9 @@ Resolve references</p>
 <p>Constraints</p>
 <p>No unresolved targets</p>
 <hr>
-<section id="dangling-references" class="level2" data-number="12.1">
-<h2 data-number="12.1" class="anchored" data-anchor-id="dangling-references"><span class="header-section-number">12.1</span> Dangling References</h2>
+</section>
+<section id="dangling-references" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="dangling-references"><span class="header-section-number">10.4</span> Dangling References</h2>
 <p>A dangling reference occurs when a blueprint element points to another element that does not exist.</p>
 <p>Examples include:</p>
 <ul>
@@ -607,8 +770,8 @@ Resolved, dangling</p>
 Validate links</p>
 <hr>
 </section>
-<section id="integrity-metric" class="level2" data-number="12.2">
-<h2 data-number="12.2" class="anchored" data-anchor-id="integrity-metric"><span class="header-section-number">12.2</span> Integrity Metric</h2>
+<section id="integrity-metric" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="integrity-metric"><span class="header-section-number">10.5</span> Integrity Metric</h2>
 <p>Integrity can be measured using the following metric.</p>
 <p>Integrity Ratio =</p>
 <p>Resolved References / Total References</p>
@@ -622,9 +785,8 @@ Architecture model structurally unstable.</p>
 <p>High integrity ensures that the blueprint behaves as a <strong>coherent graph of architectural relationships</strong>.</p>
 <hr>
 </section>
-</section>
-<section id="view-coverage" class="level1" data-number="13">
-<h1 data-number="13"><span class="header-section-number">13</span> 4.3 View Coverage</h1>
+<section id="view-coverage" class="level2" data-number="10.6">
+<h2 data-number="10.6" class="anchored" data-anchor-id="view-coverage"><span class="header-section-number">10.6</span> View Coverage</h2>
 <p>The Blueprint Kernel represents the unified architecture model.</p>
 <p>However, evaluation operates through <strong>views</strong> that project different aspects of the architecture.</p>
 <p>The primary views include:</p>
@@ -651,8 +813,9 @@ Generate projections</p>
 <p>Constraints</p>
 <p>View completeness</p>
 <hr>
-<section id="measuring-view-coverage" class="level2" data-number="13.1">
-<h2 data-number="13.1" class="anchored" data-anchor-id="measuring-view-coverage"><span class="header-section-number">13.1</span> Measuring View Coverage</h2>
+</section>
+<section id="measuring-view-coverage" class="level2" data-number="10.7">
+<h2 data-number="10.7" class="anchored" data-anchor-id="measuring-view-coverage"><span class="header-section-number">10.7</span> Measuring View Coverage</h2>
 <p>View coverage measures whether the blueprint contains enough information to generate each required view.</p>
 <p>View Coverage =</p>
 <p>Number of Generated Views / Total Expected Views</p>
@@ -692,9 +855,8 @@ Architecture description incomplete.</p>
 <p>View coverage therefore measures <strong>architectural observability across perspectives</strong>.</p>
 <hr>
 </section>
-</section>
-<section id="evidence-ratio-traceability-of-architecture-fields" class="level1" data-number="14">
-<h1 data-number="14"><span class="header-section-number">14</span> 4.4 Evidence Ratio: Traceability of Architecture Fields</h1>
+<section id="evidence-ratio-traceability-of-architecture-fields" class="level2" data-number="10.8">
+<h2 data-number="10.8" class="anchored" data-anchor-id="evidence-ratio-traceability-of-architecture-fields"><span class="header-section-number">10.8</span> Evidence Ratio: Traceability of Architecture Fields</h2>
 <p>Architectural fields may be declared in a blueprint, but declarations alone do not guarantee reliability.</p>
 <p>Evaluation must determine whether architectural claims are supported by traceable artifacts.</p>
 <p>Evidence-driven evaluation requires that each architecture field reference a verifiable artifact.</p>
@@ -720,8 +882,9 @@ Trace evidence</p>
 <p>Constraints</p>
 <p>Traceability requirement</p>
 <hr>
-<section id="evidence-ratio-metric" class="level2" data-number="14.1">
-<h2 data-number="14.1" class="anchored" data-anchor-id="evidence-ratio-metric"><span class="header-section-number">14.1</span> Evidence Ratio Metric</h2>
+</section>
+<section id="evidence-ratio-metric" class="level2" data-number="10.9">
+<h2 data-number="10.9" class="anchored" data-anchor-id="evidence-ratio-metric"><span class="header-section-number">10.9</span> Evidence Ratio Metric</h2>
 <p>Evidence Ratio =</p>
 <p>Verified Fields / Total Architecture Fields</p>
 <p>Interpretation example:</p>
@@ -736,9 +899,8 @@ Architecture documentation unreliable.</p>
 <p>Low evidence coverage indicates that conclusions rely heavily on assumptions.</p>
 <hr>
 </section>
-</section>
-<section id="gap-inventory-unknown-and-inferred-fields" class="level1" data-number="15">
-<h1 data-number="15"><span class="header-section-number">15</span> 4.5 Gap Inventory: Unknown and Inferred Fields</h1>
+<section id="gap-inventory-unknown-and-inferred-fields" class="level2" data-number="10.10">
+<h2 data-number="10.10" class="anchored" data-anchor-id="gap-inventory-unknown-and-inferred-fields"><span class="header-section-number">10.10</span> Gap Inventory: Unknown and Inferred Fields</h2>
 <p>Even well-structured blueprints may contain incomplete information.</p>
 <p>When evaluation encounters missing or partially defined fields, the system must record these gaps explicitly.</p>
 <p>Objects<br>
@@ -756,8 +918,9 @@ Classify completeness</p>
 <p>Constraints</p>
 <p>Documentation completeness</p>
 <hr>
-<section id="unknown-fields" class="level2" data-number="15.1">
-<h2 data-number="15.1" class="anchored" data-anchor-id="unknown-fields"><span class="header-section-number">15.1</span> Unknown Fields</h2>
+</section>
+<section id="unknown-fields" class="level2" data-number="10.11">
+<h2 data-number="10.11" class="anchored" data-anchor-id="unknown-fields"><span class="header-section-number">10.11</span> Unknown Fields</h2>
 <p>Unknown fields represent architectural information that is entirely absent.</p>
 <p>Examples include:</p>
 <ul>
@@ -768,8 +931,8 @@ Classify completeness</p>
 <p>Unknown fields introduce <strong>high architectural risk</strong>.</p>
 <hr>
 </section>
-<section id="inferred-fields" class="level2" data-number="15.2">
-<h2 data-number="15.2" class="anchored" data-anchor-id="inferred-fields"><span class="header-section-number">15.2</span> Inferred Fields</h2>
+<section id="inferred-fields" class="level2" data-number="10.12">
+<h2 data-number="10.12" class="anchored" data-anchor-id="inferred-fields"><span class="header-section-number">10.12</span> Inferred Fields</h2>
 <p>Inferred fields represent information derived indirectly from other architectural signals.</p>
 <p>Examples include:</p>
 <ul>
@@ -781,8 +944,8 @@ Classify completeness</p>
 <p>Although inferred fields provide partial insight, they must be treated as <strong>lower-confidence architectural knowledge</strong>.</p>
 <hr>
 </section>
-<section id="risk-classification-of-gaps" class="level2" data-number="15.3">
-<h2 data-number="15.3" class="anchored" data-anchor-id="risk-classification-of-gaps"><span class="header-section-number">15.3</span> Risk Classification of Gaps</h2>
+<section id="risk-classification-of-gaps" class="level2" data-number="10.13">
+<h2 data-number="10.13" class="anchored" data-anchor-id="risk-classification-of-gaps"><span class="header-section-number">10.13</span> Risk Classification of Gaps</h2>
 <p>Evaluation systems should classify gaps according to risk level.</p>
 <p>High Risk</p>
 <ul>
@@ -811,9 +974,8 @@ Prioritize remediation</p>
 → Remediation Planning</p>
 <hr>
 </section>
-</section>
-<section id="kernel-evaluation-as-the-foundation-of-architecture-analysis" class="level1" data-number="16">
-<h1 data-number="16"><span class="header-section-number">16</span> Kernel Evaluation as the Foundation of Architecture Analysis</h1>
+<section id="kernel-evaluation-as-the-foundation-of-architecture-analysis" class="level2" data-number="10.14">
+<h2 data-number="10.14" class="anchored" data-anchor-id="kernel-evaluation-as-the-foundation-of-architecture-analysis"><span class="header-section-number">10.14</span> Kernel Evaluation as the Foundation of Architecture Analysis</h2>
 <p>Kernel completeness and integrity evaluation forms the <strong>foundation of the entire architecture evaluation framework</strong>.</p>
 <p>Objects<br>
 Kernel slots</p>
@@ -849,6 +1011,19 @@ Evidence ratios</p>
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
@@ -1249,13 +1424,13 @@ Evidence ratios</p>
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./chapter-03.html" class="pagination-link" aria-label="Chapter 3 — Tradeoffs as First-Class Objects">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 3 — Tradeoffs as First-Class Objects</span></span>
+      <a href="./chapter-03.html" class="pagination-link" aria-label="Tradeoffs as First-Class Objects">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Tradeoffs as First-Class Objects</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./chapter-05.html" class="pagination-link" aria-label="Chapter 5 — Consistency Metrics (Cross-Slot Alignment)">
-        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 5 — Consistency Metrics (Cross-Slot Alignment)</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./chapter-05.html" class="pagination-link" aria-label="Consistency Metrics (Cross-Slot Alignment)">
+        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Consistency Metrics (Cross-Slot Alignment)</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1264,4 +1439,5 @@ Evidence ratios</p>
 
 
 
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

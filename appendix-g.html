@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>33&nbsp; Appendix G — Comprehensive Evaluation Reports v0.1 – Architecture_Evaluation</title>
+<title>33&nbsp; Comprehensive Evaluation Reports v0.1 – Architecture Evaluation</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -39,10 +39,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-234501a227967ac462f24af7be37efa8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -70,11 +74,174 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -83,7 +250,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./appendix-a.html">Appendices</a></li><li class="breadcrumb-item"><a href="./appendix-g.html"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix G — Comprehensive Evaluation Reports v0.1</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./appendix-a.html">Appendices</a></li><li class="breadcrumb-item"><a href="./appendix-g.html"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Comprehensive Evaluation Reports v0.1</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -100,7 +267,10 @@ ul.task-list li input[type="checkbox"] {
       <a href="./index.html" class="sidebar-logo-link">
       </a>
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">Architecture_Evaluation</a> 
+      <a href="./">Architecture Evaluation</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -123,33 +293,40 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
-      <span class="sidebar-item-text sidebar-link text-start">
- <span class="menu-text">front-matter</span></span>
-  </li>
-        <li class="sidebar-item">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">front-matter</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Preface.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Why Evaluation Is the Missing Science</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./ReaderContract.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Reader Contract</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Notation.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Notation</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./EvaluationasanEngineering_Artifact.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Evaluation as an Engineering Artifact</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
@@ -162,19 +339,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 1 — Evaluation Targets: Blueprint, Views, and Systems</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Evaluation Targets: Blueprint, Views, and Systems</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 2 — The Evaluation Stack</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Evaluation Stack</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-03.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 3 — Tradeoffs as First-Class Objects</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Tradeoffs as First-Class Objects</span></span></a>
   </div>
 </li>
       </ul>
@@ -191,43 +368,43 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-04.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 4 — Kernel Completeness &amp; Integrity Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Kernel Completeness &amp; Integrity Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-05.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 5 — Consistency Metrics (Cross-Slot Alignment)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Consistency Metrics (Cross-Slot Alignment)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-06.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 6 — Modularity &amp; Coupling Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Modularity &amp; Coupling Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-07.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 7 — Interface &amp; Contract Quality Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Interface &amp; Contract Quality Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-08.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 8 — Data Ownership &amp; Consistency Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Data Ownership &amp; Consistency Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-09.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 9 — Workflow &amp; Control-Plane Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Workflow &amp; Control-Plane Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-10.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 10 — Constraint &amp; SLO Fitness Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Constraint &amp; SLO Fitness Metrics</span></span></a>
   </div>
 </li>
       </ul>
@@ -244,13 +421,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-11.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 11 — Requirements Quality Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Requirements Quality Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-12.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 12 — Acceptance &amp; Verification Design</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Acceptance &amp; Verification Design</span></span></a>
   </div>
 </li>
       </ul>
@@ -267,13 +444,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 13 — Failure Modes &amp; Resilience Scoring</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Failure Modes &amp; Resilience Scoring</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-14.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Chapter 14 — Security &amp; Trust Boundaries</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Security &amp; Trust Boundaries</span></span></a>
   </div>
 </li>
       </ul>
@@ -290,19 +467,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-15.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Chapter 15 — The Evaluation Workflow</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">The Evaluation Workflow</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-16.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Chapter 16 — Human-in-the-Loop Review &amp; Calibration</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Human-in-the-Loop Review &amp; Calibration</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-17.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Chapter 17 — Levels and Gates: AQL v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Levels and Gates: AQL v0.1</span></span></a>
   </div>
 </li>
       </ul>
@@ -319,13 +496,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-18.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Chapter 18 — Evaluation Case Studies</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Evaluation Case Studies</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-19.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Chapter 19 — Building an Evaluation Benchmark Set</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Building an Evaluation Benchmark Set</span></span></a>
   </div>
 </li>
       </ul>
@@ -342,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-20.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Chapter 20 — Architecture Evaluation Spec v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Architecture Evaluation Spec v0.1</span></span></a>
   </div>
 </li>
       </ul>
@@ -359,57 +536,51 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-a.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Appendix A — Metrics Catalog v0.1 (YAML)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Metrics Catalog v0.1 (YAML)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-b.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Appendix B — Scoring &amp; Weighting Spec v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Scoring &amp; Weighting Spec v0.1</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-c.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Appendix C — Gate Rules v0.1 (Hard vs Soft Gates)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Gate Rules v0.1 (Hard vs Soft Gates)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-d.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix D — Evaluation Report Schema (Machine + Human)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Evaluation Report Schema (Machine + Human)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-e.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix E — AQL Score Sheet &amp; Evaluation Templates v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">AQL Score Sheet &amp; Evaluation Templates v0.1</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-f.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix F — Smell Catalog v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Smell Catalog v0.1</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-g.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix G — Comprehensive Evaluation Reports v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Comprehensive Evaluation Reports v0.1</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./intro.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="./summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -428,181 +599,158 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#g.1-example-1-minimal-cli-tool-baseline-architecture" id="toc-g.1-example-1-minimal-cli-tool-baseline-architecture" class="nav-link active" data-scroll-target="#g.1-example-1-minimal-cli-tool-baseline-architecture"><span class="header-section-number">34</span> G.1 Example 1 — Minimal CLI Tool (Baseline Architecture)</a>
+  <li><a href="#g.1-example-1-minimal-cli-tool-baseline-architecture" id="toc-g.1-example-1-minimal-cli-tool-baseline-architecture" class="nav-link active" data-scroll-target="#g.1-example-1-minimal-cli-tool-baseline-architecture"><span class="header-section-number">33.1</span> G.1 Example 1 — Minimal CLI Tool (Baseline Architecture)</a></li>
+  <li><a href="#architecture-overview" id="toc-architecture-overview" class="nav-link" data-scroll-target="#architecture-overview"><span class="header-section-number">33.2</span> Architecture Overview</a></li>
+  <li><a href="#detailed-evaluation-results" id="toc-detailed-evaluation-results" class="nav-link" data-scroll-target="#detailed-evaluation-results"><span class="header-section-number">33.3</span> Detailed Evaluation Results</a>
   <ul class="collapse">
-  <li><a href="#architecture-overview" id="toc-architecture-overview" class="nav-link" data-scroll-target="#architecture-overview"><span class="header-section-number">34.1</span> Architecture Overview</a></li>
-  <li><a href="#detailed-evaluation-results" id="toc-detailed-evaluation-results" class="nav-link" data-scroll-target="#detailed-evaluation-results"><span class="header-section-number">34.2</span> Detailed Evaluation Results</a>
+  <li><a href="#metric-breakdown" id="toc-metric-breakdown" class="nav-link" data-scroll-target="#metric-breakdown"><span class="header-section-number">33.3.1</span> Metric Breakdown</a></li>
+  <li><a href="#gate-validation" id="toc-gate-validation" class="nav-link" data-scroll-target="#gate-validation"><span class="header-section-number">33.3.2</span> Gate Validation</a></li>
+  <li><a href="#aql-classification" id="toc-aql-classification" class="nav-link" data-scroll-target="#aql-classification"><span class="header-section-number">33.3.3</span> AQL Classification</a></li>
+  <li><a href="#findings" id="toc-findings" class="nav-link" data-scroll-target="#findings"><span class="header-section-number">33.3.4</span> Findings</a></li>
+  <li><a href="#recommended-actions" id="toc-recommended-actions" class="nav-link" data-scroll-target="#recommended-actions"><span class="header-section-number">33.3.5</span> Recommended Actions</a></li>
+  <li><a href="#improvement-roadmap" id="toc-improvement-roadmap" class="nav-link" data-scroll-target="#improvement-roadmap"><span class="header-section-number">33.3.6</span> Improvement Roadmap</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">33.3.7</span> Summary</a></li>
+  </ul></li>
+  <li><a href="#g.2-example-2-modular-cli-framework-evolved-architecture" id="toc-g.2-example-2-modular-cli-framework-evolved-architecture" class="nav-link" data-scroll-target="#g.2-example-2-modular-cli-framework-evolved-architecture"><span class="header-section-number">33.4</span> G.2 Example 2 — Modular CLI Framework (Evolved Architecture)</a></li>
+  <li><a href="#architecture-overview-1" id="toc-architecture-overview-1" class="nav-link" data-scroll-target="#architecture-overview-1"><span class="header-section-number">33.5</span> Architecture Overview</a></li>
+  <li><a href="#detailed-evaluation-results-1" id="toc-detailed-evaluation-results-1" class="nav-link" data-scroll-target="#detailed-evaluation-results-1"><span class="header-section-number">33.6</span> Detailed Evaluation Results</a>
   <ul class="collapse">
-  <li><a href="#metric-breakdown" id="toc-metric-breakdown" class="nav-link" data-scroll-target="#metric-breakdown"><span class="header-section-number">34.2.1</span> Metric Breakdown</a></li>
-  <li><a href="#gate-validation" id="toc-gate-validation" class="nav-link" data-scroll-target="#gate-validation"><span class="header-section-number">34.2.2</span> Gate Validation</a></li>
-  <li><a href="#aql-classification" id="toc-aql-classification" class="nav-link" data-scroll-target="#aql-classification"><span class="header-section-number">34.2.3</span> AQL Classification</a></li>
-  <li><a href="#findings" id="toc-findings" class="nav-link" data-scroll-target="#findings"><span class="header-section-number">34.2.4</span> Findings</a></li>
-  <li><a href="#recommended-actions" id="toc-recommended-actions" class="nav-link" data-scroll-target="#recommended-actions"><span class="header-section-number">34.2.5</span> Recommended Actions</a></li>
-  <li><a href="#improvement-roadmap" id="toc-improvement-roadmap" class="nav-link" data-scroll-target="#improvement-roadmap"><span class="header-section-number">34.2.6</span> Improvement Roadmap</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">34.2.7</span> Summary</a></li>
+  <li><a href="#metric-breakdown-1" id="toc-metric-breakdown-1" class="nav-link" data-scroll-target="#metric-breakdown-1"><span class="header-section-number">33.6.1</span> Metric Breakdown</a></li>
+  <li><a href="#gate-validation-1" id="toc-gate-validation-1" class="nav-link" data-scroll-target="#gate-validation-1"><span class="header-section-number">33.6.2</span> Gate Validation</a></li>
+  <li><a href="#aql-classification-1" id="toc-aql-classification-1" class="nav-link" data-scroll-target="#aql-classification-1"><span class="header-section-number">33.6.3</span> AQL Classification</a></li>
+  <li><a href="#comparison-with-example-1" id="toc-comparison-with-example-1" class="nav-link" data-scroll-target="#comparison-with-example-1"><span class="header-section-number">33.6.4</span> Comparison with Example 1</a></li>
+  <li><a href="#findings-1" id="toc-findings-1" class="nav-link" data-scroll-target="#findings-1"><span class="header-section-number">33.6.5</span> Findings</a></li>
+  <li><a href="#recommended-actions-1" id="toc-recommended-actions-1" class="nav-link" data-scroll-target="#recommended-actions-1"><span class="header-section-number">33.6.6</span> Recommended Actions</a></li>
+  <li><a href="#improvement-roadmap-1" id="toc-improvement-roadmap-1" class="nav-link" data-scroll-target="#improvement-roadmap-1"><span class="header-section-number">33.6.7</span> Improvement Roadmap</a></li>
+  <li><a href="#summary-1" id="toc-summary-1" class="nav-link" data-scroll-target="#summary-1"><span class="header-section-number">33.6.8</span> Summary</a></li>
   </ul></li>
-  </ul></li>
-  <li><a href="#g.2-example-2-modular-cli-framework-evolved-architecture" id="toc-g.2-example-2-modular-cli-framework-evolved-architecture" class="nav-link" data-scroll-target="#g.2-example-2-modular-cli-framework-evolved-architecture"><span class="header-section-number">35</span> G.2 Example 2 — Modular CLI Framework (Evolved Architecture)</a>
+  <li><a href="#g.3-example-3-simple-data-pipeline-batch-processing" id="toc-g.3-example-3-simple-data-pipeline-batch-processing" class="nav-link" data-scroll-target="#g.3-example-3-simple-data-pipeline-batch-processing"><span class="header-section-number">33.7</span> G.3 Example 3 — Simple Data Pipeline (Batch Processing)</a></li>
+  <li><a href="#architecture-overview-2" id="toc-architecture-overview-2" class="nav-link" data-scroll-target="#architecture-overview-2"><span class="header-section-number">33.8</span> Architecture Overview</a></li>
+  <li><a href="#detailed-evaluation-results-2" id="toc-detailed-evaluation-results-2" class="nav-link" data-scroll-target="#detailed-evaluation-results-2"><span class="header-section-number">33.9</span> Detailed Evaluation Results</a>
   <ul class="collapse">
-  <li><a href="#architecture-overview-1" id="toc-architecture-overview-1" class="nav-link" data-scroll-target="#architecture-overview-1"><span class="header-section-number">35.1</span> Architecture Overview</a></li>
-  <li><a href="#detailed-evaluation-results-1" id="toc-detailed-evaluation-results-1" class="nav-link" data-scroll-target="#detailed-evaluation-results-1"><span class="header-section-number">35.2</span> Detailed Evaluation Results</a>
+  <li><a href="#metric-breakdown-2" id="toc-metric-breakdown-2" class="nav-link" data-scroll-target="#metric-breakdown-2"><span class="header-section-number">33.9.1</span> Metric Breakdown</a></li>
+  <li><a href="#gate-validation-2" id="toc-gate-validation-2" class="nav-link" data-scroll-target="#gate-validation-2"><span class="header-section-number">33.9.2</span> Gate Validation</a></li>
+  <li><a href="#aql-classification-2" id="toc-aql-classification-2" class="nav-link" data-scroll-target="#aql-classification-2"><span class="header-section-number">33.9.3</span> AQL Classification</a></li>
+  <li><a href="#findings-2" id="toc-findings-2" class="nav-link" data-scroll-target="#findings-2"><span class="header-section-number">33.9.4</span> Findings</a></li>
+  <li><a href="#recommended-actions-2" id="toc-recommended-actions-2" class="nav-link" data-scroll-target="#recommended-actions-2"><span class="header-section-number">33.9.5</span> Recommended Actions</a></li>
+  <li><a href="#improvement-roadmap-2" id="toc-improvement-roadmap-2" class="nav-link" data-scroll-target="#improvement-roadmap-2"><span class="header-section-number">33.9.6</span> Improvement Roadmap</a></li>
+  <li><a href="#summary-2" id="toc-summary-2" class="nav-link" data-scroll-target="#summary-2"><span class="header-section-number">33.9.7</span> Summary</a></li>
+  </ul></li>
+  <li><a href="#g.4-example-4-event-driven-data-pipeline-evolved-architecture" id="toc-g.4-example-4-event-driven-data-pipeline-evolved-architecture" class="nav-link" data-scroll-target="#g.4-example-4-event-driven-data-pipeline-evolved-architecture"><span class="header-section-number">33.10</span> G.4 Example 4 — Event-Driven Data Pipeline (Evolved Architecture)</a></li>
+  <li><a href="#architecture-overview-3" id="toc-architecture-overview-3" class="nav-link" data-scroll-target="#architecture-overview-3"><span class="header-section-number">33.11</span> Architecture Overview</a></li>
+  <li><a href="#detailed-evaluation-results-3" id="toc-detailed-evaluation-results-3" class="nav-link" data-scroll-target="#detailed-evaluation-results-3"><span class="header-section-number">33.12</span> Detailed Evaluation Results</a>
   <ul class="collapse">
-  <li><a href="#metric-breakdown-1" id="toc-metric-breakdown-1" class="nav-link" data-scroll-target="#metric-breakdown-1"><span class="header-section-number">35.2.1</span> Metric Breakdown</a></li>
-  <li><a href="#gate-validation-1" id="toc-gate-validation-1" class="nav-link" data-scroll-target="#gate-validation-1"><span class="header-section-number">35.2.2</span> Gate Validation</a></li>
-  <li><a href="#aql-classification-1" id="toc-aql-classification-1" class="nav-link" data-scroll-target="#aql-classification-1"><span class="header-section-number">35.2.3</span> AQL Classification</a></li>
-  <li><a href="#comparison-with-example-1" id="toc-comparison-with-example-1" class="nav-link" data-scroll-target="#comparison-with-example-1"><span class="header-section-number">35.2.4</span> Comparison with Example 1</a></li>
-  <li><a href="#findings-1" id="toc-findings-1" class="nav-link" data-scroll-target="#findings-1"><span class="header-section-number">35.2.5</span> Findings</a></li>
-  <li><a href="#recommended-actions-1" id="toc-recommended-actions-1" class="nav-link" data-scroll-target="#recommended-actions-1"><span class="header-section-number">35.2.6</span> Recommended Actions</a></li>
-  <li><a href="#improvement-roadmap-1" id="toc-improvement-roadmap-1" class="nav-link" data-scroll-target="#improvement-roadmap-1"><span class="header-section-number">35.2.7</span> Improvement Roadmap</a></li>
-  <li><a href="#summary-1" id="toc-summary-1" class="nav-link" data-scroll-target="#summary-1"><span class="header-section-number">35.2.8</span> Summary</a></li>
+  <li><a href="#metric-breakdown-3" id="toc-metric-breakdown-3" class="nav-link" data-scroll-target="#metric-breakdown-3"><span class="header-section-number">33.12.1</span> Metric Breakdown</a></li>
+  <li><a href="#gate-validation-3" id="toc-gate-validation-3" class="nav-link" data-scroll-target="#gate-validation-3"><span class="header-section-number">33.12.2</span> Gate Validation</a></li>
+  <li><a href="#aql-classification-3" id="toc-aql-classification-3" class="nav-link" data-scroll-target="#aql-classification-3"><span class="header-section-number">33.12.3</span> AQL Classification</a></li>
+  <li><a href="#comparison-with-example-3" id="toc-comparison-with-example-3" class="nav-link" data-scroll-target="#comparison-with-example-3"><span class="header-section-number">33.12.4</span> Comparison with Example 3</a></li>
+  <li><a href="#findings-3" id="toc-findings-3" class="nav-link" data-scroll-target="#findings-3"><span class="header-section-number">33.12.5</span> Findings</a></li>
+  <li><a href="#recommended-actions-3" id="toc-recommended-actions-3" class="nav-link" data-scroll-target="#recommended-actions-3"><span class="header-section-number">33.12.6</span> Recommended Actions</a></li>
+  <li><a href="#improvement-roadmap-3" id="toc-improvement-roadmap-3" class="nav-link" data-scroll-target="#improvement-roadmap-3"><span class="header-section-number">33.12.7</span> Improvement Roadmap</a></li>
+  <li><a href="#summary-3" id="toc-summary-3" class="nav-link" data-scroll-target="#summary-3"><span class="header-section-number">33.12.8</span> Summary</a></li>
   </ul></li>
-  </ul></li>
-  <li><a href="#g.3-example-3-simple-data-pipeline-batch-processing" id="toc-g.3-example-3-simple-data-pipeline-batch-processing" class="nav-link" data-scroll-target="#g.3-example-3-simple-data-pipeline-batch-processing"><span class="header-section-number">36</span> G.3 Example 3 — Simple Data Pipeline (Batch Processing)</a>
+  <li><a href="#g.5-example-5-basic-agent-system-single-planner" id="toc-g.5-example-5-basic-agent-system-single-planner" class="nav-link" data-scroll-target="#g.5-example-5-basic-agent-system-single-planner"><span class="header-section-number">33.13</span> G.5 Example 5 — Basic Agent System (Single-Planner)</a></li>
+  <li><a href="#architecture-overview-4" id="toc-architecture-overview-4" class="nav-link" data-scroll-target="#architecture-overview-4"><span class="header-section-number">33.14</span> Architecture Overview</a></li>
+  <li><a href="#detailed-evaluation-results-4" id="toc-detailed-evaluation-results-4" class="nav-link" data-scroll-target="#detailed-evaluation-results-4"><span class="header-section-number">33.15</span> Detailed Evaluation Results</a>
   <ul class="collapse">
-  <li><a href="#architecture-overview-2" id="toc-architecture-overview-2" class="nav-link" data-scroll-target="#architecture-overview-2"><span class="header-section-number">36.1</span> Architecture Overview</a></li>
-  <li><a href="#detailed-evaluation-results-2" id="toc-detailed-evaluation-results-2" class="nav-link" data-scroll-target="#detailed-evaluation-results-2"><span class="header-section-number">36.2</span> Detailed Evaluation Results</a>
+  <li><a href="#metric-breakdown-4" id="toc-metric-breakdown-4" class="nav-link" data-scroll-target="#metric-breakdown-4"><span class="header-section-number">33.15.1</span> Metric Breakdown</a></li>
+  <li><a href="#gate-validation-4" id="toc-gate-validation-4" class="nav-link" data-scroll-target="#gate-validation-4"><span class="header-section-number">33.15.2</span> Gate Validation</a></li>
+  <li><a href="#aql-classification-4" id="toc-aql-classification-4" class="nav-link" data-scroll-target="#aql-classification-4"><span class="header-section-number">33.15.3</span> AQL Classification</a></li>
+  <li><a href="#findings-4" id="toc-findings-4" class="nav-link" data-scroll-target="#findings-4"><span class="header-section-number">33.15.4</span> Findings</a></li>
+  <li><a href="#recommended-actions-4" id="toc-recommended-actions-4" class="nav-link" data-scroll-target="#recommended-actions-4"><span class="header-section-number">33.15.5</span> Recommended Actions</a></li>
+  <li><a href="#improvement-roadmap-4" id="toc-improvement-roadmap-4" class="nav-link" data-scroll-target="#improvement-roadmap-4"><span class="header-section-number">33.15.6</span> Improvement Roadmap</a></li>
+  <li><a href="#summary-4" id="toc-summary-4" class="nav-link" data-scroll-target="#summary-4"><span class="header-section-number">33.15.7</span> Summary</a></li>
+  </ul></li>
+  <li><a href="#g.6-example-6-multi-agent-coordination-system-evolved-architecture" id="toc-g.6-example-6-multi-agent-coordination-system-evolved-architecture" class="nav-link" data-scroll-target="#g.6-example-6-multi-agent-coordination-system-evolved-architecture"><span class="header-section-number">33.16</span> G.6 Example 6 — Multi-Agent Coordination System (Evolved Architecture)</a></li>
+  <li><a href="#architecture-overview-5" id="toc-architecture-overview-5" class="nav-link" data-scroll-target="#architecture-overview-5"><span class="header-section-number">33.17</span> Architecture Overview</a></li>
+  <li><a href="#detailed-evaluation-results-5" id="toc-detailed-evaluation-results-5" class="nav-link" data-scroll-target="#detailed-evaluation-results-5"><span class="header-section-number">33.18</span> Detailed Evaluation Results</a>
   <ul class="collapse">
-  <li><a href="#metric-breakdown-2" id="toc-metric-breakdown-2" class="nav-link" data-scroll-target="#metric-breakdown-2"><span class="header-section-number">36.2.1</span> Metric Breakdown</a></li>
-  <li><a href="#gate-validation-2" id="toc-gate-validation-2" class="nav-link" data-scroll-target="#gate-validation-2"><span class="header-section-number">36.2.2</span> Gate Validation</a></li>
-  <li><a href="#aql-classification-2" id="toc-aql-classification-2" class="nav-link" data-scroll-target="#aql-classification-2"><span class="header-section-number">36.2.3</span> AQL Classification</a></li>
-  <li><a href="#findings-2" id="toc-findings-2" class="nav-link" data-scroll-target="#findings-2"><span class="header-section-number">36.2.4</span> Findings</a></li>
-  <li><a href="#recommended-actions-2" id="toc-recommended-actions-2" class="nav-link" data-scroll-target="#recommended-actions-2"><span class="header-section-number">36.2.5</span> Recommended Actions</a></li>
-  <li><a href="#improvement-roadmap-2" id="toc-improvement-roadmap-2" class="nav-link" data-scroll-target="#improvement-roadmap-2"><span class="header-section-number">36.2.6</span> Improvement Roadmap</a></li>
-  <li><a href="#summary-2" id="toc-summary-2" class="nav-link" data-scroll-target="#summary-2"><span class="header-section-number">36.2.7</span> Summary</a></li>
+  <li><a href="#metric-breakdown-5" id="toc-metric-breakdown-5" class="nav-link" data-scroll-target="#metric-breakdown-5"><span class="header-section-number">33.18.1</span> Metric Breakdown</a></li>
+  <li><a href="#gate-validation-5" id="toc-gate-validation-5" class="nav-link" data-scroll-target="#gate-validation-5"><span class="header-section-number">33.18.2</span> Gate Validation</a></li>
+  <li><a href="#aql-classification-5" id="toc-aql-classification-5" class="nav-link" data-scroll-target="#aql-classification-5"><span class="header-section-number">33.18.3</span> AQL Classification</a></li>
+  <li><a href="#comparison-with-example-5" id="toc-comparison-with-example-5" class="nav-link" data-scroll-target="#comparison-with-example-5"><span class="header-section-number">33.18.4</span> Comparison with Example 5</a></li>
+  <li><a href="#findings-5" id="toc-findings-5" class="nav-link" data-scroll-target="#findings-5"><span class="header-section-number">33.18.5</span> Findings</a></li>
+  <li><a href="#recommended-actions-5" id="toc-recommended-actions-5" class="nav-link" data-scroll-target="#recommended-actions-5"><span class="header-section-number">33.18.6</span> Recommended Actions</a></li>
+  <li><a href="#improvement-roadmap-5" id="toc-improvement-roadmap-5" class="nav-link" data-scroll-target="#improvement-roadmap-5"><span class="header-section-number">33.18.7</span> Improvement Roadmap</a></li>
+  <li><a href="#summary-5" id="toc-summary-5" class="nav-link" data-scroll-target="#summary-5"><span class="header-section-number">33.18.8</span> Summary</a></li>
   </ul></li>
-  </ul></li>
-  <li><a href="#g.4-example-4-event-driven-data-pipeline-evolved-architecture" id="toc-g.4-example-4-event-driven-data-pipeline-evolved-architecture" class="nav-link" data-scroll-target="#g.4-example-4-event-driven-data-pipeline-evolved-architecture"><span class="header-section-number">37</span> G.4 Example 4 — Event-Driven Data Pipeline (Evolved Architecture)</a>
+  <li><a href="#g.7-example-7-monolithic-web-platform" id="toc-g.7-example-7-monolithic-web-platform" class="nav-link" data-scroll-target="#g.7-example-7-monolithic-web-platform"><span class="header-section-number">33.19</span> G.7 Example 7 — Monolithic Web Platform</a></li>
+  <li><a href="#architecture-overview-6" id="toc-architecture-overview-6" class="nav-link" data-scroll-target="#architecture-overview-6"><span class="header-section-number">33.20</span> Architecture Overview</a></li>
+  <li><a href="#detailed-evaluation-results-6" id="toc-detailed-evaluation-results-6" class="nav-link" data-scroll-target="#detailed-evaluation-results-6"><span class="header-section-number">33.21</span> Detailed Evaluation Results</a>
   <ul class="collapse">
-  <li><a href="#architecture-overview-3" id="toc-architecture-overview-3" class="nav-link" data-scroll-target="#architecture-overview-3"><span class="header-section-number">37.1</span> Architecture Overview</a></li>
-  <li><a href="#detailed-evaluation-results-3" id="toc-detailed-evaluation-results-3" class="nav-link" data-scroll-target="#detailed-evaluation-results-3"><span class="header-section-number">37.2</span> Detailed Evaluation Results</a>
+  <li><a href="#metric-breakdown-6" id="toc-metric-breakdown-6" class="nav-link" data-scroll-target="#metric-breakdown-6"><span class="header-section-number">33.21.1</span> Metric Breakdown</a></li>
+  <li><a href="#gate-validation-6" id="toc-gate-validation-6" class="nav-link" data-scroll-target="#gate-validation-6"><span class="header-section-number">33.21.2</span> Gate Validation</a></li>
+  <li><a href="#aql-classification-6" id="toc-aql-classification-6" class="nav-link" data-scroll-target="#aql-classification-6"><span class="header-section-number">33.21.3</span> AQL Classification</a></li>
+  <li><a href="#findings-6" id="toc-findings-6" class="nav-link" data-scroll-target="#findings-6"><span class="header-section-number">33.21.4</span> Findings</a></li>
+  <li><a href="#recommended-actions-6" id="toc-recommended-actions-6" class="nav-link" data-scroll-target="#recommended-actions-6"><span class="header-section-number">33.21.5</span> Recommended Actions</a></li>
+  <li><a href="#improvement-roadmap-6" id="toc-improvement-roadmap-6" class="nav-link" data-scroll-target="#improvement-roadmap-6"><span class="header-section-number">33.21.6</span> Improvement Roadmap</a></li>
+  <li><a href="#summary-6" id="toc-summary-6" class="nav-link" data-scroll-target="#summary-6"><span class="header-section-number">33.21.7</span> Summary</a></li>
+  </ul></li>
+  <li><a href="#g.8-example-8-microservices-platform-evolved-architecture" id="toc-g.8-example-8-microservices-platform-evolved-architecture" class="nav-link" data-scroll-target="#g.8-example-8-microservices-platform-evolved-architecture"><span class="header-section-number">33.22</span> G.8 Example 8 — Microservices Platform (Evolved Architecture)</a></li>
+  <li><a href="#architecture-overview-7" id="toc-architecture-overview-7" class="nav-link" data-scroll-target="#architecture-overview-7"><span class="header-section-number">33.23</span> Architecture Overview</a></li>
+  <li><a href="#detailed-evaluation-results-7" id="toc-detailed-evaluation-results-7" class="nav-link" data-scroll-target="#detailed-evaluation-results-7"><span class="header-section-number">33.24</span> Detailed Evaluation Results</a>
   <ul class="collapse">
-  <li><a href="#metric-breakdown-3" id="toc-metric-breakdown-3" class="nav-link" data-scroll-target="#metric-breakdown-3"><span class="header-section-number">37.2.1</span> Metric Breakdown</a></li>
-  <li><a href="#gate-validation-3" id="toc-gate-validation-3" class="nav-link" data-scroll-target="#gate-validation-3"><span class="header-section-number">37.2.2</span> Gate Validation</a></li>
-  <li><a href="#aql-classification-3" id="toc-aql-classification-3" class="nav-link" data-scroll-target="#aql-classification-3"><span class="header-section-number">37.2.3</span> AQL Classification</a></li>
-  <li><a href="#comparison-with-example-3" id="toc-comparison-with-example-3" class="nav-link" data-scroll-target="#comparison-with-example-3"><span class="header-section-number">37.2.4</span> Comparison with Example 3</a></li>
-  <li><a href="#findings-3" id="toc-findings-3" class="nav-link" data-scroll-target="#findings-3"><span class="header-section-number">37.2.5</span> Findings</a></li>
-  <li><a href="#recommended-actions-3" id="toc-recommended-actions-3" class="nav-link" data-scroll-target="#recommended-actions-3"><span class="header-section-number">37.2.6</span> Recommended Actions</a></li>
-  <li><a href="#improvement-roadmap-3" id="toc-improvement-roadmap-3" class="nav-link" data-scroll-target="#improvement-roadmap-3"><span class="header-section-number">37.2.7</span> Improvement Roadmap</a></li>
-  <li><a href="#summary-3" id="toc-summary-3" class="nav-link" data-scroll-target="#summary-3"><span class="header-section-number">37.2.8</span> Summary</a></li>
+  <li><a href="#metric-breakdown-7" id="toc-metric-breakdown-7" class="nav-link" data-scroll-target="#metric-breakdown-7"><span class="header-section-number">33.24.1</span> Metric Breakdown</a></li>
+  <li><a href="#gate-validation-7" id="toc-gate-validation-7" class="nav-link" data-scroll-target="#gate-validation-7"><span class="header-section-number">33.24.2</span> Gate Validation</a></li>
+  <li><a href="#aql-classification-7" id="toc-aql-classification-7" class="nav-link" data-scroll-target="#aql-classification-7"><span class="header-section-number">33.24.3</span> AQL Classification</a></li>
+  <li><a href="#comparison-with-example-7" id="toc-comparison-with-example-7" class="nav-link" data-scroll-target="#comparison-with-example-7"><span class="header-section-number">33.24.4</span> Comparison with Example 7</a></li>
+  <li><a href="#findings-7" id="toc-findings-7" class="nav-link" data-scroll-target="#findings-7"><span class="header-section-number">33.24.5</span> Findings</a></li>
+  <li><a href="#recommended-actions-7" id="toc-recommended-actions-7" class="nav-link" data-scroll-target="#recommended-actions-7"><span class="header-section-number">33.24.6</span> Recommended Actions</a></li>
+  <li><a href="#improvement-roadmap-7" id="toc-improvement-roadmap-7" class="nav-link" data-scroll-target="#improvement-roadmap-7"><span class="header-section-number">33.24.7</span> Improvement Roadmap</a></li>
+  <li><a href="#summary-7" id="toc-summary-7" class="nav-link" data-scroll-target="#summary-7"><span class="header-section-number">33.24.8</span> Summary</a></li>
   </ul></li>
-  </ul></li>
-  <li><a href="#g.5-example-5-basic-agent-system-single-planner" id="toc-g.5-example-5-basic-agent-system-single-planner" class="nav-link" data-scroll-target="#g.5-example-5-basic-agent-system-single-planner"><span class="header-section-number">38</span> G.5 Example 5 — Basic Agent System (Single-Planner)</a>
+  <li><a href="#g.9-example-9-multi-tenant-platform" id="toc-g.9-example-9-multi-tenant-platform" class="nav-link" data-scroll-target="#g.9-example-9-multi-tenant-platform"><span class="header-section-number">33.25</span> G.9 Example 9 — Multi-Tenant Platform</a></li>
+  <li><a href="#architecture-overview-8" id="toc-architecture-overview-8" class="nav-link" data-scroll-target="#architecture-overview-8"><span class="header-section-number">33.26</span> Architecture Overview</a></li>
+  <li><a href="#detailed-evaluation-results-8" id="toc-detailed-evaluation-results-8" class="nav-link" data-scroll-target="#detailed-evaluation-results-8"><span class="header-section-number">33.27</span> Detailed Evaluation Results</a>
   <ul class="collapse">
-  <li><a href="#architecture-overview-4" id="toc-architecture-overview-4" class="nav-link" data-scroll-target="#architecture-overview-4"><span class="header-section-number">38.1</span> Architecture Overview</a></li>
-  <li><a href="#detailed-evaluation-results-4" id="toc-detailed-evaluation-results-4" class="nav-link" data-scroll-target="#detailed-evaluation-results-4"><span class="header-section-number">38.2</span> Detailed Evaluation Results</a>
+  <li><a href="#metric-breakdown-8" id="toc-metric-breakdown-8" class="nav-link" data-scroll-target="#metric-breakdown-8"><span class="header-section-number">33.27.1</span> Metric Breakdown</a></li>
+  <li><a href="#gate-validation-8" id="toc-gate-validation-8" class="nav-link" data-scroll-target="#gate-validation-8"><span class="header-section-number">33.27.2</span> Gate Validation</a></li>
+  <li><a href="#aql-classification-8" id="toc-aql-classification-8" class="nav-link" data-scroll-target="#aql-classification-8"><span class="header-section-number">33.27.3</span> AQL Classification</a></li>
+  <li><a href="#findings-8" id="toc-findings-8" class="nav-link" data-scroll-target="#findings-8"><span class="header-section-number">33.27.4</span> Findings</a></li>
+  <li><a href="#recommended-actions-8" id="toc-recommended-actions-8" class="nav-link" data-scroll-target="#recommended-actions-8"><span class="header-section-number">33.27.5</span> Recommended Actions</a></li>
+  <li><a href="#improvement-roadmap-8" id="toc-improvement-roadmap-8" class="nav-link" data-scroll-target="#improvement-roadmap-8"><span class="header-section-number">33.27.6</span> Improvement Roadmap</a></li>
+  <li><a href="#summary-8" id="toc-summary-8" class="nav-link" data-scroll-target="#summary-8"><span class="header-section-number">33.27.7</span> Summary</a></li>
+  </ul></li>
+  <li><a href="#g.10-example-10-ai-agent-platform" id="toc-g.10-example-10-ai-agent-platform" class="nav-link" data-scroll-target="#g.10-example-10-ai-agent-platform"><span class="header-section-number">33.28</span> G.10 Example 10 — AI Agent Platform</a></li>
+  <li><a href="#architecture-overview-9" id="toc-architecture-overview-9" class="nav-link" data-scroll-target="#architecture-overview-9"><span class="header-section-number">33.29</span> Architecture Overview</a></li>
+  <li><a href="#detailed-evaluation-results-9" id="toc-detailed-evaluation-results-9" class="nav-link" data-scroll-target="#detailed-evaluation-results-9"><span class="header-section-number">33.30</span> Detailed Evaluation Results</a>
   <ul class="collapse">
-  <li><a href="#metric-breakdown-4" id="toc-metric-breakdown-4" class="nav-link" data-scroll-target="#metric-breakdown-4"><span class="header-section-number">38.2.1</span> Metric Breakdown</a></li>
-  <li><a href="#gate-validation-4" id="toc-gate-validation-4" class="nav-link" data-scroll-target="#gate-validation-4"><span class="header-section-number">38.2.2</span> Gate Validation</a></li>
-  <li><a href="#aql-classification-4" id="toc-aql-classification-4" class="nav-link" data-scroll-target="#aql-classification-4"><span class="header-section-number">38.2.3</span> AQL Classification</a></li>
-  <li><a href="#findings-4" id="toc-findings-4" class="nav-link" data-scroll-target="#findings-4"><span class="header-section-number">38.2.4</span> Findings</a></li>
-  <li><a href="#recommended-actions-4" id="toc-recommended-actions-4" class="nav-link" data-scroll-target="#recommended-actions-4"><span class="header-section-number">38.2.5</span> Recommended Actions</a></li>
-  <li><a href="#improvement-roadmap-4" id="toc-improvement-roadmap-4" class="nav-link" data-scroll-target="#improvement-roadmap-4"><span class="header-section-number">38.2.6</span> Improvement Roadmap</a></li>
-  <li><a href="#summary-4" id="toc-summary-4" class="nav-link" data-scroll-target="#summary-4"><span class="header-section-number">38.2.7</span> Summary</a></li>
+  <li><a href="#metric-breakdown-9" id="toc-metric-breakdown-9" class="nav-link" data-scroll-target="#metric-breakdown-9"><span class="header-section-number">33.30.1</span> Metric Breakdown</a></li>
+  <li><a href="#gate-validation-9" id="toc-gate-validation-9" class="nav-link" data-scroll-target="#gate-validation-9"><span class="header-section-number">33.30.2</span> Gate Validation</a></li>
+  <li><a href="#aql-classification-9" id="toc-aql-classification-9" class="nav-link" data-scroll-target="#aql-classification-9"><span class="header-section-number">33.30.3</span> AQL Classification</a></li>
+  <li><a href="#findings-9" id="toc-findings-9" class="nav-link" data-scroll-target="#findings-9"><span class="header-section-number">33.30.4</span> Findings</a></li>
+  <li><a href="#recommended-actions-9" id="toc-recommended-actions-9" class="nav-link" data-scroll-target="#recommended-actions-9"><span class="header-section-number">33.30.5</span> Recommended Actions</a></li>
+  <li><a href="#improvement-roadmap-9" id="toc-improvement-roadmap-9" class="nav-link" data-scroll-target="#improvement-roadmap-9"><span class="header-section-number">33.30.6</span> Improvement Roadmap</a></li>
+  <li><a href="#summary-9" id="toc-summary-9" class="nav-link" data-scroll-target="#summary-9"><span class="header-section-number">33.30.7</span> Summary</a></li>
   </ul></li>
-  </ul></li>
-  <li><a href="#g.6-example-6-multi-agent-coordination-system-evolved-architecture" id="toc-g.6-example-6-multi-agent-coordination-system-evolved-architecture" class="nav-link" data-scroll-target="#g.6-example-6-multi-agent-coordination-system-evolved-architecture"><span class="header-section-number">39</span> G.6 Example 6 — Multi-Agent Coordination System (Evolved Architecture)</a>
+  <li><a href="#g.11-cross-case-comparison-analysis" id="toc-g.11-cross-case-comparison-analysis" class="nav-link" data-scroll-target="#g.11-cross-case-comparison-analysis"><span class="header-section-number">33.31</span> G.11 Cross-Case Comparison Analysis</a></li>
+  <li><a href="#architectural-evolution-patterns" id="toc-architectural-evolution-patterns" class="nav-link" data-scroll-target="#architectural-evolution-patterns"><span class="header-section-number">33.32</span> Architectural Evolution Patterns</a>
   <ul class="collapse">
-  <li><a href="#architecture-overview-5" id="toc-architecture-overview-5" class="nav-link" data-scroll-target="#architecture-overview-5"><span class="header-section-number">39.1</span> Architecture Overview</a></li>
-  <li><a href="#detailed-evaluation-results-5" id="toc-detailed-evaluation-results-5" class="nav-link" data-scroll-target="#detailed-evaluation-results-5"><span class="header-section-number">39.2</span> Detailed Evaluation Results</a>
-  <ul class="collapse">
-  <li><a href="#metric-breakdown-5" id="toc-metric-breakdown-5" class="nav-link" data-scroll-target="#metric-breakdown-5"><span class="header-section-number">39.2.1</span> Metric Breakdown</a></li>
-  <li><a href="#gate-validation-5" id="toc-gate-validation-5" class="nav-link" data-scroll-target="#gate-validation-5"><span class="header-section-number">39.2.2</span> Gate Validation</a></li>
-  <li><a href="#aql-classification-5" id="toc-aql-classification-5" class="nav-link" data-scroll-target="#aql-classification-5"><span class="header-section-number">39.2.3</span> AQL Classification</a></li>
-  <li><a href="#comparison-with-example-5" id="toc-comparison-with-example-5" class="nav-link" data-scroll-target="#comparison-with-example-5"><span class="header-section-number">39.2.4</span> Comparison with Example 5</a></li>
-  <li><a href="#findings-5" id="toc-findings-5" class="nav-link" data-scroll-target="#findings-5"><span class="header-section-number">39.2.5</span> Findings</a></li>
-  <li><a href="#recommended-actions-5" id="toc-recommended-actions-5" class="nav-link" data-scroll-target="#recommended-actions-5"><span class="header-section-number">39.2.6</span> Recommended Actions</a></li>
-  <li><a href="#improvement-roadmap-5" id="toc-improvement-roadmap-5" class="nav-link" data-scroll-target="#improvement-roadmap-5"><span class="header-section-number">39.2.7</span> Improvement Roadmap</a></li>
-  <li><a href="#summary-5" id="toc-summary-5" class="nav-link" data-scroll-target="#summary-5"><span class="header-section-number">39.2.8</span> Summary</a></li>
+  <li><a href="#cli-evolution" id="toc-cli-evolution" class="nav-link" data-scroll-target="#cli-evolution"><span class="header-section-number">33.32.1</span> CLI Evolution</a></li>
+  <li><a href="#data-pipeline-evolution" id="toc-data-pipeline-evolution" class="nav-link" data-scroll-target="#data-pipeline-evolution"><span class="header-section-number">33.32.2</span> Data Pipeline Evolution</a></li>
+  <li><a href="#agent-system-evolution" id="toc-agent-system-evolution" class="nav-link" data-scroll-target="#agent-system-evolution"><span class="header-section-number">33.32.3</span> Agent System Evolution</a></li>
+  <li><a href="#web-platform-evolution" id="toc-web-platform-evolution" class="nav-link" data-scroll-target="#web-platform-evolution"><span class="header-section-number">33.32.4</span> Web Platform Evolution</a></li>
+  <li><a href="#production-ready-architectures" id="toc-production-ready-architectures" class="nav-link" data-scroll-target="#production-ready-architectures"><span class="header-section-number">33.32.5</span> Production-Ready Architectures</a></li>
   </ul></li>
-  </ul></li>
-  <li><a href="#g.7-example-7-monolithic-web-platform" id="toc-g.7-example-7-monolithic-web-platform" class="nav-link" data-scroll-target="#g.7-example-7-monolithic-web-platform"><span class="header-section-number">40</span> G.7 Example 7 — Monolithic Web Platform</a>
-  <ul class="collapse">
-  <li><a href="#architecture-overview-6" id="toc-architecture-overview-6" class="nav-link" data-scroll-target="#architecture-overview-6"><span class="header-section-number">40.1</span> Architecture Overview</a></li>
-  <li><a href="#detailed-evaluation-results-6" id="toc-detailed-evaluation-results-6" class="nav-link" data-scroll-target="#detailed-evaluation-results-6"><span class="header-section-number">40.2</span> Detailed Evaluation Results</a>
-  <ul class="collapse">
-  <li><a href="#metric-breakdown-6" id="toc-metric-breakdown-6" class="nav-link" data-scroll-target="#metric-breakdown-6"><span class="header-section-number">40.2.1</span> Metric Breakdown</a></li>
-  <li><a href="#gate-validation-6" id="toc-gate-validation-6" class="nav-link" data-scroll-target="#gate-validation-6"><span class="header-section-number">40.2.2</span> Gate Validation</a></li>
-  <li><a href="#aql-classification-6" id="toc-aql-classification-6" class="nav-link" data-scroll-target="#aql-classification-6"><span class="header-section-number">40.2.3</span> AQL Classification</a></li>
-  <li><a href="#findings-6" id="toc-findings-6" class="nav-link" data-scroll-target="#findings-6"><span class="header-section-number">40.2.4</span> Findings</a></li>
-  <li><a href="#recommended-actions-6" id="toc-recommended-actions-6" class="nav-link" data-scroll-target="#recommended-actions-6"><span class="header-section-number">40.2.5</span> Recommended Actions</a></li>
-  <li><a href="#improvement-roadmap-6" id="toc-improvement-roadmap-6" class="nav-link" data-scroll-target="#improvement-roadmap-6"><span class="header-section-number">40.2.6</span> Improvement Roadmap</a></li>
-  <li><a href="#summary-6" id="toc-summary-6" class="nav-link" data-scroll-target="#summary-6"><span class="header-section-number">40.2.7</span> Summary</a></li>
-  </ul></li>
-  </ul></li>
-  <li><a href="#g.8-example-8-microservices-platform-evolved-architecture" id="toc-g.8-example-8-microservices-platform-evolved-architecture" class="nav-link" data-scroll-target="#g.8-example-8-microservices-platform-evolved-architecture"><span class="header-section-number">41</span> G.8 Example 8 — Microservices Platform (Evolved Architecture)</a>
-  <ul class="collapse">
-  <li><a href="#architecture-overview-7" id="toc-architecture-overview-7" class="nav-link" data-scroll-target="#architecture-overview-7"><span class="header-section-number">41.1</span> Architecture Overview</a></li>
-  <li><a href="#detailed-evaluation-results-7" id="toc-detailed-evaluation-results-7" class="nav-link" data-scroll-target="#detailed-evaluation-results-7"><span class="header-section-number">41.2</span> Detailed Evaluation Results</a>
-  <ul class="collapse">
-  <li><a href="#metric-breakdown-7" id="toc-metric-breakdown-7" class="nav-link" data-scroll-target="#metric-breakdown-7"><span class="header-section-number">41.2.1</span> Metric Breakdown</a></li>
-  <li><a href="#gate-validation-7" id="toc-gate-validation-7" class="nav-link" data-scroll-target="#gate-validation-7"><span class="header-section-number">41.2.2</span> Gate Validation</a></li>
-  <li><a href="#aql-classification-7" id="toc-aql-classification-7" class="nav-link" data-scroll-target="#aql-classification-7"><span class="header-section-number">41.2.3</span> AQL Classification</a></li>
-  <li><a href="#comparison-with-example-7" id="toc-comparison-with-example-7" class="nav-link" data-scroll-target="#comparison-with-example-7"><span class="header-section-number">41.2.4</span> Comparison with Example 7</a></li>
-  <li><a href="#findings-7" id="toc-findings-7" class="nav-link" data-scroll-target="#findings-7"><span class="header-section-number">41.2.5</span> Findings</a></li>
-  <li><a href="#recommended-actions-7" id="toc-recommended-actions-7" class="nav-link" data-scroll-target="#recommended-actions-7"><span class="header-section-number">41.2.6</span> Recommended Actions</a></li>
-  <li><a href="#improvement-roadmap-7" id="toc-improvement-roadmap-7" class="nav-link" data-scroll-target="#improvement-roadmap-7"><span class="header-section-number">41.2.7</span> Improvement Roadmap</a></li>
-  <li><a href="#summary-7" id="toc-summary-7" class="nav-link" data-scroll-target="#summary-7"><span class="header-section-number">41.2.8</span> Summary</a></li>
-  </ul></li>
-  </ul></li>
-  <li><a href="#g.9-example-9-multi-tenant-platform" id="toc-g.9-example-9-multi-tenant-platform" class="nav-link" data-scroll-target="#g.9-example-9-multi-tenant-platform"><span class="header-section-number">42</span> G.9 Example 9 — Multi-Tenant Platform</a>
-  <ul class="collapse">
-  <li><a href="#architecture-overview-8" id="toc-architecture-overview-8" class="nav-link" data-scroll-target="#architecture-overview-8"><span class="header-section-number">42.1</span> Architecture Overview</a></li>
-  <li><a href="#detailed-evaluation-results-8" id="toc-detailed-evaluation-results-8" class="nav-link" data-scroll-target="#detailed-evaluation-results-8"><span class="header-section-number">42.2</span> Detailed Evaluation Results</a>
-  <ul class="collapse">
-  <li><a href="#metric-breakdown-8" id="toc-metric-breakdown-8" class="nav-link" data-scroll-target="#metric-breakdown-8"><span class="header-section-number">42.2.1</span> Metric Breakdown</a></li>
-  <li><a href="#gate-validation-8" id="toc-gate-validation-8" class="nav-link" data-scroll-target="#gate-validation-8"><span class="header-section-number">42.2.2</span> Gate Validation</a></li>
-  <li><a href="#aql-classification-8" id="toc-aql-classification-8" class="nav-link" data-scroll-target="#aql-classification-8"><span class="header-section-number">42.2.3</span> AQL Classification</a></li>
-  <li><a href="#findings-8" id="toc-findings-8" class="nav-link" data-scroll-target="#findings-8"><span class="header-section-number">42.2.4</span> Findings</a></li>
-  <li><a href="#recommended-actions-8" id="toc-recommended-actions-8" class="nav-link" data-scroll-target="#recommended-actions-8"><span class="header-section-number">42.2.5</span> Recommended Actions</a></li>
-  <li><a href="#improvement-roadmap-8" id="toc-improvement-roadmap-8" class="nav-link" data-scroll-target="#improvement-roadmap-8"><span class="header-section-number">42.2.6</span> Improvement Roadmap</a></li>
-  <li><a href="#summary-8" id="toc-summary-8" class="nav-link" data-scroll-target="#summary-8"><span class="header-section-number">42.2.7</span> Summary</a></li>
-  </ul></li>
-  </ul></li>
-  <li><a href="#g.10-example-10-ai-agent-platform" id="toc-g.10-example-10-ai-agent-platform" class="nav-link" data-scroll-target="#g.10-example-10-ai-agent-platform"><span class="header-section-number">43</span> G.10 Example 10 — AI Agent Platform</a>
-  <ul class="collapse">
-  <li><a href="#architecture-overview-9" id="toc-architecture-overview-9" class="nav-link" data-scroll-target="#architecture-overview-9"><span class="header-section-number">43.1</span> Architecture Overview</a></li>
-  <li><a href="#detailed-evaluation-results-9" id="toc-detailed-evaluation-results-9" class="nav-link" data-scroll-target="#detailed-evaluation-results-9"><span class="header-section-number">43.2</span> Detailed Evaluation Results</a>
-  <ul class="collapse">
-  <li><a href="#metric-breakdown-9" id="toc-metric-breakdown-9" class="nav-link" data-scroll-target="#metric-breakdown-9"><span class="header-section-number">43.2.1</span> Metric Breakdown</a></li>
-  <li><a href="#gate-validation-9" id="toc-gate-validation-9" class="nav-link" data-scroll-target="#gate-validation-9"><span class="header-section-number">43.2.2</span> Gate Validation</a></li>
-  <li><a href="#aql-classification-9" id="toc-aql-classification-9" class="nav-link" data-scroll-target="#aql-classification-9"><span class="header-section-number">43.2.3</span> AQL Classification</a></li>
-  <li><a href="#findings-9" id="toc-findings-9" class="nav-link" data-scroll-target="#findings-9"><span class="header-section-number">43.2.4</span> Findings</a></li>
-  <li><a href="#recommended-actions-9" id="toc-recommended-actions-9" class="nav-link" data-scroll-target="#recommended-actions-9"><span class="header-section-number">43.2.5</span> Recommended Actions</a></li>
-  <li><a href="#improvement-roadmap-9" id="toc-improvement-roadmap-9" class="nav-link" data-scroll-target="#improvement-roadmap-9"><span class="header-section-number">43.2.6</span> Improvement Roadmap</a></li>
-  <li><a href="#summary-9" id="toc-summary-9" class="nav-link" data-scroll-target="#summary-9"><span class="header-section-number">43.2.7</span> Summary</a></li>
-  </ul></li>
-  </ul></li>
-  <li><a href="#g.11-cross-case-comparison-analysis" id="toc-g.11-cross-case-comparison-analysis" class="nav-link" data-scroll-target="#g.11-cross-case-comparison-analysis"><span class="header-section-number">44</span> G.11 Cross-Case Comparison Analysis</a>
-  <ul class="collapse">
-  <li><a href="#architectural-evolution-patterns" id="toc-architectural-evolution-patterns" class="nav-link" data-scroll-target="#architectural-evolution-patterns"><span class="header-section-number">44.1</span> Architectural Evolution Patterns</a>
-  <ul class="collapse">
-  <li><a href="#cli-evolution" id="toc-cli-evolution" class="nav-link" data-scroll-target="#cli-evolution"><span class="header-section-number">44.1.1</span> CLI Evolution</a></li>
-  <li><a href="#data-pipeline-evolution" id="toc-data-pipeline-evolution" class="nav-link" data-scroll-target="#data-pipeline-evolution"><span class="header-section-number">44.1.2</span> Data Pipeline Evolution</a></li>
-  <li><a href="#agent-system-evolution" id="toc-agent-system-evolution" class="nav-link" data-scroll-target="#agent-system-evolution"><span class="header-section-number">44.1.3</span> Agent System Evolution</a></li>
-  <li><a href="#web-platform-evolution" id="toc-web-platform-evolution" class="nav-link" data-scroll-target="#web-platform-evolution"><span class="header-section-number">44.1.4</span> Web Platform Evolution</a></li>
-  <li><a href="#production-ready-architectures" id="toc-production-ready-architectures" class="nav-link" data-scroll-target="#production-ready-architectures"><span class="header-section-number">44.1.5</span> Production-Ready Architectures</a></li>
-  </ul></li>
-  <li><a href="#architecture-quality-comparison" id="toc-architecture-quality-comparison" class="nav-link" data-scroll-target="#architecture-quality-comparison"><span class="header-section-number">44.2</span> Architecture Quality Comparison</a></li>
-  <li><a href="#aql-level-characteristics" id="toc-aql-level-characteristics" class="nav-link" data-scroll-target="#aql-level-characteristics"><span class="header-section-number">44.3</span> AQL Level Characteristics</a></li>
-  </ul></li>
-  <li><a href="#g.12-key-insights-from-example-evaluations" id="toc-g.12-key-insights-from-example-evaluations" class="nav-link" data-scroll-target="#g.12-key-insights-from-example-evaluations"><span class="header-section-number">45</span> G.12 Key Insights from Example Evaluations</a>
-  <ul class="collapse">
-  <li><a href="#insight-1-architectural-evolution-follows-clear-patterns" id="toc-insight-1-architectural-evolution-follows-clear-patterns" class="nav-link" data-scroll-target="#insight-1-architectural-evolution-follows-clear-patterns"><span class="header-section-number">45.1</span> Insight 1: Architectural Evolution Follows Clear Patterns</a></li>
-  <li><a href="#insight-2-modularity-is-a-key-enabler" id="toc-insight-2-modularity-is-a-key-enabler" class="nav-link" data-scroll-target="#insight-2-modularity-is-a-key-enabler"><span class="header-section-number">45.2</span> Insight 2: Modularity is a Key Enabler</a></li>
-  <li><a href="#insight-3-resilience-determines-production-readiness" id="toc-insight-3-resilience-determines-production-readiness" class="nav-link" data-scroll-target="#insight-3-resilience-determines-production-readiness"><span class="header-section-number">45.3</span> Insight 3: Resilience Determines Production Readiness</a></li>
-  <li><a href="#insight-4-evidence-support-enables-automation" id="toc-insight-4-evidence-support-enables-automation" class="nav-link" data-scroll-target="#insight-4-evidence-support-enables-automation"><span class="header-section-number">45.4</span> Insight 4: Evidence Support Enables Automation</a></li>
-  <li><a href="#insight-5-security-becomes-critical-with-complexity" id="toc-insight-5-security-becomes-critical-with-complexity" class="nav-link" data-scroll-target="#insight-5-security-becomes-critical-with-complexity"><span class="header-section-number">45.5</span> Insight 5: Security Becomes Critical with Complexity</a></li>
-  </ul></li>
-  <li><a href="#g.13-conclusion" id="toc-g.13-conclusion" class="nav-link" data-scroll-target="#g.13-conclusion"><span class="header-section-number">46</span> G.13 Conclusion</a></li>
+  <li><a href="#architecture-quality-comparison" id="toc-architecture-quality-comparison" class="nav-link" data-scroll-target="#architecture-quality-comparison"><span class="header-section-number">33.33</span> Architecture Quality Comparison</a></li>
+  <li><a href="#aql-level-characteristics" id="toc-aql-level-characteristics" class="nav-link" data-scroll-target="#aql-level-characteristics"><span class="header-section-number">33.34</span> AQL Level Characteristics</a></li>
+  <li><a href="#g.12-key-insights-from-example-evaluations" id="toc-g.12-key-insights-from-example-evaluations" class="nav-link" data-scroll-target="#g.12-key-insights-from-example-evaluations"><span class="header-section-number">33.35</span> G.12 Key Insights from Example Evaluations</a></li>
+  <li><a href="#insight-1-architectural-evolution-follows-clear-patterns" id="toc-insight-1-architectural-evolution-follows-clear-patterns" class="nav-link" data-scroll-target="#insight-1-architectural-evolution-follows-clear-patterns"><span class="header-section-number">33.36</span> Insight 1: Architectural Evolution Follows Clear Patterns</a></li>
+  <li><a href="#insight-2-modularity-is-a-key-enabler" id="toc-insight-2-modularity-is-a-key-enabler" class="nav-link" data-scroll-target="#insight-2-modularity-is-a-key-enabler"><span class="header-section-number">33.37</span> Insight 2: Modularity is a Key Enabler</a></li>
+  <li><a href="#insight-3-resilience-determines-production-readiness" id="toc-insight-3-resilience-determines-production-readiness" class="nav-link" data-scroll-target="#insight-3-resilience-determines-production-readiness"><span class="header-section-number">33.38</span> Insight 3: Resilience Determines Production Readiness</a></li>
+  <li><a href="#insight-4-evidence-support-enables-automation" id="toc-insight-4-evidence-support-enables-automation" class="nav-link" data-scroll-target="#insight-4-evidence-support-enables-automation"><span class="header-section-number">33.39</span> Insight 4: Evidence Support Enables Automation</a></li>
+  <li><a href="#insight-5-security-becomes-critical-with-complexity" id="toc-insight-5-security-becomes-critical-with-complexity" class="nav-link" data-scroll-target="#insight-5-security-becomes-critical-with-complexity"><span class="header-section-number">33.40</span> Insight 5: Security Becomes Critical with Complexity</a></li>
+  <li><a href="#g.13-conclusion" id="toc-g.13-conclusion" class="nav-link" data-scroll-target="#g.13-conclusion"><span class="header-section-number">33.41</span> G.13 Conclusion</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./appendix-a.html">Appendices</a></li><li class="breadcrumb-item"><a href="./appendix-g.html"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix G — Comprehensive Evaluation Reports v0.1</span></a></li></ol></nav>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./appendix-a.html">Appendices</a></li><li class="breadcrumb-item"><a href="./appendix-g.html"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Comprehensive Evaluation Reports v0.1</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix G — Comprehensive Evaluation Reports v0.1</span></h1>
+<h1 class="title"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Comprehensive Evaluation Reports v0.1</span></h1>
 </div>
 
 
@@ -646,10 +794,11 @@ AQL levels</p>
 <p>Constraints</p>
 <p>Evaluation specification</p>
 <hr>
-<section id="g.1-example-1-minimal-cli-tool-baseline-architecture" class="level1" data-number="34">
-<h1 data-number="34"><span class="header-section-number">34</span> G.1 Example 1 — Minimal CLI Tool (Baseline Architecture)</h1>
-<section id="architecture-overview" class="level2" data-number="34.1">
-<h2 data-number="34.1" class="anchored" data-anchor-id="architecture-overview"><span class="header-section-number">34.1</span> Architecture Overview</h2>
+<section id="g.1-example-1-minimal-cli-tool-baseline-architecture" class="level2" data-number="33.1">
+<h2 data-number="33.1" class="anchored" data-anchor-id="g.1-example-1-minimal-cli-tool-baseline-architecture"><span class="header-section-number">33.1</span> G.1 Example 1 — Minimal CLI Tool (Baseline Architecture)</h2>
+</section>
+<section id="architecture-overview" class="level2" data-number="33.2">
+<h2 data-number="33.2" class="anchored" data-anchor-id="architecture-overview"><span class="header-section-number">33.2</span> Architecture Overview</h2>
 <p><strong>System Type</strong>: Command-Line Interface Utility <strong>Domain</strong>: Developer Tools <strong>Scale</strong>: Small, single-user system <strong>Complexity</strong>: Low</p>
 <p><strong>System Purpose</strong>: Simple CLI tool for file processing and output generation</p>
 <p><strong>Architecture Summary</strong>:</p>
@@ -664,10 +813,10 @@ Output Generator
 Console Output</code></pre>
 <p><strong>Key Characteristics</strong>: - Single-component architecture - Synchronous execution model - No external dependencies - Minimal state management - No authentication required</p>
 </section>
-<section id="detailed-evaluation-results" class="level2" data-number="34.2">
-<h2 data-number="34.2" class="anchored" data-anchor-id="detailed-evaluation-results"><span class="header-section-number">34.2</span> Detailed Evaluation Results</h2>
-<section id="metric-breakdown" class="level3" data-number="34.2.1">
-<h3 data-number="34.2.1" class="anchored" data-anchor-id="metric-breakdown"><span class="header-section-number">34.2.1</span> Metric Breakdown</h3>
+<section id="detailed-evaluation-results" class="level2" data-number="33.3">
+<h2 data-number="33.3" class="anchored" data-anchor-id="detailed-evaluation-results"><span class="header-section-number">33.3</span> Detailed Evaluation Results</h2>
+<section id="metric-breakdown" class="level3" data-number="33.3.1">
+<h3 data-number="33.3.1" class="anchored" data-anchor-id="metric-breakdown"><span class="header-section-number">33.3.1</span> Metric Breakdown</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 17%">
@@ -1028,8 +1177,8 @@ Console Output</code></pre>
 </table>
 <p><strong>Overall Architecture Score</strong>: 0.82</p>
 </section>
-<section id="gate-validation" class="level3" data-number="34.2.2">
-<h3 data-number="34.2.2" class="anchored" data-anchor-id="gate-validation"><span class="header-section-number">34.2.2</span> Gate Validation</h3>
+<section id="gate-validation" class="level3" data-number="33.3.2">
+<h3 data-number="33.3.2" class="anchored" data-anchor-id="gate-validation"><span class="header-section-number">33.3.2</span> Gate Validation</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 18%">
@@ -1109,13 +1258,13 @@ Console Output</code></pre>
 </tbody>
 </table>
 </section>
-<section id="aql-classification" class="level3" data-number="34.2.3">
-<h3 data-number="34.2.3" class="anchored" data-anchor-id="aql-classification"><span class="header-section-number">34.2.3</span> AQL Classification</h3>
+<section id="aql-classification" class="level3" data-number="33.3.3">
+<h3 data-number="33.3.3" class="anchored" data-anchor-id="aql-classification"><span class="header-section-number">33.3.3</span> AQL Classification</h3>
 <p><strong>AQL-2: Implementable Architecture</strong></p>
 <p><strong>Rationale</strong>: - Kernel complete and verifiable (AQL-0 criteria satisfied) - Contracts defined but minimal versioning (AQL-1 criteria satisfied) - Implementation-ready with clear structure (AQL-2 criteria satisfied) - Not designed for composition (AQL-3 criteria not satisfied) - Not suitable for automated generation (AQL-4 criteria not satisfied)</p>
 </section>
-<section id="findings" class="level3" data-number="34.2.4">
-<h3 data-number="34.2.4" class="anchored" data-anchor-id="findings"><span class="header-section-number">34.2.4</span> Findings</h3>
+<section id="findings" class="level3" data-number="33.3.4">
+<h3 data-number="33.3.4" class="anchored" data-anchor-id="findings"><span class="header-section-number">33.3.4</span> Findings</h3>
 <p><strong>Critical Issues</strong>: None</p>
 <p><strong>High Priority Issues</strong>: 1. <strong>Limited Resilience</strong>: No retry mechanisms, timeout handling, or failure isolation - Impact: System may fail silently or unpredictably - Evidence: Failure Mode Coverage = 0.50, Resilience Hook Coverage = 0.60</p>
 <p><strong>Medium Priority Issues</strong>: 1. <strong>Limited Observability</strong>: Basic logging without structured metrics - Impact: Difficult to diagnose issues in production - Evidence: Observability Coverage = 0.75</p>
@@ -1128,8 +1277,8 @@ Console Output</code></pre>
 </ol>
 <p><strong>Low Priority Issues</strong>: 1. <strong>Some Ambiguity</strong>: Requirements contain ambiguous language - Impact: Potential for inconsistent interpretation - Evidence: Ambiguity Index = 0.75</p>
 </section>
-<section id="recommended-actions" class="level3" data-number="34.2.5">
-<h3 data-number="34.2.5" class="anchored" data-anchor-id="recommended-actions"><span class="header-section-number">34.2.5</span> Recommended Actions</h3>
+<section id="recommended-actions" class="level3" data-number="33.3.5">
+<h3 data-number="33.3.5" class="anchored" data-anchor-id="recommended-actions"><span class="header-section-number">33.3.5</span> Recommended Actions</h3>
 <p><strong>Immediate (Critical)</strong>: None</p>
 <p><strong>Short-term (High Priority)</strong>: 1. <strong>ACT-001</strong>: Add structured error handling - Type: Fix - Priority: High - Effort: Medium (2-3 days) - Expected Impact: Resilience score +0.20 - Steps: 1. Define error types and categories 2. Implement error propagation mechanism 3. Add error recovery handlers</p>
 <ol start="2" type="1">
@@ -1164,14 +1313,14 @@ Console Output</code></pre>
 </ul></li>
 </ol>
 </section>
-<section id="improvement-roadmap" class="level3" data-number="34.2.6">
-<h3 data-number="34.2.6" class="anchored" data-anchor-id="improvement-roadmap"><span class="header-section-number">34.2.6</span> Improvement Roadmap</h3>
+<section id="improvement-roadmap" class="level3" data-number="33.3.6">
+<h3 data-number="33.3.6" class="anchored" data-anchor-id="improvement-roadmap"><span class="header-section-number">33.3.6</span> Improvement Roadmap</h3>
 <p><strong>Phase 1 (1-2 weeks)</strong>: Address resilience limitations - Complete ACT-001 and ACT-002 - Expected AQL improvement: AQL-2 → AQL-2 (within AQL-2 range) - Overall score improvement: 0.82 → 0.86</p>
 <p><strong>Phase 2 (2-3 weeks)</strong>: Enhance observability and clarity - Complete ACT-003 and ACT-004 - Expected overall score improvement: 0.86 → 0.88</p>
 <p><strong>Total Estimated Effort</strong>: 4-6 weeks <strong>Expected Final Score</strong>: 0.88 <strong>Expected Final AQL</strong>: AQL-2 (approaching AQL-3 criteria)</p>
 </section>
-<section id="summary" class="level3" data-number="34.2.7">
-<h3 data-number="34.2.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">34.2.7</span> Summary</h3>
+<section id="summary" class="level3" data-number="33.3.7">
+<h3 data-number="33.3.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">33.3.7</span> Summary</h3>
 <p>The minimal CLI tool represents a baseline architecture with solid foundations but limited resilience and observability. The architecture is implementable and suitable for its intended use case, but improvements in error handling and observability would significantly enhance operational quality.</p>
 <p><strong>Key Strengths</strong>: - Complete and consistent kernel structure - Clear data ownership and boundaries - Simple, understandable architecture</p>
 <p><strong>Primary Weaknesses</strong>: - Limited resilience mechanisms - Minimal observability - No composition capability</p>
@@ -1179,11 +1328,11 @@ Console Output</code></pre>
 <hr>
 </section>
 </section>
+<section id="g.2-example-2-modular-cli-framework-evolved-architecture" class="level2" data-number="33.4">
+<h2 data-number="33.4" class="anchored" data-anchor-id="g.2-example-2-modular-cli-framework-evolved-architecture"><span class="header-section-number">33.4</span> G.2 Example 2 — Modular CLI Framework (Evolved Architecture)</h2>
 </section>
-<section id="g.2-example-2-modular-cli-framework-evolved-architecture" class="level1" data-number="35">
-<h1 data-number="35"><span class="header-section-number">35</span> G.2 Example 2 — Modular CLI Framework (Evolved Architecture)</h1>
-<section id="architecture-overview-1" class="level2" data-number="35.1">
-<h2 data-number="35.1" class="anchored" data-anchor-id="architecture-overview-1"><span class="header-section-number">35.1</span> Architecture Overview</h2>
+<section id="architecture-overview-1" class="level2" data-number="33.5">
+<h2 data-number="33.5" class="anchored" data-anchor-id="architecture-overview-1"><span class="header-section-number">33.5</span> Architecture Overview</h2>
 <p><strong>System Type</strong>: Plugin-Based CLI Framework <strong>Domain</strong>: Developer Tools / Extensible Platform <strong>Scale</strong>: Medium, supports plugins <strong>Complexity</strong>: Medium</p>
 <p><strong>System Purpose</strong>: Extensible CLI framework with plugin architecture</p>
 <p><strong>Architecture Summary</strong>:</p>
@@ -1200,10 +1349,10 @@ Output Manager
 Console Output</code></pre>
 <p><strong>Key Characteristics</strong>: - Plugin-based architecture - Extensible through well-defined interfaces - Dynamic plugin loading - Centralized command routing - Versioned plugin contracts</p>
 </section>
-<section id="detailed-evaluation-results-1" class="level2" data-number="35.2">
-<h2 data-number="35.2" class="anchored" data-anchor-id="detailed-evaluation-results-1"><span class="header-section-number">35.2</span> Detailed Evaluation Results</h2>
-<section id="metric-breakdown-1" class="level3" data-number="35.2.1">
-<h3 data-number="35.2.1" class="anchored" data-anchor-id="metric-breakdown-1"><span class="header-section-number">35.2.1</span> Metric Breakdown</h3>
+<section id="detailed-evaluation-results-1" class="level2" data-number="33.6">
+<h2 data-number="33.6" class="anchored" data-anchor-id="detailed-evaluation-results-1"><span class="header-section-number">33.6</span> Detailed Evaluation Results</h2>
+<section id="metric-breakdown-1" class="level3" data-number="33.6.1">
+<h3 data-number="33.6.1" class="anchored" data-anchor-id="metric-breakdown-1"><span class="header-section-number">33.6.1</span> Metric Breakdown</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 17%">
@@ -1564,8 +1713,8 @@ Console Output</code></pre>
 </table>
 <p><strong>Overall Architecture Score</strong>: 0.89</p>
 </section>
-<section id="gate-validation-1" class="level3" data-number="35.2.2">
-<h3 data-number="35.2.2" class="anchored" data-anchor-id="gate-validation-1"><span class="header-section-number">35.2.2</span> Gate Validation</h3>
+<section id="gate-validation-1" class="level3" data-number="33.6.2">
+<h3 data-number="33.6.2" class="anchored" data-anchor-id="gate-validation-1"><span class="header-section-number">33.6.2</span> Gate Validation</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -1639,13 +1788,13 @@ Console Output</code></pre>
 </tbody>
 </table>
 </section>
-<section id="aql-classification-1" class="level3" data-number="35.2.3">
-<h3 data-number="35.2.3" class="anchored" data-anchor-id="aql-classification-1"><span class="header-section-number">35.2.3</span> AQL Classification</h3>
+<section id="aql-classification-1" class="level3" data-number="33.6.3">
+<h3 data-number="33.6.3" class="anchored" data-anchor-id="aql-classification-1"><span class="header-section-number">33.6.3</span> AQL Classification</h3>
 <p><strong>AQL-3: Composable Architecture</strong></p>
 <p><strong>Rationale</strong>: - All AQL-2 criteria satisfied - Explicit interface versioning and compatibility (AQL-3 criteria satisfied) - Plugin boundaries enable composition (AQL-3 criteria satisfied) - Some human interpretation still required (AQL-4 criteria not fully satisfied)</p>
 </section>
-<section id="comparison-with-example-1" class="level3" data-number="35.2.4">
-<h3 data-number="35.2.4" class="anchored" data-anchor-id="comparison-with-example-1"><span class="header-section-number">35.2.4</span> Comparison with Example 1</h3>
+<section id="comparison-with-example-1" class="level3" data-number="33.6.4">
+<h3 data-number="33.6.4" class="anchored" data-anchor-id="comparison-with-example-1"><span class="header-section-number">33.6.4</span> Comparison with Example 1</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 15%">
@@ -1708,15 +1857,15 @@ Console Output</code></pre>
 </table>
 <p><strong>Key Differences</strong>: 1. <strong>Plugin Architecture</strong>: Framework supports dynamic extension through plugins 2. <strong>Interface Versioning</strong>: Framework uses semantic versioning for plugin contracts 3. <strong>Resilience</strong>: Framework has better failure handling and isolation 4. <strong>Composition</strong>: Framework designed for plugin composition</p>
 </section>
-<section id="findings-1" class="level3" data-number="35.2.5">
-<h3 data-number="35.2.5" class="anchored" data-anchor-id="findings-1"><span class="header-section-number">35.2.5</span> Findings</h3>
+<section id="findings-1" class="level3" data-number="33.6.5">
+<h3 data-number="33.6.5" class="anchored" data-anchor-id="findings-1"><span class="header-section-number">33.6.5</span> Findings</h3>
 <p><strong>Critical Issues</strong>: None</p>
 <p><strong>High Priority Issues</strong>: 1. <strong>Limited Plugin Security</strong>: Basic plugin authorization without sandboxing - Impact: Potential security risks from untrusted plugins - Evidence: Authorization Coverage = 0.70, Security Posture = 0.75</p>
 <p><strong>Medium Priority Issues</strong>: 1. <strong>Complexity Management</strong>: Plugin orchestration complexity increases with plugin count - Impact: Scalability concerns as plugin ecosystem grows - Evidence: Orchestration Complexity = 0.90</p>
 <p><strong>Low Priority Issues</strong>: 1. <strong>Plugin Discovery</strong>: Manual plugin registration required - Impact: Reduced developer experience - Evidence: Minor workflow complexity</p>
 </section>
-<section id="recommended-actions-1" class="level3" data-number="35.2.6">
-<h3 data-number="35.2.6" class="anchored" data-anchor-id="recommended-actions-1"><span class="header-section-number">35.2.6</span> Recommended Actions</h3>
+<section id="recommended-actions-1" class="level3" data-number="33.6.6">
+<h3 data-number="33.6.6" class="anchored" data-anchor-id="recommended-actions-1"><span class="header-section-number">33.6.6</span> Recommended Actions</h3>
 <p><strong>Immediate (Critical)</strong>: None</p>
 <p><strong>Short-term (High Priority)</strong>: 1. <strong>ACT-001</strong>: Implement plugin sandboxing - Type: Mitigate - Priority: High - Effort: High (3-4 weeks) - Expected Impact: Security score +0.15 - Steps: 1. Define plugin sandbox requirements 2. Implement isolation mechanisms 3. Add resource limits</p>
 <ol start="2" type="1">
@@ -1736,14 +1885,14 @@ Console Output</code></pre>
 </ol>
 <p><strong>Medium-term (Medium Priority)</strong>: 1. <strong>ACT-003</strong>: Implement automatic plugin discovery - Type: Optimize - Priority: Medium - Effort: Medium (2-3 weeks) - Expected Impact: Usability improvement - Steps: 1. Define plugin metadata format 2. Implement discovery mechanism 3. Add plugin registry</p>
 </section>
-<section id="improvement-roadmap-1" class="level3" data-number="35.2.7">
-<h3 data-number="35.2.7" class="anchored" data-anchor-id="improvement-roadmap-1"><span class="header-section-number">35.2.7</span> Improvement Roadmap</h3>
+<section id="improvement-roadmap-1" class="level3" data-number="33.6.7">
+<h3 data-number="33.6.7" class="anchored" data-anchor-id="improvement-roadmap-1"><span class="header-section-number">33.6.7</span> Improvement Roadmap</h3>
 <p><strong>Phase 1 (4-7 weeks)</strong>: Enhance plugin security - Complete ACT-001 and ACT-002 - Expected AQL improvement: AQL-3 → AQL-3 (within AQL-3 range, approaching AQL-4) - Overall score improvement: 0.89 → 0.93</p>
 <p><strong>Phase 2 (2-3 weeks)</strong>: Improve plugin ecosystem - Complete ACT-003 - Expected overall score improvement: 0.93 → 0.94</p>
 <p><strong>Total Estimated Effort</strong>: 6-10 weeks <strong>Expected Final Score</strong>: 0.94 <strong>Expected Final AQL</strong>: AQL-3 (approaching AQL-4)</p>
 </section>
-<section id="summary-1" class="level3" data-number="35.2.8">
-<h3 data-number="35.2.8" class="anchored" data-anchor-id="summary-1"><span class="header-section-number">35.2.8</span> Summary</h3>
+<section id="summary-1" class="level3" data-number="33.6.8">
+<h3 data-number="33.6.8" class="anchored" data-anchor-id="summary-1"><span class="header-section-number">33.6.8</span> Summary</h3>
 <p>The modular CLI framework demonstrates significant architectural evolution from the baseline CLI tool. The plugin-based architecture provides extensibility, composability, and improved resilience while maintaining simplicity for core functionality.</p>
 <p><strong>Key Strengths</strong>: - Complete and mature kernel structure - Excellent modularity and composability - Strong interface versioning and compatibility - Good resilience and observability</p>
 <p><strong>Primary Weaknesses</strong>: - Plugin security could be enhanced - Manual plugin discovery reduces usability</p>
@@ -1751,11 +1900,11 @@ Console Output</code></pre>
 <hr>
 </section>
 </section>
+<section id="g.3-example-3-simple-data-pipeline-batch-processing" class="level2" data-number="33.7">
+<h2 data-number="33.7" class="anchored" data-anchor-id="g.3-example-3-simple-data-pipeline-batch-processing"><span class="header-section-number">33.7</span> G.3 Example 3 — Simple Data Pipeline (Batch Processing)</h2>
 </section>
-<section id="g.3-example-3-simple-data-pipeline-batch-processing" class="level1" data-number="36">
-<h1 data-number="36"><span class="header-section-number">36</span> G.3 Example 3 — Simple Data Pipeline (Batch Processing)</h1>
-<section id="architecture-overview-2" class="level2" data-number="36.1">
-<h2 data-number="36.1" class="anchored" data-anchor-id="architecture-overview-2"><span class="header-section-number">36.1</span> Architecture Overview</h2>
+<section id="architecture-overview-2" class="level2" data-number="33.8">
+<h2 data-number="33.8" class="anchored" data-anchor-id="architecture-overview-2"><span class="header-section-number">33.8</span> Architecture Overview</h2>
 <p><strong>System Type</strong>: Batch Data Processing Pipeline <strong>Domain</strong>: Data Engineering <strong>Scale</strong>: Medium, daily processing <strong>Complexity</strong>: Medium</p>
 <p><strong>System Purpose</strong>: Extract, transform, and load data for analytics</p>
 <p><strong>Architecture Summary</strong>:</p>
@@ -1770,10 +1919,10 @@ Data Warehouse
 Analytics Consumption</code></pre>
 <p><strong>Key Characteristics</strong>: - Batch processing model - Point-to-point data flow - No real-time requirements - Manual failure recovery - Basic monitoring</p>
 </section>
-<section id="detailed-evaluation-results-2" class="level2" data-number="36.2">
-<h2 data-number="36.2" class="anchored" data-anchor-id="detailed-evaluation-results-2"><span class="header-section-number">36.2</span> Detailed Evaluation Results</h2>
-<section id="metric-breakdown-2" class="level3" data-number="36.2.1">
-<h3 data-number="36.2.1" class="anchored" data-anchor-id="metric-breakdown-2"><span class="header-section-number">36.2.1</span> Metric Breakdown</h3>
+<section id="detailed-evaluation-results-2" class="level2" data-number="33.9">
+<h2 data-number="33.9" class="anchored" data-anchor-id="detailed-evaluation-results-2"><span class="header-section-number">33.9</span> Detailed Evaluation Results</h2>
+<section id="metric-breakdown-2" class="level3" data-number="33.9.1">
+<h3 data-number="33.9.1" class="anchored" data-anchor-id="metric-breakdown-2"><span class="header-section-number">33.9.1</span> Metric Breakdown</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 17%">
@@ -2134,8 +2283,8 @@ Analytics Consumption</code></pre>
 </table>
 <p><strong>Overall Architecture Score</strong>: 0.76</p>
 </section>
-<section id="gate-validation-2" class="level3" data-number="36.2.2">
-<h3 data-number="36.2.2" class="anchored" data-anchor-id="gate-validation-2"><span class="header-section-number">36.2.2</span> Gate Validation</h3>
+<section id="gate-validation-2" class="level3" data-number="33.9.2">
+<h3 data-number="33.9.2" class="anchored" data-anchor-id="gate-validation-2"><span class="header-section-number">33.9.2</span> Gate Validation</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 18%">
@@ -2215,13 +2364,13 @@ Analytics Consumption</code></pre>
 </tbody>
 </table>
 </section>
-<section id="aql-classification-2" class="level3" data-number="36.2.3">
-<h3 data-number="36.2.3" class="anchored" data-anchor-id="aql-classification-2"><span class="header-section-number">36.2.3</span> AQL Classification</h3>
+<section id="aql-classification-2" class="level3" data-number="33.9.3">
+<h3 data-number="33.9.3" class="anchored" data-anchor-id="aql-classification-2"><span class="header-section-number">33.9.3</span> AQL Classification</h3>
 <p><strong>AQL-2: Implementable Architecture</strong></p>
 <p><strong>Rationale</strong>: - Kernel complete (AQL-0 criteria satisfied) - Basic contracts defined (AQL-1 criteria satisfied) - Implementation-ready (AQL-2 criteria satisfied) - Not designed for composition (AQL-3 criteria not satisfied) - Not suitable for automated generation (AQL-4 criteria not satisfied)</p>
 </section>
-<section id="findings-2" class="level3" data-number="36.2.4">
-<h3 data-number="36.2.4" class="anchored" data-anchor-id="findings-2"><span class="header-section-number">36.2.4</span> Findings</h3>
+<section id="findings-2" class="level3" data-number="33.9.4">
+<h3 data-number="33.9.4" class="anchored" data-anchor-id="findings-2"><span class="header-section-number">33.9.4</span> Findings</h3>
 <p><strong>Critical Issues</strong>: None</p>
 <p><strong>High Priority Issues</strong>: 1. <strong>Weak Failure Handling</strong>: Minimal resilience mechanisms - Impact: Pipeline failures require manual intervention - Evidence: Resilience Hook Coverage = 0.60</p>
 <ol start="2" type="1">
@@ -2241,8 +2390,8 @@ Analytics Consumption</code></pre>
 </ol>
 <p><strong>Low Priority Issues</strong>: 1. <strong>Limited Versioning</strong>: Inadequate interface versioning - Impact: Evolution challenges - Evidence: Versioning Discipline = 0.70</p>
 </section>
-<section id="recommended-actions-2" class="level3" data-number="36.2.5">
-<h3 data-number="36.2.5" class="anchored" data-anchor-id="recommended-actions-2"><span class="header-section-number">36.2.5</span> Recommended Actions</h3>
+<section id="recommended-actions-2" class="level3" data-number="33.9.5">
+<h3 data-number="33.9.5" class="anchored" data-anchor-id="recommended-actions-2"><span class="header-section-number">33.9.5</span> Recommended Actions</h3>
 <p><strong>Immediate (Critical)</strong>: None</p>
 <p><strong>Short-term (High Priority)</strong>: 1. <strong>ACT-001</strong>: Implement automated failure recovery - Type: Mitigate - Priority: High - Effort: High (4-6 weeks) - Expected Impact: Resilience score +0.25 - Steps: 1. Design failure recovery strategies 2. Implement retry mechanisms 3. Add automatic retry policies</p>
 <ol start="2" type="1">
@@ -2277,14 +2426,14 @@ Analytics Consumption</code></pre>
 </ul></li>
 </ol>
 </section>
-<section id="improvement-roadmap-2" class="level3" data-number="36.2.6">
-<h3 data-number="36.2.6" class="anchored" data-anchor-id="improvement-roadmap-2"><span class="header-section-number">36.2.6</span> Improvement Roadmap</h3>
+<section id="improvement-roadmap-2" class="level3" data-number="33.9.6">
+<h3 data-number="33.9.6" class="anchored" data-anchor-id="improvement-roadmap-2"><span class="header-section-number">33.9.6</span> Improvement Roadmap</h3>
 <p><strong>Phase 1 (7-10 weeks)</strong>: Address resilience and observability - Complete ACT-001 and ACT-002 - Expected AQL improvement: AQL-2 → AQL-2 (within AQL-2 range) - Overall score improvement: 0.76 → 0.83</p>
 <p><strong>Phase 2 (8-11 weeks)</strong>: Improve modularity and reduce coupling - Complete ACT-003 and ACT-004 - Expected overall score improvement: 0.83 → 0.87 - Expected AQL improvement: AQL-2 → AQL-3</p>
 <p><strong>Total Estimated Effort</strong>: 15-21 weeks <strong>Expected Final Score</strong>: 0.87 <strong>Expected Final AQL</strong>: AQL-3</p>
 </section>
-<section id="summary-2" class="level3" data-number="36.2.7">
-<h3 data-number="36.2.7" class="anchored" data-anchor-id="summary-2"><span class="header-section-number">36.2.7</span> Summary</h3>
+<section id="summary-2" class="level3" data-number="33.9.7">
+<h3 data-number="33.9.7" class="anchored" data-anchor-id="summary-2"><span class="header-section-number">33.9.7</span> Summary</h3>
 <p>The simple data pipeline represents a basic batch processing architecture suitable for straightforward use cases. While implementable, the architecture requires significant improvements in resilience, observability, and modularity to support reliable, scalable data operations.</p>
 <p><strong>Key Strengths</strong>: - Complete kernel structure - Good data ownership and security - Adequate for simple batch processing</p>
 <p><strong>Primary Weaknesses</strong>: - Weak failure handling - Limited observability - Fuzzy component boundaries - Moderate coupling</p>
@@ -2293,11 +2442,11 @@ Analytics Consumption</code></pre>
 <hr>
 </section>
 </section>
+<section id="g.4-example-4-event-driven-data-pipeline-evolved-architecture" class="level2" data-number="33.10">
+<h2 data-number="33.10" class="anchored" data-anchor-id="g.4-example-4-event-driven-data-pipeline-evolved-architecture"><span class="header-section-number">33.10</span> G.4 Example 4 — Event-Driven Data Pipeline (Evolved Architecture)</h2>
 </section>
-<section id="g.4-example-4-event-driven-data-pipeline-evolved-architecture" class="level1" data-number="37">
-<h1 data-number="37"><span class="header-section-number">37</span> G.4 Example 4 — Event-Driven Data Pipeline (Evolved Architecture)</h1>
-<section id="architecture-overview-3" class="level2" data-number="37.1">
-<h2 data-number="37.1" class="anchored" data-anchor-id="architecture-overview-3"><span class="header-section-number">37.1</span> Architecture Overview</h2>
+<section id="architecture-overview-3" class="level2" data-number="33.11">
+<h2 data-number="33.11" class="anchored" data-anchor-id="architecture-overview-3"><span class="header-section-number">33.11</span> Architecture Overview</h2>
 <p><strong>System Type</strong>: Event-Driven Data Processing Pipeline <strong>Domain</strong>: Data Engineering / Real-time Processing <strong>Scale</strong>: Large, continuous processing <strong>Complexity</strong>: High</p>
 <p><strong>System Purpose</strong>: Real-time data processing with event-driven architecture</p>
 <p><strong>Architecture Summary</strong>:</p>
@@ -2314,10 +2463,10 @@ Event Sink (Storage)
 Real-time Analytics</code></pre>
 <p><strong>Key Characteristics</strong>: - Event-driven processing model - Asynchronous communication - Scalable worker pool - Automatic failure recovery - Comprehensive monitoring</p>
 </section>
-<section id="detailed-evaluation-results-3" class="level2" data-number="37.2">
-<h2 data-number="37.2" class="anchored" data-anchor-id="detailed-evaluation-results-3"><span class="header-section-number">37.2</span> Detailed Evaluation Results</h2>
-<section id="metric-breakdown-3" class="level3" data-number="37.2.1">
-<h3 data-number="37.2.1" class="anchored" data-anchor-id="metric-breakdown-3"><span class="header-section-number">37.2.1</span> Metric Breakdown</h3>
+<section id="detailed-evaluation-results-3" class="level2" data-number="33.12">
+<h2 data-number="33.12" class="anchored" data-anchor-id="detailed-evaluation-results-3"><span class="header-section-number">33.12</span> Detailed Evaluation Results</h2>
+<section id="metric-breakdown-3" class="level3" data-number="33.12.1">
+<h3 data-number="33.12.1" class="anchored" data-anchor-id="metric-breakdown-3"><span class="header-section-number">33.12.1</span> Metric Breakdown</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 17%">
@@ -2678,8 +2827,8 @@ Real-time Analytics</code></pre>
 </table>
 <p><strong>Overall Architecture Score</strong>: 0.89</p>
 </section>
-<section id="gate-validation-3" class="level3" data-number="37.2.2">
-<h3 data-number="37.2.2" class="anchored" data-anchor-id="gate-validation-3"><span class="header-section-number">37.2.2</span> Gate Validation</h3>
+<section id="gate-validation-3" class="level3" data-number="33.12.2">
+<h3 data-number="33.12.2" class="anchored" data-anchor-id="gate-validation-3"><span class="header-section-number">33.12.2</span> Gate Validation</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -2753,13 +2902,13 @@ Real-time Analytics</code></pre>
 </tbody>
 </table>
 </section>
-<section id="aql-classification-3" class="level3" data-number="37.2.3">
-<h3 data-number="37.2.3" class="anchored" data-anchor-id="aql-classification-3"><span class="header-section-number">37.2.3</span> AQL Classification</h3>
+<section id="aql-classification-3" class="level3" data-number="33.12.3">
+<h3 data-number="33.12.3" class="anchored" data-anchor-id="aql-classification-3"><span class="header-section-number">33.12.3</span> AQL Classification</h3>
 <p><strong>AQL-3: Composable Architecture</strong></p>
 <p><strong>Rationale</strong>: - All AQL-2 criteria satisfied - Explicit interface versioning and compatibility (AQL-3 criteria satisfied) - Event-driven architecture enables composition (AQL-3 criteria satisfied) - Some human interpretation still required (AQL-4 criteria not fully satisfied)</p>
 </section>
-<section id="comparison-with-example-3" class="level3" data-number="37.2.4">
-<h3 data-number="37.2.4" class="anchored" data-anchor-id="comparison-with-example-3"><span class="header-section-number">37.2.4</span> Comparison with Example 3</h3>
+<section id="comparison-with-example-3" class="level3" data-number="33.12.4">
+<h3 data-number="33.12.4" class="anchored" data-anchor-id="comparison-with-example-3"><span class="header-section-number">33.12.4</span> Comparison with Example 3</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 14%">
@@ -2828,15 +2977,15 @@ Real-time Analytics</code></pre>
 </table>
 <p><strong>Key Differences</strong>: 1. <strong>Event-Driven Model</strong>: Asynchronous processing replaces synchronous batch jobs 2. <strong>Automatic Failure Recovery</strong>: Event queue provides built-in resilience 3. <strong>Scalability</strong>: Worker pool can scale independently 4. <strong>Real-time Processing</strong>: Supports continuous data processing 5. <strong>Improved Observability</strong>: Comprehensive monitoring and tracing</p>
 </section>
-<section id="findings-3" class="level3" data-number="37.2.5">
-<h3 data-number="37.2.5" class="anchored" data-anchor-id="findings-3"><span class="header-section-number">37.2.5</span> Findings</h3>
+<section id="findings-3" class="level3" data-number="33.12.5">
+<h3 data-number="33.12.5" class="anchored" data-anchor-id="findings-3"><span class="header-section-number">33.12.5</span> Findings</h3>
 <p><strong>Critical Issues</strong>: None</p>
 <p><strong>High Priority Issues</strong>: 1. <strong>Event Ordering</strong>: Event ordering guarantees not enforced - Impact: Potential data consistency issues - Evidence: Minor constraint-design alignment</p>
 <p><strong>Medium Priority Issues</strong>: 1. <strong>Backpressure Management</strong>: Limited backpressure handling - Impact: Potential overload during peak loads - Evidence: Orchestration Complexity = 0.90</p>
 <p><strong>Low Priority Issues</strong>: 1. <strong>Event Schema Evolution</strong>: Limited support for schema evolution - Impact: Evolution challenges - Evidence: Minor versioning issues</p>
 </section>
-<section id="recommended-actions-3" class="level3" data-number="37.2.6">
-<h3 data-number="37.2.6" class="anchored" data-anchor-id="recommended-actions-3"><span class="header-section-number">37.2.6</span> Recommended Actions</h3>
+<section id="recommended-actions-3" class="level3" data-number="33.12.6">
+<h3 data-number="33.12.6" class="anchored" data-anchor-id="recommended-actions-3"><span class="header-section-number">33.12.6</span> Recommended Actions</h3>
 <p><strong>Immediate (Critical)</strong>: None</p>
 <p><strong>Short-term (High Priority)</strong>: 1. <strong>ACT-001</strong>: Implement event ordering guarantees - Type: Mitigate - Priority: High - Effort: Medium (3-4 weeks) - Expected Impact: Consistency score +0.05 - Steps: 1. Design ordering strategy 2. Implement partitioning scheme 3. Add ordering validation</p>
 <ol start="2" type="1">
@@ -2856,14 +3005,14 @@ Real-time Analytics</code></pre>
 </ol>
 <p><strong>Medium-term (Medium Priority)</strong>: 1. <strong>ACT-003</strong>: Implement event schema evolution - Type: Optimize - Priority: Medium - Effort: High (5-6 weeks) - Expected Impact: Interface score +0.05 - Steps: 1. Design schema evolution strategy 2. Implement compatibility checks 3. Add migration tooling</p>
 </section>
-<section id="improvement-roadmap-3" class="level3" data-number="37.2.7">
-<h3 data-number="37.2.7" class="anchored" data-anchor-id="improvement-roadmap-3"><span class="header-section-number">37.2.7</span> Improvement Roadmap</h3>
+<section id="improvement-roadmap-3" class="level3" data-number="33.12.7">
+<h3 data-number="33.12.7" class="anchored" data-anchor-id="improvement-roadmap-3"><span class="header-section-number">33.12.7</span> Improvement Roadmap</h3>
 <p><strong>Phase 1 (6-8 weeks)</strong>: Address ordering and backpressure - Complete ACT-001 and ACT-002 - Expected AQL improvement: AQL-3 → AQL-3 (within AQL-3 range, approaching AQL-4) - Overall score improvement: 0.89 → 0.92</p>
 <p><strong>Phase 2 (5-6 weeks)</strong>: Improve schema evolution - Complete ACT-003 - Expected overall score improvement: 0.92 → 0.93</p>
 <p><strong>Total Estimated Effort</strong>: 11-14 weeks <strong>Expected Final Score</strong>: 0.93 <strong>Expected Final AQL</strong>: AQL-3 (approaching AQL-4)</p>
 </section>
-<section id="summary-3" class="level3" data-number="37.2.8">
-<h3 data-number="37.2.8" class="anchored" data-anchor-id="summary-3"><span class="header-section-number">37.2.8</span> Summary</h3>
+<section id="summary-3" class="level3" data-number="33.12.8">
+<h3 data-number="33.12.8" class="anchored" data-anchor-id="summary-3"><span class="header-section-number">33.12.8</span> Summary</h3>
 <p>The event-driven data pipeline represents a significant architectural evolution from the batch pipeline. The event-driven model provides superior resilience, scalability, and real-time processing capabilities while maintaining simplicity and composability.</p>
 <p><strong>Key Strengths</strong>: - Excellent kernel and consistency - Strong modularity and loose coupling - Superior resilience and observability - Real-time processing capability - Automatic failure recovery</p>
 <p><strong>Primary Weaknesses</strong>: - Event ordering not guaranteed - Limited backpressure management</p>
@@ -2872,11 +3021,11 @@ Real-time Analytics</code></pre>
 <hr>
 </section>
 </section>
+<section id="g.5-example-5-basic-agent-system-single-planner" class="level2" data-number="33.13">
+<h2 data-number="33.13" class="anchored" data-anchor-id="g.5-example-5-basic-agent-system-single-planner"><span class="header-section-number">33.13</span> G.5 Example 5 — Basic Agent System (Single-Planner)</h2>
 </section>
-<section id="g.5-example-5-basic-agent-system-single-planner" class="level1" data-number="38">
-<h1 data-number="38"><span class="header-section-number">38</span> G.5 Example 5 — Basic Agent System (Single-Planner)</h1>
-<section id="architecture-overview-4" class="level2" data-number="38.1">
-<h2 data-number="38.1" class="anchored" data-anchor-id="architecture-overview-4"><span class="header-section-number">38.1</span> Architecture Overview</h2>
+<section id="architecture-overview-4" class="level2" data-number="33.14">
+<h2 data-number="33.14" class="anchored" data-anchor-id="architecture-overview-4"><span class="header-section-number">33.14</span> Architecture Overview</h2>
 <p><strong>System Type</strong>: AI Agent System <strong>Domain</strong>: Artificial Intelligence / Automation <strong>Scale</strong>: Small, single-planner <strong>Complexity</strong>: Medium</p>
 <p><strong>System Purpose</strong>: AI-powered task automation with single planning agent</p>
 <p><strong>Architecture Summary</strong>:</p>
@@ -2893,10 +3042,10 @@ Result Aggregation
 Response Generation</code></pre>
 <p><strong>Key Characteristics</strong>: - Single planning agent - Centralized orchestration - Direct tool execution - Simple control flow - Limited tool integration</p>
 </section>
-<section id="detailed-evaluation-results-4" class="level2" data-number="38.2">
-<h2 data-number="38.2" class="anchored" data-anchor-id="detailed-evaluation-results-4"><span class="header-section-number">38.2</span> Detailed Evaluation Results</h2>
-<section id="metric-breakdown-4" class="level3" data-number="38.2.1">
-<h3 data-number="38.2.1" class="anchored" data-anchor-id="metric-breakdown-4"><span class="header-section-number">38.2.1</span> Metric Breakdown</h3>
+<section id="detailed-evaluation-results-4" class="level2" data-number="33.15">
+<h2 data-number="33.15" class="anchored" data-anchor-id="detailed-evaluation-results-4"><span class="header-section-number">33.15</span> Detailed Evaluation Results</h2>
+<section id="metric-breakdown-4" class="level3" data-number="33.15.1">
+<h3 data-number="33.15.1" class="anchored" data-anchor-id="metric-breakdown-4"><span class="header-section-number">33.15.1</span> Metric Breakdown</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 17%">
@@ -3257,8 +3406,8 @@ Response Generation</code></pre>
 </table>
 <p><strong>Overall Architecture Score</strong>: 0.76</p>
 </section>
-<section id="gate-validation-4" class="level3" data-number="38.2.2">
-<h3 data-number="38.2.2" class="anchored" data-anchor-id="gate-validation-4"><span class="header-section-number">38.2.2</span> Gate Validation</h3>
+<section id="gate-validation-4" class="level3" data-number="33.15.2">
+<h3 data-number="33.15.2" class="anchored" data-anchor-id="gate-validation-4"><span class="header-section-number">33.15.2</span> Gate Validation</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 18%">
@@ -3338,13 +3487,13 @@ Response Generation</code></pre>
 </tbody>
 </table>
 </section>
-<section id="aql-classification-4" class="level3" data-number="38.2.3">
-<h3 data-number="38.2.3" class="anchored" data-anchor-id="aql-classification-4"><span class="header-section-number">38.2.3</span> AQL Classification</h3>
+<section id="aql-classification-4" class="level3" data-number="33.15.3">
+<h3 data-number="33.15.3" class="anchored" data-anchor-id="aql-classification-4"><span class="header-section-number">33.15.3</span> AQL Classification</h3>
 <p><strong>AQL-2: Implementable Architecture</strong></p>
 <p><strong>Rationale</strong>: - Kernel complete (AQL-0 criteria satisfied) - Basic contracts defined (AQL-1 criteria satisfied) - Implementation-ready (AQL-2 criteria satisfied) - Not designed for composition (AQL-3 criteria not satisfied) - Not suitable for automated generation (AQL-4 criteria not satisfied)</p>
 </section>
-<section id="findings-4" class="level3" data-number="38.2.4">
-<h3 data-number="38.2.4" class="anchored" data-anchor-id="findings-4"><span class="header-section-number">38.2.4</span> Findings</h3>
+<section id="findings-4" class="level3" data-number="33.15.4">
+<h3 data-number="33.15.4" class="anchored" data-anchor-id="findings-4"><span class="header-section-number">33.15.4</span> Findings</h3>
 <p><strong>Critical Issues</strong>: None</p>
 <p><strong>High Priority Issues</strong>: 1. <strong>Limited Resilience</strong>: Minimal failure handling mechanisms - Impact: System脆弱 under failure conditions - Evidence: Resilience Hook Coverage = 0.65</p>
 <ol start="2" type="1">
@@ -3364,8 +3513,8 @@ Response Generation</code></pre>
 </ol>
 <p><strong>Low Priority Issues</strong>: 1. <strong>Limited Versioning</strong>: Inadequate tool interface versioning - Impact: Evolution challenges - Evidence: Versioning Discipline = 0.70</p>
 </section>
-<section id="recommended-actions-4" class="level3" data-number="38.2.5">
-<h3 data-number="38.2.5" class="anchored" data-anchor-id="recommended-actions-4"><span class="header-section-number">38.2.5</span> Recommended Actions</h3>
+<section id="recommended-actions-4" class="level3" data-number="33.15.5">
+<h3 data-number="33.15.5" class="anchored" data-anchor-id="recommended-actions-4"><span class="header-section-number">33.15.5</span> Recommended Actions</h3>
 <p><strong>Immediate (Critical)</strong>: None</p>
 <p><strong>Short-term (High Priority)</strong>: 1. <strong>ACT-001</strong>: Implement comprehensive failure handling - Type: Mitigate - Priority: High - Effort: High (5-6 weeks) - Expected Impact: Resilience score +0.20 - Steps: 1. Design failure handling strategies 2. Implement retry mechanisms 3. Add circuit breakers</p>
 <ol start="2" type="1">
@@ -3385,14 +3534,14 @@ Response Generation</code></pre>
 </ol>
 <p><strong>Medium-term (Medium Priority)</strong>: 1. <strong>ACT-003</strong>: Clarify agent and tool boundaries - Type: Fix - Priority: Medium - Effort: Medium (4-5 weeks) - Expected Impact: Modularity score +0.10 - Steps: 1. Analyze responsibilities 2. Define clear boundaries 3. Update documentation</p>
 </section>
-<section id="improvement-roadmap-4" class="level3" data-number="38.2.6">
-<h3 data-number="38.2.6" class="anchored" data-anchor-id="improvement-roadmap-4"><span class="header-section-number">38.2.6</span> Improvement Roadmap</h3>
+<section id="improvement-roadmap-4" class="level3" data-number="33.15.6">
+<h3 data-number="33.15.6" class="anchored" data-anchor-id="improvement-roadmap-4"><span class="header-section-number">33.15.6</span> Improvement Roadmap</h3>
 <p><strong>Phase 1 (11-14 weeks)</strong>: Address resilience and coupling - Complete ACT-001 and ACT-002 - Expected AQL improvement: AQL-2 → AQL-2 (within AQL-2 range) - Overall score improvement: 0.76 → 0.84</p>
 <p><strong>Phase 2 (4-5 weeks)</strong>: Improve boundaries - Complete ACT-003 - Expected overall score improvement: 0.84 → 0.86 - Expected AQL improvement: AQL-2 → AQL-3</p>
 <p><strong>Total Estimated Effort</strong>: 15-19 weeks <strong>Expected Final Score</strong>: 0.86 <strong>Expected Final AQL</strong>: AQL-3</p>
 </section>
-<section id="summary-4" class="level3" data-number="38.2.7">
-<h3 data-number="38.2.7" class="anchored" data-anchor-id="summary-4"><span class="header-section-number">38.2.7</span> Summary</h3>
+<section id="summary-4" class="level3" data-number="33.15.7">
+<h3 data-number="33.15.7" class="anchored" data-anchor-id="summary-4"><span class="header-section-number">33.15.7</span> Summary</h3>
 <p>The basic agent system represents a simple AI automation architecture suitable for straightforward use cases. While implementable, the architecture requires significant improvements in resilience, modularity, and scalability to support robust, production-grade AI automation.</p>
 <p><strong>Key Strengths</strong>: - Complete kernel structure - Centralized control simplifies understanding - Good security posture - Adequate for simple automation tasks</p>
 <p><strong>Primary Weaknesses</strong>: - Limited resilience - Tight coupling - Single-planner scalability limits - Fuzzy boundaries</p>
@@ -3401,11 +3550,11 @@ Response Generation</code></pre>
 <hr>
 </section>
 </section>
+<section id="g.6-example-6-multi-agent-coordination-system-evolved-architecture" class="level2" data-number="33.16">
+<h2 data-number="33.16" class="anchored" data-anchor-id="g.6-example-6-multi-agent-coordination-system-evolved-architecture"><span class="header-section-number">33.16</span> G.6 Example 6 — Multi-Agent Coordination System (Evolved Architecture)</h2>
 </section>
-<section id="g.6-example-6-multi-agent-coordination-system-evolved-architecture" class="level1" data-number="39">
-<h1 data-number="39"><span class="header-section-number">39</span> G.6 Example 6 — Multi-Agent Coordination System (Evolved Architecture)</h1>
-<section id="architecture-overview-5" class="level2" data-number="39.1">
-<h2 data-number="39.1" class="anchored" data-anchor-id="architecture-overview-5"><span class="header-section-number">39.1</span> Architecture Overview</h2>
+<section id="architecture-overview-5" class="level2" data-number="33.17">
+<h2 data-number="33.17" class="anchored" data-anchor-id="architecture-overview-5"><span class="header-section-number">33.17</span> Architecture Overview</h2>
 <p><strong>System Type</strong>: Multi-Agent AI System <strong>Domain</strong>: Artificial Intelligence / Complex Automation <strong>Scale</strong>: Large, distributed agents <strong>Complexity</strong>: High</p>
 <p><strong>System Purpose</strong>: Complex task automation with distributed multi-agent coordination</p>
 <p><strong>Architecture Summary</strong>:</p>
@@ -3426,10 +3575,10 @@ Result Aggregation
 Response Synthesis</code></pre>
 <p><strong>Key Characteristics</strong>: - Distributed multi-agent architecture - Task decomposition and coordination - Scalable worker pool - Event-driven communication - Comprehensive monitoring</p>
 </section>
-<section id="detailed-evaluation-results-5" class="level2" data-number="39.2">
-<h2 data-number="39.2" class="anchored" data-anchor-id="detailed-evaluation-results-5"><span class="header-section-number">39.2</span> Detailed Evaluation Results</h2>
-<section id="metric-breakdown-5" class="level3" data-number="39.2.1">
-<h3 data-number="39.2.1" class="anchored" data-anchor-id="metric-breakdown-5"><span class="header-section-number">39.2.1</span> Metric Breakdown</h3>
+<section id="detailed-evaluation-results-5" class="level2" data-number="33.18">
+<h2 data-number="33.18" class="anchored" data-anchor-id="detailed-evaluation-results-5"><span class="header-section-number">33.18</span> Detailed Evaluation Results</h2>
+<section id="metric-breakdown-5" class="level3" data-number="33.18.1">
+<h3 data-number="33.18.1" class="anchored" data-anchor-id="metric-breakdown-5"><span class="header-section-number">33.18.1</span> Metric Breakdown</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 17%">
@@ -3790,8 +3939,8 @@ Response Synthesis</code></pre>
 </table>
 <p><strong>Overall Architecture Score</strong>: 0.87</p>
 </section>
-<section id="gate-validation-5" class="level3" data-number="39.2.2">
-<h3 data-number="39.2.2" class="anchored" data-anchor-id="gate-validation-5"><span class="header-section-number">39.2.2</span> Gate Validation</h3>
+<section id="gate-validation-5" class="level3" data-number="33.18.2">
+<h3 data-number="33.18.2" class="anchored" data-anchor-id="gate-validation-5"><span class="header-section-number">33.18.2</span> Gate Validation</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -3865,13 +4014,13 @@ Response Synthesis</code></pre>
 </tbody>
 </table>
 </section>
-<section id="aql-classification-5" class="level3" data-number="39.2.3">
-<h3 data-number="39.2.3" class="anchored" data-anchor-id="aql-classification-5"><span class="header-section-number">39.2.3</span> AQL Classification</h3>
+<section id="aql-classification-5" class="level3" data-number="33.18.3">
+<h3 data-number="33.18.3" class="anchored" data-anchor-id="aql-classification-5"><span class="header-section-number">33.18.3</span> AQL Classification</h3>
 <p><strong>AQL-3: Composable Architecture</strong></p>
 <p><strong>Rationale</strong>: - All AQL-2 criteria satisfied - Explicit interface versioning and compatibility (AQL-3 criteria satisfied) - Distributed architecture enables composition (AQL-3 criteria satisfied) - Some human interpretation still required (AQL-4 criteria not fully satisfied)</p>
 </section>
-<section id="comparison-with-example-5" class="level3" data-number="39.2.4">
-<h3 data-number="39.2.4" class="anchored" data-anchor-id="comparison-with-example-5"><span class="header-section-number">39.2.4</span> Comparison with Example 5</h3>
+<section id="comparison-with-example-5" class="level3" data-number="33.18.4">
+<h3 data-number="33.18.4" class="anchored" data-anchor-id="comparison-with-example-5"><span class="header-section-number">33.18.4</span> Comparison with Example 5</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 15%">
@@ -3940,15 +4089,15 @@ Response Synthesis</code></pre>
 </table>
 <p><strong>Key Differences</strong>: 1. <strong>Distributed Architecture</strong>: Multiple agents replace single planner 2. <strong>Task Decomposition</strong>: Complex tasks broken into subtasks 3. <strong>Event-Driven Coordination</strong>: Task queue enables distributed coordination 4. <strong>Scalability</strong>: Worker pool can scale independently 5. <strong>Improved Resilience</strong>: Distributed system provides better failure handling</p>
 </section>
-<section id="findings-5" class="level3" data-number="39.2.5">
-<h3 data-number="39.2.5" class="anchored" data-anchor-id="findings-5"><span class="header-section-number">39.2.5</span> Findings</h3>
+<section id="findings-5" class="level3" data-number="33.18.5">
+<h3 data-number="33.18.5" class="anchored" data-anchor-id="findings-5"><span class="header-section-number">33.18.5</span> Findings</h3>
 <p><strong>Critical Issues</strong>: None</p>
 <p><strong>High Priority Issues</strong>: 1. <strong>Coordination Complexity</strong>: Multi-agent coordination adds complexity - Impact: Increased operational complexity - Evidence: Orchestration Complexity = 0.90</p>
 <p><strong>Medium Priority Issues</strong>: 1. <strong>Task Dependencies</strong>: Complex task dependency management - Impact: Potential for deadlocks or circular dependencies - Evidence: Cyclic Dependency Risk = 0.85</p>
 <p><strong>Low Priority Issues</strong>: 1. <strong>Agent Communication</strong>: Inter-agent communication could be optimized - Impact: Performance optimization opportunity - Evidence: Minor coupling issues</p>
 </section>
-<section id="recommended-actions-5" class="level3" data-number="39.2.6">
-<h3 data-number="39.2.6" class="anchored" data-anchor-id="recommended-actions-5"><span class="header-section-number">39.2.6</span> Recommended Actions</h3>
+<section id="recommended-actions-5" class="level3" data-number="33.18.6">
+<h3 data-number="33.18.6" class="anchored" data-anchor-id="recommended-actions-5"><span class="header-section-number">33.18.6</span> Recommended Actions</h3>
 <p><strong>Immediate (Critical)</strong>: None</p>
 <p><strong>Short-term (High Priority)</strong>: 1. <strong>ACT-001</strong>: Implement deadlock detection and resolution - Type: Mitigate - Priority: High - Effort: High (5-6 weeks) - Expected Impact: Resilience score +0.08 - Steps: 1. Design deadlock detection algorithm 2. Implement resolution strategies 3. Add monitoring and alerts</p>
 <ol start="2" type="1">
@@ -3968,14 +4117,14 @@ Response Synthesis</code></pre>
 </ol>
 <p><strong>Medium-term (Medium Priority)</strong>: 1. <strong>ACT-003</strong>: Optimize agent communication protocols - Type: Optimize - Priority: Medium - Effort: Medium (4-5 weeks) - Expected Impact: Workflow score +0.05 - Steps: 1. Analyze communication patterns 2. Implement protocol optimizations 3. Add performance metrics</p>
 </section>
-<section id="improvement-roadmap-5" class="level3" data-number="39.2.7">
-<h3 data-number="39.2.7" class="anchored" data-anchor-id="improvement-roadmap-5"><span class="header-section-number">39.2.7</span> Improvement Roadmap</h3>
+<section id="improvement-roadmap-5" class="level3" data-number="33.18.7">
+<h3 data-number="33.18.7" class="anchored" data-anchor-id="improvement-roadmap-5"><span class="header-section-number">33.18.7</span> Improvement Roadmap</h3>
 <p><strong>Phase 1 (9-11 weeks)</strong>: Address coordination and dependencies - Complete ACT-001 and ACT-002 - Expected AQL improvement: AQL-3 → AQL-3 (within AQL-3 range, approaching AQL-4) - Overall score improvement: 0.87 → 0.91</p>
 <p><strong>Phase 2 (4-5 weeks)</strong>: Optimize communication - Complete ACT-003 - Expected overall score improvement: 0.91 → 0.92</p>
 <p><strong>Total Estimated Effort</strong>: 13-16 weeks <strong>Expected Final Score</strong>: 0.92 <strong>Expected Final AQL</strong>: AQL-3 (approaching AQL-4)</p>
 </section>
-<section id="summary-5" class="level3" data-number="39.2.8">
-<h3 data-number="39.2.8" class="anchored" data-anchor-id="summary-5"><span class="header-section-number">39.2.8</span> Summary</h3>
+<section id="summary-5" class="level3" data-number="33.18.8">
+<h3 data-number="33.18.8" class="anchored" data-anchor-id="summary-5"><span class="header-section-number">33.18.8</span> Summary</h3>
 <p>The multi-agent coordination system represents a significant architectural evolution from the basic agent system. The distributed architecture provides superior scalability, resilience, and complexity handling while maintaining composability and clear boundaries.</p>
 <p><strong>Key Strengths</strong>: - Excellent kernel and consistency - Strong modularity and loose coupling - Good resilience and observability - Distributed scalability - Complex task handling capability</p>
 <p><strong>Primary Weaknesses</strong>: - Coordination complexity - Task dependency management</p>
@@ -3984,11 +4133,11 @@ Response Synthesis</code></pre>
 <hr>
 </section>
 </section>
+<section id="g.7-example-7-monolithic-web-platform" class="level2" data-number="33.19">
+<h2 data-number="33.19" class="anchored" data-anchor-id="g.7-example-7-monolithic-web-platform"><span class="header-section-number">33.19</span> G.7 Example 7 — Monolithic Web Platform</h2>
 </section>
-<section id="g.7-example-7-monolithic-web-platform" class="level1" data-number="40">
-<h1 data-number="40"><span class="header-section-number">40</span> G.7 Example 7 — Monolithic Web Platform</h1>
-<section id="architecture-overview-6" class="level2" data-number="40.1">
-<h2 data-number="40.1" class="anchored" data-anchor-id="architecture-overview-6"><span class="header-section-number">40.1</span> Architecture Overview</h2>
+<section id="architecture-overview-6" class="level2" data-number="33.20">
+<h2 data-number="33.20" class="anchored" data-anchor-id="architecture-overview-6"><span class="header-section-number">33.20</span> Architecture Overview</h2>
 <p><strong>System Type</strong>: Web Application <strong>Domain</strong>: E-commerce <strong>Scale</strong>: Medium, single-service <strong>Complexity</strong>: Medium</p>
 <p><strong>System Purpose</strong>: E-commerce platform with monolithic architecture</p>
 <p><strong>Architecture Summary</strong>:</p>
@@ -4005,10 +4154,10 @@ Data Access Layer
 Database</code></pre>
 <p><strong>Key Characteristics</strong>: - Monolithic architecture - Single deployment unit - Tightly coupled components - Centralized state management - Simple deployment model</p>
 </section>
-<section id="detailed-evaluation-results-6" class="level2" data-number="40.2">
-<h2 data-number="40.2" class="anchored" data-anchor-id="detailed-evaluation-results-6"><span class="header-section-number">40.2</span> Detailed Evaluation Results</h2>
-<section id="metric-breakdown-6" class="level3" data-number="40.2.1">
-<h3 data-number="40.2.1" class="anchored" data-anchor-id="metric-breakdown-6"><span class="header-section-number">40.2.1</span> Metric Breakdown</h3>
+<section id="detailed-evaluation-results-6" class="level2" data-number="33.21">
+<h2 data-number="33.21" class="anchored" data-anchor-id="detailed-evaluation-results-6"><span class="header-section-number">33.21</span> Detailed Evaluation Results</h2>
+<section id="metric-breakdown-6" class="level3" data-number="33.21.1">
+<h3 data-number="33.21.1" class="anchored" data-anchor-id="metric-breakdown-6"><span class="header-section-number">33.21.1</span> Metric Breakdown</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 17%">
@@ -4369,8 +4518,8 @@ Database</code></pre>
 </table>
 <p><strong>Overall Architecture Score</strong>: 0.73</p>
 </section>
-<section id="gate-validation-6" class="level3" data-number="40.2.2">
-<h3 data-number="40.2.2" class="anchored" data-anchor-id="gate-validation-6"><span class="header-section-number">40.2.2</span> Gate Validation</h3>
+<section id="gate-validation-6" class="level3" data-number="33.21.2">
+<h3 data-number="33.21.2" class="anchored" data-anchor-id="gate-validation-6"><span class="header-section-number">33.21.2</span> Gate Validation</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 18%">
@@ -4450,13 +4599,13 @@ Database</code></pre>
 </tbody>
 </table>
 </section>
-<section id="aql-classification-6" class="level3" data-number="40.2.3">
-<h3 data-number="40.2.3" class="anchored" data-anchor-id="aql-classification-6"><span class="header-section-number">40.2.3</span> AQL Classification</h3>
+<section id="aql-classification-6" class="level3" data-number="33.21.3">
+<h3 data-number="33.21.3" class="anchored" data-anchor-id="aql-classification-6"><span class="header-section-number">33.21.3</span> AQL Classification</h3>
 <p><strong>AQL-2: Implementable Architecture</strong></p>
 <p><strong>Rationale</strong>: - Kernel complete (AQL-0 criteria satisfied) - Basic contracts defined (AQL-1 criteria satisfied) - Implementation-ready (AQL-2 criteria satisfied) - Not designed for composition (AQL-3 criteria not satisfied) - Not suitable for automated generation (AQL-4 criteria not satisfied)</p>
 </section>
-<section id="findings-6" class="level3" data-number="40.2.4">
-<h3 data-number="40.2.4" class="anchored" data-anchor-id="findings-6"><span class="header-section-number">40.2.4</span> Findings</h3>
+<section id="findings-6" class="level3" data-number="33.21.4">
+<h3 data-number="33.21.4" class="anchored" data-anchor-id="findings-6"><span class="header-section-number">33.21.4</span> Findings</h3>
 <p><strong>Critical Issues</strong>: 1. <strong>Poor Modularity</strong>: Fuzzy boundaries and tight coupling - Impact: Difficult to maintain and evolve - Evidence: Modularity score = 0.60</p>
 <p><strong>High Priority Issues</strong>: 1. <strong>Limited Resilience</strong>: Minimal failure handling mechanisms - Impact: System脆弱 under failure conditions - Evidence: Resilience Hook Coverage = 0.60</p>
 <ol start="2" type="1">
@@ -4476,8 +4625,8 @@ Database</code></pre>
 </ol>
 <p><strong>Low Priority Issues</strong>: 1. <strong>Limited Observability</strong>: Poor monitoring and debugging capabilities - Impact: Difficult to diagnose issues - Evidence: Observability Coverage = 0.70</p>
 </section>
-<section id="recommended-actions-6" class="level3" data-number="40.2.5">
-<h3 data-number="40.2.5" class="anchored" data-anchor-id="recommended-actions-6"><span class="header-section-number">40.2.5</span> Recommended Actions</h3>
+<section id="recommended-actions-6" class="level3" data-number="33.21.5">
+<h3 data-number="33.21.5" class="anchored" data-anchor-id="recommended-actions-6"><span class="header-section-number">33.21.5</span> Recommended Actions</h3>
 <p><strong>Immediate (Critical)</strong>: None</p>
 <p><strong>Short-term (High Priority)</strong>: 1. <strong>ACT-001</strong>: Implement module boundaries and interfaces - Type: Fix - Priority: High - Effort: Very High (8-12 weeks) - Expected Impact: Modularity score +0.20 - Steps: 1. Analyze component responsibilities 2. Define clear module boundaries 3. Implement interface contracts 4. Refactor to reduce coupling</p>
 <ol start="2" type="1">
@@ -4513,14 +4662,14 @@ Database</code></pre>
 </ul></li>
 </ol>
 </section>
-<section id="improvement-roadmap-6" class="level3" data-number="40.2.6">
-<h3 data-number="40.2.6" class="anchored" data-anchor-id="improvement-roadmap-6"><span class="header-section-number">40.2.6</span> Improvement Roadmap</h3>
+<section id="improvement-roadmap-6" class="level3" data-number="33.21.6">
+<h3 data-number="33.21.6" class="anchored" data-anchor-id="improvement-roadmap-6"><span class="header-section-number">33.21.6</span> Improvement Roadmap</h3>
 <p><strong>Phase 1 (13-18 weeks)</strong>: Address modularity and resilience - Complete ACT-001 and ACT-002 - Expected AQL improvement: AQL-2 → AQL-2 (within AQL-2 range) - Overall score improvement: 0.73 → 0.83</p>
 <p><strong>Phase 2 (8-10 weeks)</strong>: Improve observability and security - Complete ACT-003 and ACT-004 - Expected overall score improvement: 0.83 → 0.88 - Expected AQL improvement: AQL-2 → AQL-3</p>
 <p><strong>Total Estimated Effort</strong>: 21-28 weeks <strong>Expected Final Score</strong>: 0.88 <strong>Expected Final AQL</strong>: AQL-3</p>
 </section>
-<section id="summary-6" class="level3" data-number="40.2.7">
-<h3 data-number="40.2.7" class="anchored" data-anchor-id="summary-6"><span class="header-section-number">40.2.7</span> Summary</h3>
+<section id="summary-6" class="level3" data-number="33.21.7">
+<h3 data-number="33.21.7" class="anchored" data-anchor-id="summary-6"><span class="header-section-number">33.21.7</span> Summary</h3>
 <p>The monolithic web platform represents a traditional single-service architecture suitable for simple applications. While implementable, the architecture suffers from poor modularity, tight coupling, and limited resilience, which will hamper maintenance, evolution, and scalability.</p>
 <p><strong>Key Strengths</strong>: - Complete kernel structure - Simple deployment model - Good consistency and alignment - Adequate for simple applications</p>
 <p><strong>Primary Weaknesses</strong>: - Poor modularity and tight coupling - Limited resilience - Limited scalability - Security concerns</p>
@@ -4529,11 +4678,11 @@ Database</code></pre>
 <hr>
 </section>
 </section>
+<section id="g.8-example-8-microservices-platform-evolved-architecture" class="level2" data-number="33.22">
+<h2 data-number="33.22" class="anchored" data-anchor-id="g.8-example-8-microservices-platform-evolved-architecture"><span class="header-section-number">33.22</span> G.8 Example 8 — Microservices Platform (Evolved Architecture)</h2>
 </section>
-<section id="g.8-example-8-microservices-platform-evolved-architecture" class="level1" data-number="41">
-<h1 data-number="41"><span class="header-section-number">41</span> G.8 Example 8 — Microservices Platform (Evolved Architecture)</h1>
-<section id="architecture-overview-7" class="level2" data-number="41.1">
-<h2 data-number="41.1" class="anchored" data-anchor-id="architecture-overview-7"><span class="header-section-number">41.1</span> Architecture Overview</h2>
+<section id="architecture-overview-7" class="level2" data-number="33.23">
+<h2 data-number="33.23" class="anchored" data-anchor-id="architecture-overview-7"><span class="header-section-number">33.23</span> Architecture Overview</h2>
 <p><strong>System Type</strong>: Microservices Architecture <strong>Domain</strong>: E-commerce <strong>Scale</strong>: Large, distributed services <strong>Complexity</strong>: High</p>
 <p><strong>System Purpose</strong>: Scalable e-commerce platform with microservices architecture</p>
 <p><strong>Architecture Summary</strong>:</p>
@@ -4550,10 +4699,10 @@ Service Mesh
 [Databases] [Message Queues] [Caches]</code></pre>
 <p><strong>Key Characteristics</strong>: - Distributed microservices architecture - Service mesh for communication - Event-driven coordination - Independent deployments - Comprehensive monitoring</p>
 </section>
-<section id="detailed-evaluation-results-7" class="level2" data-number="41.2">
-<h2 data-number="41.2" class="anchored" data-anchor-id="detailed-evaluation-results-7"><span class="header-section-number">41.2</span> Detailed Evaluation Results</h2>
-<section id="metric-breakdown-7" class="level3" data-number="41.2.1">
-<h3 data-number="41.2.1" class="anchored" data-anchor-id="metric-breakdown-7"><span class="header-section-number">41.2.1</span> Metric Breakdown</h3>
+<section id="detailed-evaluation-results-7" class="level2" data-number="33.24">
+<h2 data-number="33.24" class="anchored" data-anchor-id="detailed-evaluation-results-7"><span class="header-section-number">33.24</span> Detailed Evaluation Results</h2>
+<section id="metric-breakdown-7" class="level3" data-number="33.24.1">
+<h3 data-number="33.24.1" class="anchored" data-anchor-id="metric-breakdown-7"><span class="header-section-number">33.24.1</span> Metric Breakdown</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 17%">
@@ -4914,8 +5063,8 @@ Service Mesh
 </table>
 <p><strong>Overall Architecture Score</strong>: 0.90</p>
 </section>
-<section id="gate-validation-7" class="level3" data-number="41.2.2">
-<h3 data-number="41.2.2" class="anchored" data-anchor-id="gate-validation-7"><span class="header-section-number">41.2.2</span> Gate Validation</h3>
+<section id="gate-validation-7" class="level3" data-number="33.24.2">
+<h3 data-number="33.24.2" class="anchored" data-anchor-id="gate-validation-7"><span class="header-section-number">33.24.2</span> Gate Validation</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -4989,13 +5138,13 @@ Service Mesh
 </tbody>
 </table>
 </section>
-<section id="aql-classification-7" class="level3" data-number="41.2.3">
-<h3 data-number="41.2.3" class="anchored" data-anchor-id="aql-classification-7"><span class="header-section-number">41.2.3</span> AQL Classification</h3>
+<section id="aql-classification-7" class="level3" data-number="33.24.3">
+<h3 data-number="33.24.3" class="anchored" data-anchor-id="aql-classification-7"><span class="header-section-number">33.24.3</span> AQL Classification</h3>
 <p><strong>AQL-3: Composable Architecture</strong></p>
 <p><strong>Rationale</strong>: - All AQL-2 criteria satisfied - Explicit interface versioning and compatibility (AQL-3 criteria satisfied) - Distributed architecture enables composition (AQL-3 criteria satisfied) - Some human interpretation still required (AQL-4 criteria not fully satisfied)</p>
 </section>
-<section id="comparison-with-example-7" class="level3" data-number="41.2.4">
-<h3 data-number="41.2.4" class="anchored" data-anchor-id="comparison-with-example-7"><span class="header-section-number">41.2.4</span> Comparison with Example 7</h3>
+<section id="comparison-with-example-7" class="level3" data-number="33.24.4">
+<h3 data-number="33.24.4" class="anchored" data-anchor-id="comparison-with-example-7"><span class="header-section-number">33.24.4</span> Comparison with Example 7</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 15%">
@@ -5064,15 +5213,15 @@ Service Mesh
 </table>
 <p><strong>Key Differences</strong>: 1. <strong>Distributed Architecture</strong>: Multiple services replace single monolith 2. <strong>Service Mesh</strong>: Provides communication, security, and observability 3. <strong>Independent Deployments</strong>: Each service can be deployed independently 4. <strong>Event-Driven Coordination</strong>: Event bus enables loose coupling 5. <strong>Improved Resilience</strong>: Service failures isolated to individual services</p>
 </section>
-<section id="findings-7" class="level3" data-number="41.2.5">
-<h3 data-number="41.2.5" class="anchored" data-anchor-id="findings-7"><span class="header-section-number">41.2.5</span> Findings</h3>
+<section id="findings-7" class="level3" data-number="33.24.5">
+<h3 data-number="33.24.5" class="anchored" data-anchor-id="findings-7"><span class="header-section-number">33.24.5</span> Findings</h3>
 <p><strong>Critical Issues</strong>: None</p>
 <p><strong>High Priority Issues</strong>: 1. <strong>Distributed Complexity</strong>: Managing distributed system complexity - Impact: Operational complexity increases - Evidence: Orchestration Complexity = 0.90</p>
 <p><strong>Medium Priority Issues</strong>: 1. <strong>Service Coordination</strong>: Coordinating multiple services adds complexity - Impact: Potential for coordination failures - Evidence: Control Unity = 0.85</p>
 <p><strong>Low Priority Issues</strong>: 1. <strong>Data Consistency</strong>: Eventual consistency requires careful handling - Impact: Potential data consistency issues - Evidence: Constraint-Design Alignment = 0.85</p>
 </section>
-<section id="recommended-actions-7" class="level3" data-number="41.2.6">
-<h3 data-number="41.2.6" class="anchored" data-anchor-id="recommended-actions-7"><span class="header-section-number">41.2.6</span> Recommended Actions</h3>
+<section id="recommended-actions-7" class="level3" data-number="33.24.6">
+<h3 data-number="33.24.6" class="anchored" data-anchor-id="recommended-actions-7"><span class="header-section-number">33.24.6</span> Recommended Actions</h3>
 <p><strong>Immediate (Critical)</strong>: None</p>
 <p><strong>Short-term (High Priority)</strong>: 1. <strong>ACT-001</strong>: Implement comprehensive service orchestration - Type: Fix - Priority: High - Effort: High (6-8 weeks) - Expected Impact: Workflow score +0.08 - Steps: 1. Design orchestration patterns 2. Implement service mesh features 3. Add orchestration monitoring</p>
 <ol start="2" type="1">
@@ -5092,14 +5241,14 @@ Service Mesh
 </ol>
 <p><strong>Medium-term (Medium Priority)</strong>: 1. <strong>ACT-003</strong>: Implement data consistency patterns - Type: Fix - Priority: Medium - Effort: High (7-9 weeks) - Expected Impact: Consistency score +0.08 - Steps: 1. Design consistency patterns 2. Implement compensation mechanisms 3. Add consistency monitoring</p>
 </section>
-<section id="improvement-roadmap-7" class="level3" data-number="41.2.7">
-<h3 data-number="41.2.7" class="anchored" data-anchor-id="improvement-roadmap-7"><span class="header-section-number">41.2.7</span> Improvement Roadmap</h3>
+<section id="improvement-roadmap-7" class="level3" data-number="33.24.7">
+<h3 data-number="33.24.7" class="anchored" data-anchor-id="improvement-roadmap-7"><span class="header-section-number">33.24.7</span> Improvement Roadmap</h3>
 <p><strong>Phase 1 (10-13 weeks)</strong>: Address orchestration and observability - Complete ACT-001 and ACT-002 - Expected AQL improvement: AQL-3 → AQL-3 (within AQL-3 range, approaching AQL-4) - Overall score improvement: 0.90 → 0.94</p>
 <p><strong>Phase 2 (7-9 weeks)</strong>: Improve data consistency - Complete ACT-003 - Expected overall score improvement: 0.94 → 0.96</p>
 <p><strong>Total Estimated Effort</strong>: 17-22 weeks <strong>Expected Final Score</strong>: 0.96 <strong>Expected Final AQL</strong>: AQL-3 (approaching AQL-4)</p>
 </section>
-<section id="summary-7" class="level3" data-number="41.2.8">
-<h3 data-number="41.2.8" class="anchored" data-anchor-id="summary-7"><span class="header-section-number">41.2.8</span> Summary</h3>
+<section id="summary-7" class="level3" data-number="33.24.8">
+<h3 data-number="33.24.8" class="anchored" data-anchor-id="summary-7"><span class="header-section-number">33.24.8</span> Summary</h3>
 <p>The microservices platform represents a significant architectural evolution from the monolithic platform. The distributed architecture provides superior modularity, resilience, scalability, and security while maintaining composability and clear boundaries.</p>
 <p><strong>Key Strengths</strong>: - Excellent kernel and consistency - Superior modularity and loose coupling - Strong resilience and observability - Independent deployments - Strong security posture</p>
 <p><strong>Primary Weaknesses</strong>: - Distributed system complexity - Service coordination challenges - Data consistency considerations</p>
@@ -5108,11 +5257,11 @@ Service Mesh
 <hr>
 </section>
 </section>
+<section id="g.9-example-9-multi-tenant-platform" class="level2" data-number="33.25">
+<h2 data-number="33.25" class="anchored" data-anchor-id="g.9-example-9-multi-tenant-platform"><span class="header-section-number">33.25</span> G.9 Example 9 — Multi-Tenant Platform</h2>
 </section>
-<section id="g.9-example-9-multi-tenant-platform" class="level1" data-number="42">
-<h1 data-number="42"><span class="header-section-number">42</span> G.9 Example 9 — Multi-Tenant Platform</h1>
-<section id="architecture-overview-8" class="level2" data-number="42.1">
-<h2 data-number="42.1" class="anchored" data-anchor-id="architecture-overview-8"><span class="header-section-number">42.1</span> Architecture Overview</h2>
+<section id="architecture-overview-8" class="level2" data-number="33.26">
+<h2 data-number="33.26" class="anchored" data-anchor-id="architecture-overview-8"><span class="header-section-number">33.26</span> Architecture Overview</h2>
 <p><strong>System Type</strong>: SaaS Platform <strong>Domain</strong>: Multi-Tenant Applications <strong>Scale</strong>: Large, multi-tenant <strong>Complexity</strong>: High</p>
 <p><strong>System Purpose</strong>: Multi-tenant SaaS platform with strong isolation and security</p>
 <p><strong>Architecture Summary</strong>:</p>
@@ -5129,10 +5278,10 @@ Authentication &amp; Authorization
 [Resource Quotas &amp; Limits]</code></pre>
 <p><strong>Key Characteristics</strong>: - Multi-tenant architecture - Strong tenant isolation - Resource quotas and limits - Comprehensive security - Per-tenant customization</p>
 </section>
-<section id="detailed-evaluation-results-8" class="level2" data-number="42.2">
-<h2 data-number="42.2" class="anchored" data-anchor-id="detailed-evaluation-results-8"><span class="header-section-number">42.2</span> Detailed Evaluation Results</h2>
-<section id="metric-breakdown-8" class="level3" data-number="42.2.1">
-<h3 data-number="42.2.1" class="anchored" data-anchor-id="metric-breakdown-8"><span class="header-section-number">42.2.1</span> Metric Breakdown</h3>
+<section id="detailed-evaluation-results-8" class="level2" data-number="33.27">
+<h2 data-number="33.27" class="anchored" data-anchor-id="detailed-evaluation-results-8"><span class="header-section-number">33.27</span> Detailed Evaluation Results</h2>
+<section id="metric-breakdown-8" class="level3" data-number="33.27.1">
+<h3 data-number="33.27.1" class="anchored" data-anchor-id="metric-breakdown-8"><span class="header-section-number">33.27.1</span> Metric Breakdown</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 17%">
@@ -5493,8 +5642,8 @@ Authentication &amp; Authorization
 </table>
 <p><strong>Overall Architecture Score</strong>: 0.91</p>
 </section>
-<section id="gate-validation-8" class="level3" data-number="42.2.2">
-<h3 data-number="42.2.2" class="anchored" data-anchor-id="gate-validation-8"><span class="header-section-number">42.2.2</span> Gate Validation</h3>
+<section id="gate-validation-8" class="level3" data-number="33.27.2">
+<h3 data-number="33.27.2" class="anchored" data-anchor-id="gate-validation-8"><span class="header-section-number">33.27.2</span> Gate Validation</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 18%">
@@ -5574,20 +5723,20 @@ Authentication &amp; Authorization
 </tbody>
 </table>
 </section>
-<section id="aql-classification-8" class="level3" data-number="42.2.3">
-<h3 data-number="42.2.3" class="anchored" data-anchor-id="aql-classification-8"><span class="header-section-number">42.2.3</span> AQL Classification</h3>
+<section id="aql-classification-8" class="level3" data-number="33.27.3">
+<h3 data-number="33.27.3" class="anchored" data-anchor-id="aql-classification-8"><span class="header-section-number">33.27.3</span> AQL Classification</h3>
 <p><strong>AQL-4: Generatable Architecture</strong></p>
 <p><strong>Rationale</strong>: - All AQL-3 criteria satisfied - Evidence ratio exceeds 0.95 (AQL-4 criteria satisfied) - Deterministic blueprint structures (AQL-4 criteria satisfied) - Machine-verifiable constraints and SLOs (AQL-4 criteria satisfied) - Complete workflow determinism (AQL-4 criteria satisfied)</p>
 </section>
-<section id="findings-8" class="level3" data-number="42.2.4">
-<h3 data-number="42.2.4" class="anchored" data-anchor-id="findings-8"><span class="header-section-number">42.2.4</span> Findings</h3>
+<section id="findings-8" class="level3" data-number="33.27.4">
+<h3 data-number="33.27.4" class="anchored" data-anchor-id="findings-8"><span class="header-section-number">33.27.4</span> Findings</h3>
 <p><strong>Critical Issues</strong>: None</p>
 <p><strong>High Priority Issues</strong>: 1. <strong>Operational Complexity</strong>: Multi-tenant management adds complexity - Impact: Operational overhead increases - Evidence: Orchestration Complexity = 0.85</p>
 <p><strong>Medium Priority Issues</strong>: 1. <strong>Resource Quota Management</strong>: Managing quotas across tenants - Impact: Potential resource contention - Evidence: Minor constraint-design alignment</p>
 <p><strong>Low Priority Issues</strong>: 1. <strong>Tenant Customization</strong>: Customization complexity increases - Impact: Maintenance complexity - Evidence: Minor workflow complexity</p>
 </section>
-<section id="recommended-actions-8" class="level3" data-number="42.2.5">
-<h3 data-number="42.2.5" class="anchored" data-anchor-id="recommended-actions-8"><span class="header-section-number">42.2.5</span> Recommended Actions</h3>
+<section id="recommended-actions-8" class="level3" data-number="33.27.5">
+<h3 data-number="33.27.5" class="anchored" data-anchor-id="recommended-actions-8"><span class="header-section-number">33.27.5</span> Recommended Actions</h3>
 <p><strong>Immediate (Critical)</strong>: None</p>
 <p><strong>Short-term (High Priority)</strong>: 1. <strong>ACT-001</strong>: Implement automated resource quota management - Type: Optimize - Priority: High - Effort: Medium (4-5 weeks) - Expected Impact: Workflow score +0.08 - Steps: 1. Design quota management system 2. Implement monitoring and enforcement 3. Add alerts and automation</p>
 <ol start="2" type="1">
@@ -5607,14 +5756,14 @@ Authentication &amp; Authorization
 </ol>
 <p><strong>Medium-term (Medium Priority)</strong>: 1. <strong>ACT-003</strong>: Implement tenant-specific customization framework - Type: Optimize - Priority: Medium - Effort: High (6-8 weeks) - Expected Impact: Flexibility improvement - Steps: 1. Design customization framework 2. Implement extension points 3. Add documentation and examples</p>
 </section>
-<section id="improvement-roadmap-8" class="level3" data-number="42.2.6">
-<h3 data-number="42.2.6" class="anchored" data-anchor-id="improvement-roadmap-8"><span class="header-section-number">42.2.6</span> Improvement Roadmap</h3>
+<section id="improvement-roadmap-8" class="level3" data-number="33.27.6">
+<h3 data-number="33.27.6" class="anchored" data-anchor-id="improvement-roadmap-8"><span class="header-section-number">33.27.6</span> Improvement Roadmap</h3>
 <p><strong>Phase 1 (8-10 weeks)</strong>: Address quota management and onboarding - Complete ACT-001 and ACT-002 - Expected AQL improvement: AQL-4 → AQL-4 (within AQL-4 range) - Overall score improvement: 0.91 → 0.94</p>
 <p><strong>Phase 2 (6-8 weeks)</strong>: Improve customization framework - Complete ACT-003 - Expected overall score improvement: 0.94 → 0.95</p>
 <p><strong>Total Estimated Effort</strong>: 14-18 weeks <strong>Expected Final Score</strong>: 0.95 <strong>Expected Final AQL</strong>: AQL-4</p>
 </section>
-<section id="summary-8" class="level3" data-number="42.2.7">
-<h3 data-number="42.2.7" class="anchored" data-anchor-id="summary-8"><span class="header-section-number">42.2.7</span> Summary</h3>
+<section id="summary-8" class="level3" data-number="33.27.7">
+<h3 data-number="33.27.7" class="anchored" data-anchor-id="summary-8"><span class="header-section-number">33.27.7</span> Summary</h3>
 <p>The multi-tenant platform represents a production-ready architecture achieving AQL-4, the highest quality level. The architecture demonstrates strong tenant isolation, comprehensive security, and excellent operational readiness suitable for automated generation and large-scale deployment.</p>
 <p><strong>Key Strengths</strong>: - Excellent kernel and consistency - Strong modularity and clear boundaries - Superior security and trust boundaries - Comprehensive resilience and observability - Multi-tenant isolation and quotas</p>
 <p><strong>Primary Weaknesses</strong>: - Operational complexity - Resource quota management</p>
@@ -5622,11 +5771,11 @@ Authentication &amp; Authorization
 <hr>
 </section>
 </section>
+<section id="g.10-example-10-ai-agent-platform" class="level2" data-number="33.28">
+<h2 data-number="33.28" class="anchored" data-anchor-id="g.10-example-10-ai-agent-platform"><span class="header-section-number">33.28</span> G.10 Example 10 — AI Agent Platform</h2>
 </section>
-<section id="g.10-example-10-ai-agent-platform" class="level1" data-number="43">
-<h1 data-number="43"><span class="header-section-number">43</span> G.10 Example 10 — AI Agent Platform</h1>
-<section id="architecture-overview-9" class="level2" data-number="43.1">
-<h2 data-number="43.1" class="anchored" data-anchor-id="architecture-overview-9"><span class="header-section-number">43.1</span> Architecture Overview</h2>
+<section id="architecture-overview-9" class="level2" data-number="33.29">
+<h2 data-number="33.29" class="anchored" data-anchor-id="architecture-overview-9"><span class="header-section-number">33.29</span> Architecture Overview</h2>
 <p><strong>System Type</strong>: Large-Scale AI Agent Platform <strong>Domain</strong>: Artificial Intelligence / Autonomous Systems <strong>Scale</strong>: Very Large, distributed agents <strong>Complexity</strong>: Very High</p>
 <p><strong>System Purpose</strong>: AI-powered autonomous system with large-scale agent orchestration</p>
 <p><strong>Architecture Summary</strong>:</p>
@@ -5649,10 +5798,10 @@ Result Synthesis
 Response Generation</code></pre>
 <p><strong>Key Characteristics</strong>: - Large-scale multi-agent architecture - Specialized agent types - Knowledge graph integration - Comprehensive tool ecosystem - Advanced coordination and synthesis</p>
 </section>
-<section id="detailed-evaluation-results-9" class="level2" data-number="43.2">
-<h2 data-number="43.2" class="anchored" data-anchor-id="detailed-evaluation-results-9"><span class="header-section-number">43.2</span> Detailed Evaluation Results</h2>
-<section id="metric-breakdown-9" class="level3" data-number="43.2.1">
-<h3 data-number="43.2.1" class="anchored" data-anchor-id="metric-breakdown-9"><span class="header-section-number">43.2.1</span> Metric Breakdown</h3>
+<section id="detailed-evaluation-results-9" class="level2" data-number="33.30">
+<h2 data-number="33.30" class="anchored" data-anchor-id="detailed-evaluation-results-9"><span class="header-section-number">33.30</span> Detailed Evaluation Results</h2>
+<section id="metric-breakdown-9" class="level3" data-number="33.30.1">
+<h3 data-number="33.30.1" class="anchored" data-anchor-id="metric-breakdown-9"><span class="header-section-number">33.30.1</span> Metric Breakdown</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 17%">
@@ -6013,8 +6162,8 @@ Response Generation</code></pre>
 </table>
 <p><strong>Overall Architecture Score</strong>: 0.93</p>
 </section>
-<section id="gate-validation-9" class="level3" data-number="43.2.2">
-<h3 data-number="43.2.2" class="anchored" data-anchor-id="gate-validation-9"><span class="header-section-number">43.2.2</span> Gate Validation</h3>
+<section id="gate-validation-9" class="level3" data-number="33.30.2">
+<h3 data-number="33.30.2" class="anchored" data-anchor-id="gate-validation-9"><span class="header-section-number">33.30.2</span> Gate Validation</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 18%">
@@ -6094,20 +6243,20 @@ Response Generation</code></pre>
 </tbody>
 </table>
 </section>
-<section id="aql-classification-9" class="level3" data-number="43.2.3">
-<h3 data-number="43.2.3" class="anchored" data-anchor-id="aql-classification-9"><span class="header-section-number">43.2.3</span> AQL Classification</h3>
+<section id="aql-classification-9" class="level3" data-number="33.30.3">
+<h3 data-number="33.30.3" class="anchored" data-anchor-id="aql-classification-9"><span class="header-section-number">33.30.3</span> AQL Classification</h3>
 <p><strong>AQL-4: Generatable Architecture</strong></p>
 <p><strong>Rationale</strong>: - All AQL-3 criteria satisfied - Evidence ratio exceeds 0.95 (AQL-4 criteria satisfied) - Deterministic blueprint structures (AQL-4 criteria satisfied) - Machine-verifiable constraints and SLOs (AQL-4 criteria satisfied) - Complete workflow determinism (AQL-4 criteria satisfied)</p>
 </section>
-<section id="findings-9" class="level3" data-number="43.2.4">
-<h3 data-number="43.2.4" class="anchored" data-anchor-id="findings-9"><span class="header-section-number">43.2.4</span> Findings</h3>
+<section id="findings-9" class="level3" data-number="33.30.4">
+<h3 data-number="33.30.4" class="anchored" data-anchor-id="findings-9"><span class="header-section-number">33.30.4</span> Findings</h3>
 <p><strong>Critical Issues</strong>: None</p>
 <p><strong>High Priority Issues</strong>: None</p>
 <p><strong>Medium Priority Issues</strong>: 1. <strong>Knowledge Graph Scalability</strong>: Managing large knowledge graphs - Impact: Performance considerations - Evidence: Minor workflow complexity</p>
 <p><strong>Low Priority Issues</strong>: 1. <strong>Agent Specialization Complexity</strong>: Managing specialized agent types - Impact: Complexity in agent coordination - Evidence: Minor orchestration complexity</p>
 </section>
-<section id="recommended-actions-9" class="level3" data-number="43.2.5">
-<h3 data-number="43.2.5" class="anchored" data-anchor-id="recommended-actions-9"><span class="header-section-number">43.2.5</span> Recommended Actions</h3>
+<section id="recommended-actions-9" class="level3" data-number="33.30.5">
+<h3 data-number="33.30.5" class="anchored" data-anchor-id="recommended-actions-9"><span class="header-section-number">33.30.5</span> Recommended Actions</h3>
 <p><strong>Immediate (Critical)</strong>: None</p>
 <p><strong>Short-term (High Priority)</strong>: None required</p>
 <p><strong>Medium-term (Medium Priority)</strong>: 1. <strong>ACT-001</strong>: Optimize knowledge graph performance - Type: Optimize - Priority: Medium - Effort: High (8-10 weeks) - Expected Impact: Workflow score +0.03 - Steps: 1. Analyze knowledge graph performance 2. Implement optimization strategies 3. Add performance monitoring</p>
@@ -6127,13 +6276,13 @@ Response Generation</code></pre>
 </ul></li>
 </ol>
 </section>
-<section id="improvement-roadmap-9" class="level3" data-number="43.2.6">
-<h3 data-number="43.2.6" class="anchored" data-anchor-id="improvement-roadmap-9"><span class="header-section-number">43.2.6</span> Improvement Roadmap</h3>
+<section id="improvement-roadmap-9" class="level3" data-number="33.30.6">
+<h3 data-number="33.30.6" class="anchored" data-anchor-id="improvement-roadmap-9"><span class="header-section-number">33.30.6</span> Improvement Roadmap</h3>
 <p><strong>Phase 1 (13-16 weeks)</strong>: Optimize knowledge graph and specialization - Complete ACT-001 and ACT-002 - Expected AQL improvement: AQL-4 → AQL-4 (within AQL-4 range) - Overall score improvement: 0.93 → 0.96</p>
 <p><strong>Total Estimated Effort</strong>: 13-16 weeks <strong>Expected Final Score</strong>: 0.96 <strong>Expected Final AQL</strong>: AQL-4</p>
 </section>
-<section id="summary-9" class="level3" data-number="43.2.7">
-<h3 data-number="43.2.7" class="anchored" data-anchor-id="summary-9"><span class="header-section-number">43.2.7</span> Summary</h3>
+<section id="summary-9" class="level3" data-number="33.30.7">
+<h3 data-number="33.30.7" class="anchored" data-anchor-id="summary-9"><span class="header-section-number">33.30.7</span> Summary</h3>
 <p>The AI agent platform represents the pinnacle of architectural maturity, achieving AQL-4 with comprehensive quality across all dimensions. The architecture demonstrates excellent kernel completeness, strong modularity, superior workflow determinism, and comprehensive resilience, making it suitable for large-scale autonomous system deployment and potential automated generation.</p>
 <p><strong>Key Strengths</strong>: - Excellent kernel and consistency - Superior modularity and loose coupling - Exceptional workflow determinism and control - Strong resilience and observability - High security posture - Comprehensive specification quality</p>
 <p><strong>Primary Weaknesses</strong>: - Knowledge graph scalability considerations - Agent specialization complexity</p>
@@ -6141,14 +6290,14 @@ Response Generation</code></pre>
 <hr>
 </section>
 </section>
+<section id="g.11-cross-case-comparison-analysis" class="level2" data-number="33.31">
+<h2 data-number="33.31" class="anchored" data-anchor-id="g.11-cross-case-comparison-analysis"><span class="header-section-number">33.31</span> G.11 Cross-Case Comparison Analysis</h2>
 </section>
-<section id="g.11-cross-case-comparison-analysis" class="level1" data-number="44">
-<h1 data-number="44"><span class="header-section-number">44</span> G.11 Cross-Case Comparison Analysis</h1>
-<section id="architectural-evolution-patterns" class="level2" data-number="44.1">
-<h2 data-number="44.1" class="anchored" data-anchor-id="architectural-evolution-patterns"><span class="header-section-number">44.1</span> Architectural Evolution Patterns</h2>
+<section id="architectural-evolution-patterns" class="level2" data-number="33.32">
+<h2 data-number="33.32" class="anchored" data-anchor-id="architectural-evolution-patterns"><span class="header-section-number">33.32</span> Architectural Evolution Patterns</h2>
 <p>Comparing the ten example architectures reveals clear evolution patterns:</p>
-<section id="cli-evolution" class="level3" data-number="44.1.1">
-<h3 data-number="44.1.1" class="anchored" data-anchor-id="cli-evolution"><span class="header-section-number">44.1.1</span> CLI Evolution</h3>
+<section id="cli-evolution" class="level3" data-number="33.32.1">
+<h3 data-number="33.32.1" class="anchored" data-anchor-id="cli-evolution"><span class="header-section-number">33.32.1</span> CLI Evolution</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -6175,8 +6324,8 @@ Response Generation</code></pre>
 </table>
 <p><strong>Key Evolution Factors</strong>: - Plugin architecture adds modularity - Interface versioning enables composition - Enhanced resilience improves operational quality</p>
 </section>
-<section id="data-pipeline-evolution" class="level3" data-number="44.1.2">
-<h3 data-number="44.1.2" class="anchored" data-anchor-id="data-pipeline-evolution"><span class="header-section-number">44.1.2</span> Data Pipeline Evolution</h3>
+<section id="data-pipeline-evolution" class="level3" data-number="33.32.2">
+<h3 data-number="33.32.2" class="anchored" data-anchor-id="data-pipeline-evolution"><span class="header-section-number">33.32.2</span> Data Pipeline Evolution</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -6203,8 +6352,8 @@ Response Generation</code></pre>
 </table>
 <p><strong>Key Evolution Factors</strong>: - Event-driven model improves resilience - Asynchronous processing enables scalability - Better observability enhances operational quality</p>
 </section>
-<section id="agent-system-evolution" class="level3" data-number="44.1.3">
-<h3 data-number="44.1.3" class="anchored" data-anchor-id="agent-system-evolution"><span class="header-section-number">44.1.3</span> Agent System Evolution</h3>
+<section id="agent-system-evolution" class="level3" data-number="33.32.3">
+<h3 data-number="33.32.3" class="anchored" data-anchor-id="agent-system-evolution"><span class="header-section-number">33.32.3</span> Agent System Evolution</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -6231,8 +6380,8 @@ Response Generation</code></pre>
 </table>
 <p><strong>Key Evolution Factors</strong>: - Distributed architecture adds scalability - Task decomposition improves complexity handling - Event coordination enhances resilience</p>
 </section>
-<section id="web-platform-evolution" class="level3" data-number="44.1.4">
-<h3 data-number="44.1.4" class="anchored" data-anchor-id="web-platform-evolution"><span class="header-section-number">44.1.4</span> Web Platform Evolution</h3>
+<section id="web-platform-evolution" class="level3" data-number="33.32.4">
+<h3 data-number="33.32.4" class="anchored" data-anchor-id="web-platform-evolution"><span class="header-section-number">33.32.4</span> Web Platform Evolution</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -6259,8 +6408,8 @@ Response Generation</code></pre>
 </table>
 <p><strong>Key Evolution Factors</strong>: - Distributed services improve modularity - Service mesh enhances resilience and observability - Independent deployments increase flexibility</p>
 </section>
-<section id="production-ready-architectures" class="level3" data-number="44.1.5">
-<h3 data-number="44.1.5" class="anchored" data-anchor-id="production-ready-architectures"><span class="header-section-number">44.1.5</span> Production-Ready Architectures</h3>
+<section id="production-ready-architectures" class="level3" data-number="33.32.5">
+<h3 data-number="33.32.5" class="anchored" data-anchor-id="production-ready-architectures"><span class="header-section-number">33.32.5</span> Production-Ready Architectures</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 22%">
@@ -6294,8 +6443,8 @@ Response Generation</code></pre>
 <p><strong>Key Success Factors</strong>: - Complete evidence support (≥0.95) - Deterministic blueprint structures - Machine-verifiable constraints - Comprehensive resilience mechanisms</p>
 </section>
 </section>
-<section id="architecture-quality-comparison" class="level2" data-number="44.2">
-<h2 data-number="44.2" class="anchored" data-anchor-id="architecture-quality-comparison"><span class="header-section-number">44.2</span> Architecture Quality Comparison</h2>
+<section id="architecture-quality-comparison" class="level2" data-number="33.33">
+<h2 data-number="33.33" class="anchored" data-anchor-id="architecture-quality-comparison"><span class="header-section-number">33.33</span> Architecture Quality Comparison</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 18%">
@@ -6411,19 +6560,19 @@ Response Generation</code></pre>
 </tbody>
 </table>
 </section>
-<section id="aql-level-characteristics" class="level2" data-number="44.3">
-<h2 data-number="44.3" class="anchored" data-anchor-id="aql-level-characteristics"><span class="header-section-number">44.3</span> AQL Level Characteristics</h2>
+<section id="aql-level-characteristics" class="level2" data-number="33.34">
+<h2 data-number="33.34" class="anchored" data-anchor-id="aql-level-characteristics"><span class="header-section-number">33.34</span> AQL Level Characteristics</h2>
 <p><strong>AQL-0</strong>: Not represented in examples (architectures too incomplete for evaluation)</p>
 <p><strong>AQL-2 Characteristics</strong> (Examples: CLI Tool, Batch Pipeline, Basic Agent, Monolithic Web): - Implementable but limited - Basic contracts and workflows - Minimal resilience and observability - Limited scalability</p>
 <p><strong>AQL-3 Characteristics</strong> (Examples: CLI Framework, Event Pipeline, Multi-Agent, Microservices Web): - Composable and scalable - Strong modularity and interfaces - Good resilience and observability - Event-driven or distributed architectures</p>
 <p><strong>AQL-4 Characteristics</strong> (Examples: Multi-Tenant SaaS, AI Agent Platform): - Generatable and fully deterministic - Complete evidence support - Machine-verifiable constraints - Production-ready for automated deployment</p>
 <hr>
 </section>
+<section id="g.12-key-insights-from-example-evaluations" class="level2" data-number="33.35">
+<h2 data-number="33.35" class="anchored" data-anchor-id="g.12-key-insights-from-example-evaluations"><span class="header-section-number">33.35</span> G.12 Key Insights from Example Evaluations</h2>
 </section>
-<section id="g.12-key-insights-from-example-evaluations" class="level1" data-number="45">
-<h1 data-number="45"><span class="header-section-number">45</span> G.12 Key Insights from Example Evaluations</h1>
-<section id="insight-1-architectural-evolution-follows-clear-patterns" class="level2" data-number="45.1">
-<h2 data-number="45.1" class="anchored" data-anchor-id="insight-1-architectural-evolution-follows-clear-patterns"><span class="header-section-number">45.1</span> Insight 1: Architectural Evolution Follows Clear Patterns</h2>
+<section id="insight-1-architectural-evolution-follows-clear-patterns" class="level2" data-number="33.36">
+<h2 data-number="33.36" class="anchored" data-anchor-id="insight-1-architectural-evolution-follows-clear-patterns"><span class="header-section-number">33.36</span> Insight 1: Architectural Evolution Follows Clear Patterns</h2>
 <p>The examples demonstrate that architectural evolution follows predictable patterns:</p>
 <ol type="1">
 <li><strong>Monolithic → Distributed</strong>: Systems evolve from centralized to distributed architectures</li>
@@ -6432,8 +6581,8 @@ Response Generation</code></pre>
 <li><strong>Manual → Automated</strong>: Operations evolve from manual to automated mechanisms</li>
 </ol>
 </section>
-<section id="insight-2-modularity-is-a-key-enabler" class="level2" data-number="45.2">
-<h2 data-number="45.2" class="anchored" data-anchor-id="insight-2-modularity-is-a-key-enabler"><span class="header-section-number">45.2</span> Insight 2: Modularity is a Key Enabler</h2>
+<section id="insight-2-modularity-is-a-key-enabler" class="level2" data-number="33.37">
+<h2 data-number="33.37" class="anchored" data-anchor-id="insight-2-modularity-is-a-key-enabler"><span class="header-section-number">33.37</span> Insight 2: Modularity is a Key Enabler</h2>
 <p>Architectures with high modularity scores consistently achieve higher AQL levels:</p>
 <ul>
 <li><strong>High Modularity (&gt;0.85)</strong>: Typically AQL-3 or AQL-4</li>
@@ -6441,8 +6590,8 @@ Response Generation</code></pre>
 <li><strong>Low Modularity (&lt;0.70)</strong>: Limited to AQL-1 or AQL-2</li>
 </ul>
 </section>
-<section id="insight-3-resilience-determines-production-readiness" class="level2" data-number="45.3">
-<h2 data-number="45.3" class="anchored" data-anchor-id="insight-3-resilience-determines-production-readiness"><span class="header-section-number">45.3</span> Insight 3: Resilience Determines Production Readiness</h2>
+<section id="insight-3-resilience-determines-production-readiness" class="level2" data-number="33.38">
+<h2 data-number="33.38" class="anchored" data-anchor-id="insight-3-resilience-determines-production-readiness"><span class="header-section-number">33.38</span> Insight 3: Resilience Determines Production Readiness</h2>
 <p>Resilience scores correlate strongly with production readiness:</p>
 <ul>
 <li><strong>High Resilience (&gt;0.80)</strong>: Suitable for production deployment</li>
@@ -6450,8 +6599,8 @@ Response Generation</code></pre>
 <li><strong>Low Resilience (&lt;0.65)</strong>: Not production-ready</li>
 </ul>
 </section>
-<section id="insight-4-evidence-support-enables-automation" class="level2" data-number="45.4">
-<h2 data-number="45.4" class="anchored" data-anchor-id="insight-4-evidence-support-enables-automation"><span class="header-section-number">45.4</span> Insight 4: Evidence Support Enables Automation</h2>
+<section id="insight-4-evidence-support-enables-automation" class="level2" data-number="33.39">
+<h2 data-number="33.39" class="anchored" data-anchor-id="insight-4-evidence-support-enables-automation"><span class="header-section-number">33.39</span> Insight 4: Evidence Support Enables Automation</h2>
 <p>AQL-4 architectures require evidence ratios ≥0.95:</p>
 <ul>
 <li>Evidence support ensures determinism</li>
@@ -6459,8 +6608,8 @@ Response Generation</code></pre>
 <li>Evidence support supports machine verification</li>
 </ul>
 </section>
-<section id="insight-5-security-becomes-critical-with-complexity" class="level2" data-number="45.5">
-<h2 data-number="45.5" class="anchored" data-anchor-id="insight-5-security-becomes-critical-with-complexity"><span class="header-section-number">45.5</span> Insight 5: Security Becomes Critical with Complexity</h2>
+<section id="insight-5-security-becomes-critical-with-complexity" class="level2" data-number="33.40">
+<h2 data-number="33.40" class="anchored" data-anchor-id="insight-5-security-becomes-critical-with-complexity"><span class="header-section-number">33.40</span> Insight 5: Security Becomes Critical with Complexity</h2>
 <p>Security scores become more important as architectures scale:</p>
 <ul>
 <li><strong>Simple Systems</strong>: Basic security sufficient</li>
@@ -6469,9 +6618,8 @@ Response Generation</code></pre>
 </ul>
 <hr>
 </section>
-</section>
-<section id="g.13-conclusion" class="level1" data-number="46">
-<h1 data-number="46"><span class="header-section-number">46</span> G.13 Conclusion</h1>
+<section id="g.13-conclusion" class="level2" data-number="33.41">
+<h2 data-number="33.41" class="anchored" data-anchor-id="g.13-conclusion"><span class="header-section-number">33.41</span> G.13 Conclusion</h2>
 <p>These ten comprehensive evaluation examples demonstrate the practical application of the Architecture Evaluation Framework across diverse architectural contexts.</p>
 <p><strong>Key Takeaways</strong>:</p>
 <ol type="1">
@@ -6506,6 +6654,19 @@ Response Generation</code></pre>
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
@@ -6906,13 +7067,13 @@ Response Generation</code></pre>
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./appendix-f.html" class="pagination-link" aria-label="Appendix F — Smell Catalog v0.1">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix F — Smell Catalog v0.1</span></span>
+      <a href="./appendix-f.html" class="pagination-link" aria-label="Smell Catalog v0.1">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Smell Catalog v0.1</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="./summary.html" class="pagination-link" aria-label="Summary">
-        <span class="nav-page-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Summary</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Summary</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -6921,4 +7082,5 @@ Response Generation</code></pre>
 
 
 
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

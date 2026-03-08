@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>17&nbsp; Chapter 11 — Requirements Quality Metrics – Architecture_Evaluation</title>
+<title>17&nbsp; Requirements Quality Metrics – Architecture Evaluation</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -39,10 +39,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-234501a227967ac462f24af7be37efa8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -70,11 +74,174 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -83,7 +250,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-11.html">Part III — Spec View Evaluation: Can It Be Verified?</a></li><li class="breadcrumb-item"><a href="./chapter-11.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 11 — Requirements Quality Metrics</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-11.html">Part III — Spec View Evaluation: Can It Be Verified?</a></li><li class="breadcrumb-item"><a href="./chapter-11.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Requirements Quality Metrics</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -100,7 +267,10 @@ ul.task-list li input[type="checkbox"] {
       <a href="./index.html" class="sidebar-logo-link">
       </a>
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">Architecture_Evaluation</a> 
+      <a href="./">Architecture Evaluation</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -123,33 +293,40 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
-      <span class="sidebar-item-text sidebar-link text-start">
- <span class="menu-text">front-matter</span></span>
-  </li>
-        <li class="sidebar-item">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">front-matter</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Preface.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Why Evaluation Is the Missing Science</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./ReaderContract.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Reader Contract</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Notation.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Notation</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./EvaluationasanEngineering_Artifact.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Evaluation as an Engineering Artifact</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
@@ -162,19 +339,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 1 — Evaluation Targets: Blueprint, Views, and Systems</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Evaluation Targets: Blueprint, Views, and Systems</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 2 — The Evaluation Stack</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Evaluation Stack</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-03.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 3 — Tradeoffs as First-Class Objects</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Tradeoffs as First-Class Objects</span></span></a>
   </div>
 </li>
       </ul>
@@ -191,43 +368,43 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-04.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 4 — Kernel Completeness &amp; Integrity Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Kernel Completeness &amp; Integrity Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-05.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 5 — Consistency Metrics (Cross-Slot Alignment)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Consistency Metrics (Cross-Slot Alignment)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-06.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 6 — Modularity &amp; Coupling Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Modularity &amp; Coupling Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-07.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 7 — Interface &amp; Contract Quality Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Interface &amp; Contract Quality Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-08.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 8 — Data Ownership &amp; Consistency Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Data Ownership &amp; Consistency Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-09.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 9 — Workflow &amp; Control-Plane Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Workflow &amp; Control-Plane Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-10.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 10 — Constraint &amp; SLO Fitness Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Constraint &amp; SLO Fitness Metrics</span></span></a>
   </div>
 </li>
       </ul>
@@ -244,13 +421,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-11.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 11 — Requirements Quality Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Requirements Quality Metrics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-12.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 12 — Acceptance &amp; Verification Design</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Acceptance &amp; Verification Design</span></span></a>
   </div>
 </li>
       </ul>
@@ -267,13 +444,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 13 — Failure Modes &amp; Resilience Scoring</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Failure Modes &amp; Resilience Scoring</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-14.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Chapter 14 — Security &amp; Trust Boundaries</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Security &amp; Trust Boundaries</span></span></a>
   </div>
 </li>
       </ul>
@@ -290,19 +467,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-15.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Chapter 15 — The Evaluation Workflow</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">The Evaluation Workflow</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-16.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Chapter 16 — Human-in-the-Loop Review &amp; Calibration</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Human-in-the-Loop Review &amp; Calibration</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-17.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Chapter 17 — Levels and Gates: AQL v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Levels and Gates: AQL v0.1</span></span></a>
   </div>
 </li>
       </ul>
@@ -319,13 +496,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-18.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Chapter 18 — Evaluation Case Studies</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Evaluation Case Studies</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-19.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Chapter 19 — Building an Evaluation Benchmark Set</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Building an Evaluation Benchmark Set</span></span></a>
   </div>
 </li>
       </ul>
@@ -342,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter-20.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Chapter 20 — Architecture Evaluation Spec v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Architecture Evaluation Spec v0.1</span></span></a>
   </div>
 </li>
       </ul>
@@ -359,57 +536,51 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-a.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Appendix A — Metrics Catalog v0.1 (YAML)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Metrics Catalog v0.1 (YAML)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-b.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Appendix B — Scoring &amp; Weighting Spec v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Scoring &amp; Weighting Spec v0.1</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-c.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Appendix C — Gate Rules v0.1 (Hard vs Soft Gates)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Gate Rules v0.1 (Hard vs Soft Gates)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-d.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix D — Evaluation Report Schema (Machine + Human)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Evaluation Report Schema (Machine + Human)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-e.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix E — AQL Score Sheet &amp; Evaluation Templates v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">AQL Score Sheet &amp; Evaluation Templates v0.1</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-f.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix F — Smell Catalog v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Smell Catalog v0.1</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appendix-g.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix G — Comprehensive Evaluation Reports v0.1</span></span></a>
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Comprehensive Evaluation Reports v0.1</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./intro.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="./summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -428,46 +599,37 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#testability" id="toc-testability" class="nav-link active" data-scroll-target="#testability"><span class="header-section-number">18</span> 11.1 Testability</a>
-  <ul class="collapse">
-  <li><a href="#acceptance-criteria" id="toc-acceptance-criteria" class="nav-link" data-scroll-target="#acceptance-criteria"><span class="header-section-number">18.1</span> Acceptance Criteria</a></li>
-  <li><a href="#verification-hooks" id="toc-verification-hooks" class="nav-link" data-scroll-target="#verification-hooks"><span class="header-section-number">18.2</span> Verification Hooks</a></li>
-  <li><a href="#testability-metric" id="toc-testability-metric" class="nav-link" data-scroll-target="#testability-metric"><span class="header-section-number">18.3</span> Testability Metric</a></li>
-  </ul></li>
-  <li><a href="#ambiguity-index" id="toc-ambiguity-index" class="nav-link" data-scroll-target="#ambiguity-index"><span class="header-section-number">19</span> 11.2 Ambiguity Index</a>
-  <ul class="collapse">
-  <li><a href="#common-ambiguity-indicators" id="toc-common-ambiguity-indicators" class="nav-link" data-scroll-target="#common-ambiguity-indicators"><span class="header-section-number">19.1</span> Common Ambiguity Indicators</a></li>
-  <li><a href="#ambiguity-metric" id="toc-ambiguity-metric" class="nav-link" data-scroll-target="#ambiguity-metric"><span class="header-section-number">19.2</span> Ambiguity Metric</a></li>
-  </ul></li>
-  <li><a href="#traceability" id="toc-traceability" class="nav-link" data-scroll-target="#traceability"><span class="header-section-number">20</span> 11.3 Traceability</a>
-  <ul class="collapse">
-  <li><a href="#traceability-chain" id="toc-traceability-chain" class="nav-link" data-scroll-target="#traceability-chain"><span class="header-section-number">20.1</span> Traceability Chain</a></li>
-  <li><a href="#traceability-metric" id="toc-traceability-metric" class="nav-link" data-scroll-target="#traceability-metric"><span class="header-section-number">20.2</span> Traceability Metric</a></li>
-  </ul></li>
-  <li><a href="#scope-hygiene" id="toc-scope-hygiene" class="nav-link" data-scroll-target="#scope-hygiene"><span class="header-section-number">21</span> 11.4 Scope Hygiene</a>
-  <ul class="collapse">
-  <li><a href="#in-scope-definition" id="toc-in-scope-definition" class="nav-link" data-scroll-target="#in-scope-definition"><span class="header-section-number">21.1</span> In-Scope Definition</a></li>
-  <li><a href="#out-of-scope-definition" id="toc-out-of-scope-definition" class="nav-link" data-scroll-target="#out-of-scope-definition"><span class="header-section-number">21.2</span> Out-of-Scope Definition</a></li>
-  <li><a href="#scope-hygiene-metric" id="toc-scope-hygiene-metric" class="nav-link" data-scroll-target="#scope-hygiene-metric"><span class="header-section-number">21.3</span> Scope Hygiene Metric</a></li>
-  </ul></li>
-  <li><a href="#requirement-smell-catalog" id="toc-requirement-smell-catalog" class="nav-link" data-scroll-target="#requirement-smell-catalog"><span class="header-section-number">22</span> 11.5 Requirement Smell Catalog</a>
-  <ul class="collapse">
-  <li><a href="#vague-performance-claims" id="toc-vague-performance-claims" class="nav-link" data-scroll-target="#vague-performance-claims"><span class="header-section-number">22.1</span> Vague Performance Claims</a></li>
-  <li><a href="#hidden-constraints" id="toc-hidden-constraints" class="nav-link" data-scroll-target="#hidden-constraints"><span class="header-section-number">22.2</span> Hidden Constraints</a></li>
-  <li><a href="#orphan-requirements" id="toc-orphan-requirements" class="nav-link" data-scroll-target="#orphan-requirements"><span class="header-section-number">22.3</span> Orphan Requirements</a></li>
-  <li><a href="#scope-leakage" id="toc-scope-leakage" class="nav-link" data-scroll-target="#scope-leakage"><span class="header-section-number">22.4</span> Scope Leakage</a></li>
-  <li><a href="#unverifiable-quality-goals" id="toc-unverifiable-quality-goals" class="nav-link" data-scroll-target="#unverifiable-quality-goals"><span class="header-section-number">22.5</span> Unverifiable Quality Goals</a></li>
-  </ul></li>
-  <li><a href="#requirements-as-the-foundation-of-architecture-evaluation" id="toc-requirements-as-the-foundation-of-architecture-evaluation" class="nav-link" data-scroll-target="#requirements-as-the-foundation-of-architecture-evaluation"><span class="header-section-number">23</span> Requirements as the Foundation of Architecture Evaluation</a></li>
+  <li><a href="#testability" id="toc-testability" class="nav-link active" data-scroll-target="#testability"><span class="header-section-number">17.1</span> Testability</a></li>
+  <li><a href="#acceptance-criteria" id="toc-acceptance-criteria" class="nav-link" data-scroll-target="#acceptance-criteria"><span class="header-section-number">17.2</span> Acceptance Criteria</a></li>
+  <li><a href="#verification-hooks" id="toc-verification-hooks" class="nav-link" data-scroll-target="#verification-hooks"><span class="header-section-number">17.3</span> Verification Hooks</a></li>
+  <li><a href="#testability-metric" id="toc-testability-metric" class="nav-link" data-scroll-target="#testability-metric"><span class="header-section-number">17.4</span> Testability Metric</a></li>
+  <li><a href="#ambiguity-index" id="toc-ambiguity-index" class="nav-link" data-scroll-target="#ambiguity-index"><span class="header-section-number">17.5</span> Ambiguity Index</a></li>
+  <li><a href="#common-ambiguity-indicators" id="toc-common-ambiguity-indicators" class="nav-link" data-scroll-target="#common-ambiguity-indicators"><span class="header-section-number">17.6</span> Common Ambiguity Indicators</a></li>
+  <li><a href="#ambiguity-metric" id="toc-ambiguity-metric" class="nav-link" data-scroll-target="#ambiguity-metric"><span class="header-section-number">17.7</span> Ambiguity Metric</a></li>
+  <li><a href="#traceability" id="toc-traceability" class="nav-link" data-scroll-target="#traceability"><span class="header-section-number">17.8</span> Traceability</a></li>
+  <li><a href="#traceability-chain" id="toc-traceability-chain" class="nav-link" data-scroll-target="#traceability-chain"><span class="header-section-number">17.9</span> Traceability Chain</a></li>
+  <li><a href="#traceability-metric" id="toc-traceability-metric" class="nav-link" data-scroll-target="#traceability-metric"><span class="header-section-number">17.10</span> Traceability Metric</a></li>
+  <li><a href="#scope-hygiene" id="toc-scope-hygiene" class="nav-link" data-scroll-target="#scope-hygiene"><span class="header-section-number">17.11</span> Scope Hygiene</a></li>
+  <li><a href="#in-scope-definition" id="toc-in-scope-definition" class="nav-link" data-scroll-target="#in-scope-definition"><span class="header-section-number">17.12</span> In-Scope Definition</a></li>
+  <li><a href="#out-of-scope-definition" id="toc-out-of-scope-definition" class="nav-link" data-scroll-target="#out-of-scope-definition"><span class="header-section-number">17.13</span> Out-of-Scope Definition</a></li>
+  <li><a href="#scope-hygiene-metric" id="toc-scope-hygiene-metric" class="nav-link" data-scroll-target="#scope-hygiene-metric"><span class="header-section-number">17.14</span> Scope Hygiene Metric</a></li>
+  <li><a href="#requirement-smell-catalog" id="toc-requirement-smell-catalog" class="nav-link" data-scroll-target="#requirement-smell-catalog"><span class="header-section-number">17.15</span> Requirement Smell Catalog</a></li>
+  <li><a href="#vague-performance-claims" id="toc-vague-performance-claims" class="nav-link" data-scroll-target="#vague-performance-claims"><span class="header-section-number">17.16</span> Vague Performance Claims</a></li>
+  <li><a href="#hidden-constraints" id="toc-hidden-constraints" class="nav-link" data-scroll-target="#hidden-constraints"><span class="header-section-number">17.17</span> Hidden Constraints</a></li>
+  <li><a href="#orphan-requirements" id="toc-orphan-requirements" class="nav-link" data-scroll-target="#orphan-requirements"><span class="header-section-number">17.18</span> Orphan Requirements</a></li>
+  <li><a href="#scope-leakage" id="toc-scope-leakage" class="nav-link" data-scroll-target="#scope-leakage"><span class="header-section-number">17.19</span> Scope Leakage</a></li>
+  <li><a href="#unverifiable-quality-goals" id="toc-unverifiable-quality-goals" class="nav-link" data-scroll-target="#unverifiable-quality-goals"><span class="header-section-number">17.20</span> Unverifiable Quality Goals</a></li>
+  <li><a href="#requirements-as-the-foundation-of-architecture-evaluation" id="toc-requirements-as-the-foundation-of-architecture-evaluation" class="nav-link" data-scroll-target="#requirements-as-the-foundation-of-architecture-evaluation"><span class="header-section-number">17.21</span> Requirements as the Foundation of Architecture Evaluation</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-11.html">Part III — Spec View Evaluation: Can It Be Verified?</a></li><li class="breadcrumb-item"><a href="./chapter-11.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 11 — Requirements Quality Metrics</span></a></li></ol></nav>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-11.html">Part III — Spec View Evaluation: Can It Be Verified?</a></li><li class="breadcrumb-item"><a href="./chapter-11.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Requirements Quality Metrics</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 11 — Requirements Quality Metrics</span></h1>
+<h1 class="title"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Requirements Quality Metrics</span></h1>
 </div>
 
 
@@ -516,8 +678,8 @@ Scope definitions</p>
 Testability</p>
 <p>This chapter introduces the metrics used to evaluate <strong>requirement quality within the architecture evaluation framework</strong>.</p>
 <hr>
-<section id="testability" class="level1" data-number="18">
-<h1 data-number="18"><span class="header-section-number">18</span> 11.1 Testability</h1>
+<section id="testability" class="level2" data-number="17.1">
+<h2 data-number="17.1" class="anchored" data-anchor-id="testability"><span class="header-section-number">17.1</span> Testability</h2>
 <p>A requirement must be verifiable.</p>
 <p>If a requirement cannot be tested or validated, there is no reliable way to determine whether the system satisfies it.</p>
 <p>Testability measures whether requirements can be translated into <strong>observable acceptance conditions</strong>.</p>
@@ -537,8 +699,9 @@ Expected outcomes</p>
 <p>Constraints</p>
 <p>Measurability</p>
 <hr>
-<section id="acceptance-criteria" class="level2" data-number="18.1">
-<h2 data-number="18.1" class="anchored" data-anchor-id="acceptance-criteria"><span class="header-section-number">18.1</span> Acceptance Criteria</h2>
+</section>
+<section id="acceptance-criteria" class="level2" data-number="17.2">
+<h2 data-number="17.2" class="anchored" data-anchor-id="acceptance-criteria"><span class="header-section-number">17.2</span> Acceptance Criteria</h2>
 <p>A testable requirement must specify observable outcomes.</p>
 <p>Example:</p>
 <p>Unverifiable Requirement<br>
@@ -553,8 +716,8 @@ Measurable, vague</p>
 Evaluate quantifiability</p>
 <hr>
 </section>
-<section id="verification-hooks" class="level2" data-number="18.2">
-<h2 data-number="18.2" class="anchored" data-anchor-id="verification-hooks"><span class="header-section-number">18.2</span> Verification Hooks</h2>
+<section id="verification-hooks" class="level2" data-number="17.3">
+<h2 data-number="17.3" class="anchored" data-anchor-id="verification-hooks"><span class="header-section-number">17.3</span> Verification Hooks</h2>
 <p>Testable requirements must connect to verification mechanisms.</p>
 <p>Examples include:</p>
 <ul>
@@ -570,16 +733,15 @@ Defined, missing</p>
 Map requirement to validation mechanism</p>
 <hr>
 </section>
-<section id="testability-metric" class="level2" data-number="18.3">
-<h2 data-number="18.3" class="anchored" data-anchor-id="testability-metric"><span class="header-section-number">18.3</span> Testability Metric</h2>
+<section id="testability-metric" class="level2" data-number="17.4">
+<h2 data-number="17.4" class="anchored" data-anchor-id="testability-metric"><span class="header-section-number">17.4</span> Testability Metric</h2>
 <p>Testability =</p>
 <p>Requirements with acceptance criteria / Total requirements</p>
 <p>High testability ensures that system requirements can be <strong>verified objectively</strong>.</p>
 <hr>
 </section>
-</section>
-<section id="ambiguity-index" class="level1" data-number="19">
-<h1 data-number="19"><span class="header-section-number">19</span> 11.2 Ambiguity Index</h1>
+<section id="ambiguity-index" class="level2" data-number="17.5">
+<h2 data-number="17.5" class="anchored" data-anchor-id="ambiguity-index"><span class="header-section-number">17.5</span> Ambiguity Index</h2>
 <p>Requirements often contain ambiguous language that leads to inconsistent interpretations.</p>
 <p>Ambiguous wording introduces uncertainty during both implementation and evaluation.</p>
 <p>The ambiguity index measures the presence of <strong>vague or non-quantifiable terms</strong>.</p>
@@ -598,8 +760,9 @@ Detect ambiguous expressions</p>
 <p>Constraints</p>
 <p>Clarity requirements</p>
 <hr>
-<section id="common-ambiguity-indicators" class="level2" data-number="19.1">
-<h2 data-number="19.1" class="anchored" data-anchor-id="common-ambiguity-indicators"><span class="header-section-number">19.1</span> Common Ambiguity Indicators</h2>
+</section>
+<section id="common-ambiguity-indicators" class="level2" data-number="17.6">
+<h2 data-number="17.6" class="anchored" data-anchor-id="common-ambiguity-indicators"><span class="header-section-number">17.6</span> Common Ambiguity Indicators</h2>
 <p>Certain terms frequently indicate ambiguous requirements.</p>
 <p>Examples include:</p>
 <ul>
@@ -619,17 +782,16 @@ Quantified, subjective</p>
 Scan for ambiguity markers</p>
 <hr>
 </section>
-<section id="ambiguity-metric" class="level2" data-number="19.2">
-<h2 data-number="19.2" class="anchored" data-anchor-id="ambiguity-metric"><span class="header-section-number">19.2</span> Ambiguity Metric</h2>
+<section id="ambiguity-metric" class="level2" data-number="17.7">
+<h2 data-number="17.7" class="anchored" data-anchor-id="ambiguity-metric"><span class="header-section-number">17.7</span> Ambiguity Metric</h2>
 <p>Ambiguity Index =</p>
 <p>Ambiguous statements / Total requirement statements</p>
 <p>Lower values indicate clearer and more precise specifications.</p>
 <p>Ambiguity metrics help identify requirements that require <strong>refinement or clarification</strong>.</p>
 <hr>
 </section>
-</section>
-<section id="traceability" class="level1" data-number="20">
-<h1 data-number="20"><span class="header-section-number">20</span> 11.3 Traceability</h1>
+<section id="traceability" class="level2" data-number="17.8">
+<h2 data-number="17.8" class="anchored" data-anchor-id="traceability"><span class="header-section-number">17.8</span> Traceability</h2>
 <p>Requirements must connect to architectural elements.</p>
 <p>Traceability ensures that each requirement is supported by specific components of the architecture.</p>
 <p>Objects<br>
@@ -648,8 +810,9 @@ Link requirement to architecture</p>
 <p>Constraints</p>
 <p>Completeness</p>
 <hr>
-<section id="traceability-chain" class="level2" data-number="20.1">
-<h2 data-number="20.1" class="anchored" data-anchor-id="traceability-chain"><span class="header-section-number">20.1</span> Traceability Chain</h2>
+</section>
+<section id="traceability-chain" class="level2" data-number="17.9">
+<h2 data-number="17.9" class="anchored" data-anchor-id="traceability-chain"><span class="header-section-number">17.9</span> Traceability Chain</h2>
 <p>A fully traceable requirement should connect to the following architectural elements:</p>
 <p>Capability<br>
 Which system function satisfies the requirement.</p>
@@ -665,8 +828,8 @@ Complete, partial</p>
 Verify link chains</p>
 <hr>
 </section>
-<section id="traceability-metric" class="level2" data-number="20.2">
-<h2 data-number="20.2" class="anchored" data-anchor-id="traceability-metric"><span class="header-section-number">20.2</span> Traceability Metric</h2>
+<section id="traceability-metric" class="level2" data-number="17.10">
+<h2 data-number="17.10" class="anchored" data-anchor-id="traceability-metric"><span class="header-section-number">17.10</span> Traceability Metric</h2>
 <p>Traceability =</p>
 <p>Requirements with complete trace chains / Total requirements</p>
 <p>Requirements lacking traceability may indicate:</p>
@@ -678,9 +841,8 @@ Verify link chains</p>
 <p>Traceability therefore ensures <strong>alignment between requirements and architecture</strong>.</p>
 <hr>
 </section>
-</section>
-<section id="scope-hygiene" class="level1" data-number="21">
-<h1 data-number="21"><span class="header-section-number">21</span> 11.4 Scope Hygiene</h1>
+<section id="scope-hygiene" class="level2" data-number="17.11">
+<h2 data-number="17.11" class="anchored" data-anchor-id="scope-hygiene"><span class="header-section-number">17.11</span> Scope Hygiene</h2>
 <p>Requirements must clearly define the boundaries of the system.</p>
 <p>Without clear scope definitions, architectural decisions become unstable and system development may expand beyond intended limits.</p>
 <p>Scope hygiene measures whether requirements distinguish between:</p>
@@ -703,8 +865,9 @@ Analyze scope boundaries</p>
 <p>Constraints</p>
 <p>Boundary clarity</p>
 <hr>
-<section id="in-scope-definition" class="level2" data-number="21.1">
-<h2 data-number="21.1" class="anchored" data-anchor-id="in-scope-definition"><span class="header-section-number">21.1</span> In-Scope Definition</h2>
+</section>
+<section id="in-scope-definition" class="level2" data-number="17.12">
+<h2 data-number="17.12" class="anchored" data-anchor-id="in-scope-definition"><span class="header-section-number">17.12</span> In-Scope Definition</h2>
 <p>In-scope requirements describe functionality that the system must implement.</p>
 <p>Examples include:</p>
 <ul>
@@ -720,8 +883,8 @@ Included in architecture</p>
 Verify coverage</p>
 <hr>
 </section>
-<section id="out-of-scope-definition" class="level2" data-number="21.2">
-<h2 data-number="21.2" class="anchored" data-anchor-id="out-of-scope-definition"><span class="header-section-number">21.2</span> Out-of-Scope Definition</h2>
+<section id="out-of-scope-definition" class="level2" data-number="17.13">
+<h2 data-number="17.13" class="anchored" data-anchor-id="out-of-scope-definition"><span class="header-section-number">17.13</span> Out-of-Scope Definition</h2>
 <p>Out-of-scope definitions explicitly identify functions the system will not implement.</p>
 <p>Examples include:</p>
 <ul>
@@ -736,8 +899,8 @@ Explicit, implicit</p>
 Verify scope exclusions</p>
 <hr>
 </section>
-<section id="scope-hygiene-metric" class="level2" data-number="21.3">
-<h2 data-number="21.3" class="anchored" data-anchor-id="scope-hygiene-metric"><span class="header-section-number">21.3</span> Scope Hygiene Metric</h2>
+<section id="scope-hygiene-metric" class="level2" data-number="17.14">
+<h2 data-number="17.14" class="anchored" data-anchor-id="scope-hygiene-metric"><span class="header-section-number">17.14</span> Scope Hygiene Metric</h2>
 <p>Scope Hygiene =</p>
 <p>Requirements with explicit scope classification / Total requirements</p>
 <p>High scope hygiene reduces:</p>
@@ -748,9 +911,8 @@ Verify scope exclusions</p>
 </ul>
 <hr>
 </section>
-</section>
-<section id="requirement-smell-catalog" class="level1" data-number="22">
-<h1 data-number="22"><span class="header-section-number">22</span> 11.5 Requirement Smell Catalog</h1>
+<section id="requirement-smell-catalog" class="level2" data-number="17.15">
+<h2 data-number="17.15" class="anchored" data-anchor-id="requirement-smell-catalog"><span class="header-section-number">17.15</span> Requirement Smell Catalog</h2>
 <p>Certain patterns frequently indicate problematic requirements.</p>
 <p>These patterns can be cataloged as <strong>requirement smells</strong>.</p>
 <p>Objects<br>
@@ -769,8 +931,9 @@ Detect smell patterns</p>
 <p>Specification clarity</p>
 <p>Common requirement smells include the following.</p>
 <hr>
-<section id="vague-performance-claims" class="level2" data-number="22.1">
-<h2 data-number="22.1" class="anchored" data-anchor-id="vague-performance-claims"><span class="header-section-number">22.1</span> Vague Performance Claims</h2>
+</section>
+<section id="vague-performance-claims" class="level2" data-number="17.16">
+<h2 data-number="17.16" class="anchored" data-anchor-id="vague-performance-claims"><span class="header-section-number">17.16</span> Vague Performance Claims</h2>
 <p>Requirements contain undefined performance expectations.</p>
 <p>Example<br>
 “The system should be fast.”</p>
@@ -778,8 +941,8 @@ Detect smell patterns</p>
 Performance goals cannot be evaluated.</p>
 <hr>
 </section>
-<section id="hidden-constraints" class="level2" data-number="22.2">
-<h2 data-number="22.2" class="anchored" data-anchor-id="hidden-constraints"><span class="header-section-number">22.2</span> Hidden Constraints</h2>
+<section id="hidden-constraints" class="level2" data-number="17.17">
+<h2 data-number="17.17" class="anchored" data-anchor-id="hidden-constraints"><span class="header-section-number">17.17</span> Hidden Constraints</h2>
 <p>Operational constraints appear implicitly rather than explicitly.</p>
 <p>Example<br>
 A requirement assumes strong consistency without stating it.</p>
@@ -787,15 +950,15 @@ A requirement assumes strong consistency without stating it.</p>
 Architecture may violate unstated constraints.</p>
 <hr>
 </section>
-<section id="orphan-requirements" class="level2" data-number="22.3">
-<h2 data-number="22.3" class="anchored" data-anchor-id="orphan-requirements"><span class="header-section-number">22.3</span> Orphan Requirements</h2>
+<section id="orphan-requirements" class="level2" data-number="17.18">
+<h2 data-number="17.18" class="anchored" data-anchor-id="orphan-requirements"><span class="header-section-number">17.18</span> Orphan Requirements</h2>
 <p>Requirements exist without connections to architectural capabilities.</p>
 <p>Implication<br>
 Either the requirement is unnecessary or the architecture is incomplete.</p>
 <hr>
 </section>
-<section id="scope-leakage" class="level2" data-number="22.4">
-<h2 data-number="22.4" class="anchored" data-anchor-id="scope-leakage"><span class="header-section-number">22.4</span> Scope Leakage</h2>
+<section id="scope-leakage" class="level2" data-number="17.19">
+<h2 data-number="17.19" class="anchored" data-anchor-id="scope-leakage"><span class="header-section-number">17.19</span> Scope Leakage</h2>
 <p>Requirements expand beyond the intended system boundary.</p>
 <p>Example<br>
 A service requirement implicitly assumes control over external infrastructure.</p>
@@ -803,16 +966,15 @@ A service requirement implicitly assumes control over external infrastructure.</
 Architecture may become overly complex.</p>
 <hr>
 </section>
-<section id="unverifiable-quality-goals" class="level2" data-number="22.5">
-<h2 data-number="22.5" class="anchored" data-anchor-id="unverifiable-quality-goals"><span class="header-section-number">22.5</span> Unverifiable Quality Goals</h2>
+<section id="unverifiable-quality-goals" class="level2" data-number="17.20">
+<h2 data-number="17.20" class="anchored" data-anchor-id="unverifiable-quality-goals"><span class="header-section-number">17.20</span> Unverifiable Quality Goals</h2>
 <p>Quality goals such as “user-friendly” or “intuitive” appear without measurable criteria.</p>
 <p>Implication<br>
 Acceptance becomes subjective.</p>
 <hr>
 </section>
-</section>
-<section id="requirements-as-the-foundation-of-architecture-evaluation" class="level1" data-number="23">
-<h1 data-number="23"><span class="header-section-number">23</span> Requirements as the Foundation of Architecture Evaluation</h1>
+<section id="requirements-as-the-foundation-of-architecture-evaluation" class="level2" data-number="17.21">
+<h2 data-number="17.21" class="anchored" data-anchor-id="requirements-as-the-foundation-of-architecture-evaluation"><span class="header-section-number">17.21</span> Requirements as the Foundation of Architecture Evaluation</h2>
 <p>Requirement quality directly affects the reliability of architecture evaluation.</p>
 <p>Objects<br>
 Requirements</p>
@@ -848,6 +1010,19 @@ Scope clarity</p>
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
@@ -1248,13 +1423,13 @@ Scope clarity</p>
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./chapter-10.html" class="pagination-link" aria-label="Chapter 10 — Constraint &amp; SLO Fitness Metrics">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 10 — Constraint &amp; SLO Fitness Metrics</span></span>
+      <a href="./chapter-10.html" class="pagination-link" aria-label="Constraint &amp; SLO Fitness Metrics">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Constraint &amp; SLO Fitness Metrics</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./chapter-12.html" class="pagination-link" aria-label="Chapter 12 — Acceptance &amp; Verification Design">
-        <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 12 — Acceptance &amp; Verification Design</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./chapter-12.html" class="pagination-link" aria-label="Acceptance &amp; Verification Design">
+        <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Acceptance &amp; Verification Design</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1263,4 +1438,5 @@ Scope clarity</p>
 
 
 
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>
