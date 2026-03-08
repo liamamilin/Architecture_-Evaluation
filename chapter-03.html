@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>9&nbsp; Chapter 3 — Tradeoffs as First-Class Objects – Architecture_Evaluation</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter-04.html" rel="next">
+<link href="./chapter-02.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-01.html">Part I — Evaluation Foundations: What Are We Measuring?</a></li><li class="breadcrumb-item"><a href="./chapter-03.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 3 — Tradeoffs as First-Class Objects</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Architecture_Evaluation</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Architecture Evaluation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">front-matter</span></span>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Why Evaluation Is the Missing Science</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ReaderContract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Reader Contract</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Notation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Notation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./EvaluationasanEngineering_Artifact.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Evaluation as an Engineering Artifact</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Evaluation Foundations: What Are We Measuring?</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 1 — Evaluation Targets: Blueprint, Views, and Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 2 — The Evaluation Stack</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-03.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 3 — Tradeoffs as First-Class Objects</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Evaluation Metrics v0.1: The Scorecard</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 4 — Kernel Completeness &amp; Integrity Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 5 — Consistency Metrics (Cross-Slot Alignment)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 6 — Modularity &amp; Coupling Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 7 — Interface &amp; Contract Quality Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 8 — Data Ownership &amp; Consistency Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 9 — Workflow &amp; Control-Plane Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 10 — Constraint &amp; SLO Fitness Metrics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Spec View Evaluation: Can It Be Verified?</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 11 — Requirements Quality Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 12 — Acceptance &amp; Verification Design</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Risk, Reliability, and Trust Evaluation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 13 — Failure Modes &amp; Resilience Scoring</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Chapter 14 — Security &amp; Trust Boundaries</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Evaluation Pipeline: How to Run It Repeatably</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Chapter 15 — The Evaluation Workflow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Chapter 16 — Human-in-the-Loop Review &amp; Calibration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Chapter 17 — Levels and Gates: AQL v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Case Studies &amp; Benchmarking the Evaluation System</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Chapter 18 — Evaluation Case Studies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Chapter 19 — Building an Evaluation Benchmark Set</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Capstone — Architecture Evaluation Spec v0.1 Release</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Chapter 20 — Architecture Evaluation Spec v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Appendix A — Metrics Catalog v0.1 (YAML)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Appendix B — Scoring &amp; Weighting Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Appendix C — Gate Rules v0.1 (Hard vs Soft Gates)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix D — Evaluation Report Schema (Machine + Human)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix E — AQL Score Sheet &amp; Evaluation Templates v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-f.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix F — Smell Catalog v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-g.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix G — Comprehensive Evaluation Reports v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#there-is-no-perfect-architecture" id="toc-there-is-no-perfect-architecture" class="nav-link active" data-scroll-target="#there-is-no-perfect-architecture"><span class="header-section-number">10</span> 3.1 There Is No Perfect Architecture</a></li>
+  <li><a href="#tradeoff-slots" id="toc-tradeoff-slots" class="nav-link" data-scroll-target="#tradeoff-slots"><span class="header-section-number">11</span> 3.2 Tradeoff Slots</a>
+  <ul class="collapse">
+  <li><a href="#latency-vs-reliability" id="toc-latency-vs-reliability" class="nav-link" data-scroll-target="#latency-vs-reliability"><span class="header-section-number">11.1</span> Latency vs Reliability</a></li>
+  <li><a href="#security-vs-usability" id="toc-security-vs-usability" class="nav-link" data-scroll-target="#security-vs-usability"><span class="header-section-number">11.2</span> Security vs Usability</a></li>
+  <li><a href="#consistency-vs-availability" id="toc-consistency-vs-availability" class="nav-link" data-scroll-target="#consistency-vs-availability"><span class="header-section-number">11.3</span> Consistency vs Availability</a></li>
+  <li><a href="#flexibility-vs-simplicity" id="toc-flexibility-vs-simplicity" class="nav-link" data-scroll-target="#flexibility-vs-simplicity"><span class="header-section-number">11.4</span> Flexibility vs Simplicity</a></li>
+  </ul></li>
+  <li><a href="#priorities-and-weights" id="toc-priorities-and-weights" class="nav-link" data-scroll-target="#priorities-and-weights"><span class="header-section-number">12</span> 3.3 Priorities and Weights</a>
+  <ul class="collapse">
+  <li><a href="#determining-priorities" id="toc-determining-priorities" class="nav-link" data-scroll-target="#determining-priorities"><span class="header-section-number">12.1</span> Determining Priorities</a></li>
+  <li><a href="#recording-priorities" id="toc-recording-priorities" class="nav-link" data-scroll-target="#recording-priorities"><span class="header-section-number">12.2</span> Recording Priorities</a></li>
+  </ul></li>
+  <li><a href="#auditable-decisions-adr-and-decision-trace" id="toc-auditable-decisions-adr-and-decision-trace" class="nav-link" data-scroll-target="#auditable-decisions-adr-and-decision-trace"><span class="header-section-number">13</span> 3.4 Auditable Decisions: ADR and Decision Trace</a>
+  <ul class="collapse">
+  <li><a href="#decision-trace-in-evaluation" id="toc-decision-trace-in-evaluation" class="nav-link" data-scroll-target="#decision-trace-in-evaluation"><span class="header-section-number">13.1</span> Decision Trace in Evaluation</a></li>
+  </ul></li>
+  <li><a href="#evaluation-as-risk-and-cost-disclosure" id="toc-evaluation-as-risk-and-cost-disclosure" class="nav-link" data-scroll-target="#evaluation-as-risk-and-cost-disclosure"><span class="header-section-number">14</span> 3.5 Evaluation as Risk and Cost Disclosure</a></li>
+  <li><a href="#tradeoffs-as-structural-knowledge" id="toc-tradeoffs-as-structural-knowledge" class="nav-link" data-scroll-target="#tradeoffs-as-structural-knowledge"><span class="header-section-number">15</span> Tradeoffs as Structural Knowledge</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">16</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-01.html">Part I — Evaluation Foundations: What Are We Measuring?</a></li><li class="breadcrumb-item"><a href="./chapter-03.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 3 — Tradeoffs as First-Class Objects</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 3 — Tradeoffs as First-Class Objects</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Architecture design is fundamentally an exercise in balancing competing forces.</p>
+<p>Every architectural choice improves some system properties while degrading others.<br>
+Performance may improve at the cost of reliability.<br>
+Security mechanisms may reduce usability.<br>
+Operational simplicity may reduce flexibility.</p>
+<p>Because these tensions are unavoidable, architecture evaluation must treat <strong>tradeoffs as explicit objects</strong>, not incidental side effects of design.</p>
+<p>Traditional architecture discussions often attempt to identify a “best architecture.”<br>
+In practice, such a notion rarely exists.</p>
+<p>Architectures are always optimized <strong>within a set of constraints</strong>, and those constraints vary across organizations, environments, and goals.</p>
+<p>Objects<br>
+Architectural decisions</p>
+<p>States<br>
+Tradeoff relationships</p>
+<p>Actions<br>
+Evaluate consequences</p>
+<p>Flows</p>
+<p>Design Choice<br>
+→ Tradeoff Effects<br>
+→ Evaluation Metrics<br>
+→ Decision Records</p>
+<p>Parameters</p>
+<p>Priority weights<br>
+Constraint thresholds</p>
+<p>Constraints</p>
+<p>Resource limits<br>
+Operational goals</p>
+<p>This chapter introduces a framework for representing architectural tradeoffs explicitly within the evaluation system.</p>
+<hr>
+<section id="there-is-no-perfect-architecture" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> 3.1 There Is No Perfect Architecture</h1>
+<p>Architectural design operates within constrained environments.</p>
+<p>Constraints include:</p>
+<ul>
+<li><p>performance requirements</p></li>
+<li><p>reliability expectations</p></li>
+<li><p>cost budgets</p></li>
+<li><p>operational complexity limits</p></li>
+<li><p>regulatory requirements</p></li>
+</ul>
+<p>Within such constraints, it is impossible to maximize every desirable property simultaneously.</p>
+<p>Objects<br>
+System properties</p>
+<p>States<br>
+Optimized, constrained</p>
+<p>Actions<br>
+Balance competing objectives</p>
+<p>Flows</p>
+<p>Constraints<br>
+→ Design Choices<br>
+→ Tradeoff Outcomes</p>
+<p>Parameters</p>
+<p>Latency targets<br>
+Availability targets<br>
+Cost limits</p>
+<p>Constraints</p>
+<p>Physical limits<br>
+Operational limits</p>
+<p>For example, consider the relationship between latency and reliability.</p>
+<p>Low latency often requires:</p>
+<ul>
+<li><p>minimal communication overhead</p></li>
+<li><p>synchronous interactions</p></li>
+<li><p>limited replication</p></li>
+</ul>
+<p>High reliability often requires:</p>
+<ul>
+<li><p>redundancy</p></li>
+<li><p>replication</p></li>
+<li><p>consensus protocols</p></li>
+</ul>
+<p>These mechanisms introduce additional latency.</p>
+<p>Thus improving reliability may reduce latency performance.</p>
+<p>This conflict illustrates a fundamental property of architecture:</p>
+<p><strong>System properties interact through tradeoffs.</strong></p>
+<p>Rather than seeking an ideal architecture, designers seek architectures that are <strong>optimal under the defined constraints</strong>.</p>
+<p>Evaluation must therefore focus on identifying how well an architecture navigates these constraints.</p>
+<hr>
+</section>
+<section id="tradeoff-slots" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> 3.2 Tradeoff Slots</h1>
+<p>Tradeoffs occur across recurring dimensions.</p>
+<p>These recurring dimensions can be represented as <strong>tradeoff slots</strong>.</p>
+<p>A tradeoff slot represents a pair or set of architectural properties that influence one another.</p>
+<p>Objects<br>
+Architectural properties</p>
+<p>States<br>
+Balanced, skewed</p>
+<p>Actions<br>
+Measure relative positioning</p>
+<p>Flows</p>
+<p>Design Choice<br>
+→ Property Impact<br>
+→ Tradeoff Analysis</p>
+<p>Parameters</p>
+<p>Metric values</p>
+<p>Constraints</p>
+<p>Property relationships</p>
+<p>Common tradeoff slots include the following.</p>
+<hr>
+<section id="latency-vs-reliability" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="latency-vs-reliability"><span class="header-section-number">11.1</span> Latency vs Reliability</h2>
+<p>Reducing latency often requires simplifying communication paths.</p>
+<p>Increasing reliability often requires redundancy, replication, or consensus.</p>
+<p>Architectures must choose an acceptable balance.</p>
+<p>Objects<br>
+Communication patterns</p>
+<p>States<br>
+Fast, resilient</p>
+<p>Actions<br>
+Measure latency and reliability metrics</p>
+<hr>
+</section>
+<section id="security-vs-usability" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="security-vs-usability"><span class="header-section-number">11.2</span> Security vs Usability</h2>
+<p>Security mechanisms impose access control restrictions.</p>
+<p>These mechanisms often introduce friction for users.</p>
+<p>Examples include:</p>
+<ul>
+<li><p>multi-factor authentication</p></li>
+<li><p>strict authorization policies</p></li>
+<li><p>encrypted communication layers</p></li>
+</ul>
+<p>Objects<br>
+Authentication mechanisms</p>
+<p>States<br>
+Secure, convenient</p>
+<p>Actions<br>
+Evaluate friction and protection levels</p>
+<hr>
+</section>
+<section id="consistency-vs-availability" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="consistency-vs-availability"><span class="header-section-number">11.3</span> Consistency vs Availability</h2>
+<p>Distributed systems often face tradeoffs between strong consistency and system availability.</p>
+<p>Strong consistency mechanisms require coordination between nodes.</p>
+<p>Availability-focused systems prioritize responsiveness even when some nodes are unreachable.</p>
+<p>Objects<br>
+Data storage systems</p>
+<p>States<br>
+Consistent, available</p>
+<p>Actions<br>
+Analyze consistency models</p>
+<hr>
+</section>
+<section id="flexibility-vs-simplicity" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="flexibility-vs-simplicity"><span class="header-section-number">11.4</span> Flexibility vs Simplicity</h2>
+<p>Flexible architectures allow components to evolve independently.</p>
+<p>However, flexibility often introduces additional abstraction layers and operational complexity.</p>
+<p>Simpler architectures may reduce flexibility but improve maintainability.</p>
+<p>Objects<br>
+Component boundaries</p>
+<p>States<br>
+Flexible, simple</p>
+<p>Actions<br>
+Measure abstraction layers and dependency complexity</p>
+<hr>
+<p>Tradeoff slots provide a <strong>structured vocabulary for discussing architectural consequences</strong>.</p>
+<p>Rather than debating subjective qualities, architects can examine measurable tradeoff relationships.</p>
+<hr>
+</section>
+</section>
+<section id="priorities-and-weights" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> 3.3 Priorities and Weights</h1>
+<p>Tradeoffs only become meaningful when priorities are defined.</p>
+<p>Architectural properties rarely have equal importance.</p>
+<p>Organizations may prioritize:</p>
+<ul>
+<li><p>performance over cost</p></li>
+<li><p>security over convenience</p></li>
+<li><p>reliability over development speed</p></li>
+</ul>
+<p>Evaluation systems must therefore support <strong>priority weighting</strong>.</p>
+<p>Objects<br>
+Evaluation metrics</p>
+<p>States<br>
+Weighted importance</p>
+<p>Actions<br>
+Aggregate weighted scores</p>
+<p>Flows</p>
+<p>Metric Values<br>
+→ Weight Application<br>
+→ Aggregated Score</p>
+<p>Parameters</p>
+<p>Metric weights</p>
+<p>Constraints</p>
+<p>Priority definitions</p>
+<p>Priority weights influence how evaluation scores are interpreted.</p>
+<p>For example, two architectures may produce identical metric results but different weighted scores depending on organizational priorities.</p>
+<hr>
+<section id="determining-priorities" class="level2" data-number="12.1">
+<h2 data-number="12.1" class="anchored" data-anchor-id="determining-priorities"><span class="header-section-number">12.1</span> Determining Priorities</h2>
+<p>Priority definitions originate from several sources.</p>
+<p>Business Strategy<br>
+Defines organizational goals and risk tolerance.</p>
+<p>Regulatory Requirements<br>
+Define non-negotiable constraints such as data protection laws.</p>
+<p>Operational Context<br>
+Defines infrastructure capabilities and operational maturity.</p>
+<p>These priorities determine how tradeoffs are evaluated.</p>
+<p>Objects<br>
+Organizational goals</p>
+<p>States<br>
+High priority, medium priority, low priority</p>
+<p>Actions<br>
+Assign weights</p>
+<hr>
+</section>
+<section id="recording-priorities" class="level2" data-number="12.2">
+<h2 data-number="12.2" class="anchored" data-anchor-id="recording-priorities"><span class="header-section-number">12.2</span> Recording Priorities</h2>
+<p>Priority definitions must be recorded explicitly.</p>
+<p>Without explicit documentation, evaluation results become ambiguous.</p>
+<p>Priority definitions should therefore appear within:</p>
+<ul>
+<li><p>evaluation specifications</p></li>
+<li><p>architecture decision records</p></li>
+<li><p>evaluation reports</p></li>
+</ul>
+<p>Objects<br>
+Evaluation configuration</p>
+<p>States<br>
+Declared, undocumented</p>
+<p>Actions<br>
+Record weights</p>
+<p>Explicit priorities ensure that architectural decisions remain <strong>transparent and reproducible</strong>.</p>
+<hr>
+</section>
+</section>
+<section id="auditable-decisions-adr-and-decision-trace" class="level1" data-number="13">
+<h1 data-number="13"><span class="header-section-number">13</span> 3.4 Auditable Decisions: ADR and Decision Trace</h1>
+<p>Architecture decisions often involve complex reasoning.</p>
+<p>Without documentation, this reasoning becomes difficult to reconstruct later.</p>
+<p>Evaluation frameworks must therefore integrate <strong>decision traceability</strong>.</p>
+<p>Objects<br>
+Architecture decisions</p>
+<p>States<br>
+Recorded, traceable</p>
+<p>Actions<br>
+Document rationale</p>
+<p>Flows</p>
+<p>Tradeoff Analysis<br>
+→ Decision Record<br>
+→ Architecture Update</p>
+<p>Parameters</p>
+<p>Decision identifiers</p>
+<p>Constraints</p>
+<p>Traceability requirement</p>
+<p>The most common mechanism for recording architecture decisions is the <strong>Architecture Decision Record (ADR)</strong>.</p>
+<p>An ADR captures:</p>
+<ul>
+<li><p>the decision being made</p></li>
+<li><p>the alternatives considered</p></li>
+<li><p>the tradeoffs involved</p></li>
+<li><p>the reasoning behind the final choice</p></li>
+</ul>
+<p>ADR entries typically include:</p>
+<p>Decision Context<br>
+The problem or constraint motivating the decision.</p>
+<p>Options Considered<br>
+Alternative architectural solutions.</p>
+<p>Tradeoff Analysis<br>
+Consequences of each option.</p>
+<p>Decision Outcome<br>
+The selected approach.</p>
+<p>Decision traceability allows future evaluators to understand <strong>why a design was chosen</strong>, not merely what the design is.</p>
+<hr>
+<section id="decision-trace-in-evaluation" class="level2" data-number="13.1">
+<h2 data-number="13.1" class="anchored" data-anchor-id="decision-trace-in-evaluation"><span class="header-section-number">13.1</span> Decision Trace in Evaluation</h2>
+<p>Evaluation systems should reference ADRs when interpreting architectural metrics.</p>
+<p>For example:</p>
+<p>A system may accept higher latency because reliability is prioritized.</p>
+<p>Evaluation results may therefore show:</p>
+<ul>
+<li><p>latency score: moderate</p></li>
+<li><p>reliability score: high</p></li>
+</ul>
+<p>Without decision trace, this pattern may appear as a weakness.</p>
+<p>With decision trace, it becomes an intentional tradeoff.</p>
+<p>Objects<br>
+Evaluation findings</p>
+<p>States<br>
+Explained, unexplained</p>
+<p>Actions<br>
+Link findings to decision records</p>
+<p>Decision trace therefore connects <strong>architecture metrics with architectural intent</strong>.</p>
+<hr>
+</section>
+</section>
+<section id="evaluation-as-risk-and-cost-disclosure" class="level1" data-number="14">
+<h1 data-number="14"><span class="header-section-number">14</span> 3.5 Evaluation as Risk and Cost Disclosure</h1>
+<p>Because architecture involves tradeoffs, evaluation must not behave as a judge declaring architectures “good” or “bad.”</p>
+<p>Instead, evaluation functions as a system that <strong>reveals the risks and costs of architectural choices</strong>.</p>
+<p>Objects<br>
+Architectural tradeoffs</p>
+<p>States<br>
+Exposed, hidden</p>
+<p>Actions<br>
+Quantify consequences</p>
+<p>Flows</p>
+<p>Architecture<br>
+→ Evaluation Metrics<br>
+→ Tradeoff Analysis<br>
+→ Risk Disclosure</p>
+<p>Parameters</p>
+<p>Metric results</p>
+<p>Constraints</p>
+<p>Transparency</p>
+<p>For example:</p>
+<p>A system optimized for extremely low latency may reveal:</p>
+<ul>
+<li><p>increased coupling</p></li>
+<li><p>reduced fault isolation</p></li>
+<li><p>higher failure propagation risk</p></li>
+</ul>
+<p>Evaluation does not reject the architecture automatically.</p>
+<p>Instead it exposes the consequences:</p>
+<p>Latency Benefit<br>
+Lower request response time.</p>
+<p>Reliability Risk<br>
+Higher likelihood of cascading failure.</p>
+<p>Operational Cost<br>
+More complex debugging during incidents.</p>
+<p>These insights enable decision-makers to determine whether the tradeoff aligns with organizational priorities.</p>
+<hr>
+</section>
+<section id="tradeoffs-as-structural-knowledge" class="level1" data-number="15">
+<h1 data-number="15"><span class="header-section-number">15</span> Tradeoffs as Structural Knowledge</h1>
+<p>When tradeoffs are represented explicitly, architecture evaluation becomes more than a scoring system.</p>
+<p>It becomes a <strong>knowledge system about system design</strong>.</p>
+<p>Objects<br>
+Architectural patterns</p>
+<p>States<br>
+Tradeoff profiles</p>
+<p>Actions<br>
+Compare design alternatives</p>
+<p>Flows</p>
+<p>Pattern<br>
+→ Tradeoff Profile<br>
+→ Evaluation Metrics</p>
+<p>Tradeoff knowledge enables:</p>
+<ul>
+<li><p>more informed architectural decisions</p></li>
+<li><p>better communication between stakeholders</p></li>
+<li><p>more consistent evaluation results</p></li>
+</ul>
+<hr>
+</section>
+<section id="summary" class="level1" data-number="16">
+<h1 data-number="16"><span class="header-section-number">16</span> Summary</h1>
+<p>Architecture design is governed by competing constraints rather than ideal solutions.</p>
+<p>Evaluation must therefore treat tradeoffs as explicit architectural objects.</p>
+<p>Objects<br>
+Design choices, system properties</p>
+<p>States<br>
+Balanced, constrained</p>
+<p>Actions<br>
+Measure consequences</p>
+<p>Flows</p>
+<p>Design Choice<br>
+→ Tradeoff Effects<br>
+→ Metric Evaluation<br>
+→ Decision Documentation</p>
+<p>Tradeoff slots provide structured categories for analyzing architectural tensions.</p>
+<p>Priority weights determine how these tensions are interpreted.</p>
+<p>Decision trace mechanisms such as ADR ensure that tradeoffs remain auditable and understandable.</p>
+<p>Evaluation thus becomes a system that exposes <strong>risk, cost, and structural consequences</strong>, enabling informed architectural decisions rather than enforcing simplistic judgments.</p>
+<p>With the conceptual foundation established, the next section of the book defines the <strong>metrics used to measure architectural quality</strong>.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter-02.html" class="pagination-link" aria-label="Chapter 2 — The Evaluation Stack">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 2 — The Evaluation Stack</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter-04.html" class="pagination-link" aria-label="Chapter 4 — Kernel Completeness &amp; Integrity Metrics">
+        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 4 — Kernel Completeness &amp; Integrity Metrics</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

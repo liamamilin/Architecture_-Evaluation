@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>23&nbsp; Chapter 17 — Levels and Gates: AQL v0.1 – Architecture_Evaluation</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter-18.html" rel="next">
+<link href="./chapter-16.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-15.html">Part V — Evaluation Pipeline: How to Run It Repeatably</a></li><li class="breadcrumb-item"><a href="./chapter-17.html"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Chapter 17 — Levels and Gates: AQL v0.1</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Architecture_Evaluation</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Architecture Evaluation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">front-matter</span></span>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Why Evaluation Is the Missing Science</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ReaderContract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Reader Contract</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Notation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Notation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./EvaluationasanEngineering_Artifact.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Evaluation as an Engineering Artifact</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Evaluation Foundations: What Are We Measuring?</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 1 — Evaluation Targets: Blueprint, Views, and Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 2 — The Evaluation Stack</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 3 — Tradeoffs as First-Class Objects</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Evaluation Metrics v0.1: The Scorecard</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 4 — Kernel Completeness &amp; Integrity Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 5 — Consistency Metrics (Cross-Slot Alignment)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 6 — Modularity &amp; Coupling Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 7 — Interface &amp; Contract Quality Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 8 — Data Ownership &amp; Consistency Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 9 — Workflow &amp; Control-Plane Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 10 — Constraint &amp; SLO Fitness Metrics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Spec View Evaluation: Can It Be Verified?</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 11 — Requirements Quality Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 12 — Acceptance &amp; Verification Design</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Risk, Reliability, and Trust Evaluation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 13 — Failure Modes &amp; Resilience Scoring</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Chapter 14 — Security &amp; Trust Boundaries</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Evaluation Pipeline: How to Run It Repeatably</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Chapter 15 — The Evaluation Workflow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Chapter 16 — Human-in-the-Loop Review &amp; Calibration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-17.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Chapter 17 — Levels and Gates: AQL v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Case Studies &amp; Benchmarking the Evaluation System</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Chapter 18 — Evaluation Case Studies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Chapter 19 — Building an Evaluation Benchmark Set</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Capstone — Architecture Evaluation Spec v0.1 Release</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Chapter 20 — Architecture Evaluation Spec v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Appendix A — Metrics Catalog v0.1 (YAML)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Appendix B — Scoring &amp; Weighting Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Appendix C — Gate Rules v0.1 (Hard vs Soft Gates)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix D — Evaluation Report Schema (Machine + Human)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix E — AQL Score Sheet &amp; Evaluation Templates v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-f.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix F — Smell Catalog v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-g.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix G — Comprehensive Evaluation Reports v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#architecture-quality-levels-aql-0-to-aql-4" id="toc-architecture-quality-levels-aql-0-to-aql-4" class="nav-link active" data-scroll-target="#architecture-quality-levels-aql-0-to-aql-4"><span class="header-section-number">23.1</span> 17.1 Architecture Quality Levels (AQL-0 to AQL-4)</a>
+  <ul class="collapse">
+  <li><a href="#the-progressive-maturity-model" id="toc-the-progressive-maturity-model" class="nav-link" data-scroll-target="#the-progressive-maturity-model"><span class="header-section-number">23.1.1</span> The Progressive Maturity Model</a></li>
+  <li><a href="#aql-0-unusable-architecture" id="toc-aql-0-unusable-architecture" class="nav-link" data-scroll-target="#aql-0-unusable-architecture"><span class="header-section-number">23.1.2</span> AQL-0 — Unusable Architecture</a></li>
+  <li><a href="#aql-1-understandable-architecture" id="toc-aql-1-understandable-architecture" class="nav-link" data-scroll-target="#aql-1-understandable-architecture"><span class="header-section-number">23.1.3</span> AQL-1 — Understandable Architecture</a></li>
+  <li><a href="#aql-2-implementable-architecture" id="toc-aql-2-implementable-architecture" class="nav-link" data-scroll-target="#aql-2-implementable-architecture"><span class="header-section-number">23.1.4</span> AQL-2 — Implementable Architecture</a></li>
+  <li><a href="#aql-3-composable-architecture" id="toc-aql-3-composable-architecture" class="nav-link" data-scroll-target="#aql-3-composable-architecture"><span class="header-section-number">23.1.5</span> AQL-3 — Composable Architecture</a></li>
+  <li><a href="#aql-4-generatable-architecture" id="toc-aql-4-generatable-architecture" class="nav-link" data-scroll-target="#aql-4-generatable-architecture"><span class="header-section-number">23.1.6</span> AQL-4 — Generatable Architecture</a></li>
+  <li><a href="#aql-progression-summary" id="toc-aql-progression-summary" class="nav-link" data-scroll-target="#aql-progression-summary"><span class="header-section-number">23.1.7</span> AQL Progression Summary</a></li>
+  </ul></li>
+  <li><a href="#gate-rules" id="toc-gate-rules" class="nav-link" data-scroll-target="#gate-rules"><span class="header-section-number">23.2</span> 17.2 Gate Rules</a>
+  <ul class="collapse">
+  <li><a href="#the-role-of-gates-in-architecture-governance" id="toc-the-role-of-gates-in-architecture-governance" class="nav-link" data-scroll-target="#the-role-of-gates-in-architecture-governance"><span class="header-section-number">23.2.1</span> The Role of Gates in Architecture Governance</a></li>
+  <li><a href="#hard-gates-vs-soft-gates" id="toc-hard-gates-vs-soft-gates" class="nav-link" data-scroll-target="#hard-gates-vs-soft-gates"><span class="header-section-number">23.2.2</span> Hard Gates vs Soft Gates</a></li>
+  <li><a href="#hard-gate-specifications" id="toc-hard-gate-specifications" class="nav-link" data-scroll-target="#hard-gate-specifications"><span class="header-section-number">23.2.3</span> Hard Gate Specifications</a></li>
+  <li><a href="#soft-gate-specifications" id="toc-soft-gate-specifications" class="nav-link" data-scroll-target="#soft-gate-specifications"><span class="header-section-number">23.2.4</span> Soft Gate Specifications</a></li>
+  <li><a href="#gate-evaluation-process" id="toc-gate-evaluation-process" class="nav-link" data-scroll-target="#gate-evaluation-process"><span class="header-section-number">23.2.5</span> Gate Evaluation Process</a></li>
+  <li><a href="#gate-rules-as-governance-tools" id="toc-gate-rules-as-governance-tools" class="nav-link" data-scroll-target="#gate-rules-as-governance-tools"><span class="header-section-number">23.2.6</span> Gate Rules as Governance Tools</a></li>
+  </ul></li>
+  <li><a href="#relationship-with-eml-and-crl" id="toc-relationship-with-eml-and-crl" class="nav-link" data-scroll-target="#relationship-with-eml-and-crl"><span class="header-section-number">23.3</span> 17.3 Relationship with EML and CRL</a>
+  <ul class="collapse">
+  <li><a href="#the-multi-dimensional-maturity-framework" id="toc-the-multi-dimensional-maturity-framework" class="nav-link" data-scroll-target="#the-multi-dimensional-maturity-framework"><span class="header-section-number">23.3.1</span> The Multi-Dimensional Maturity Framework</a></li>
+  <li><a href="#eml-extraction-maturity-level" id="toc-eml-extraction-maturity-level" class="nav-link" data-scroll-target="#eml-extraction-maturity-level"><span class="header-section-number">23.3.2</span> EML — Extraction Maturity Level</a></li>
+  <li><a href="#crl-composition-readiness-level" id="toc-crl-composition-readiness-level" class="nav-link" data-scroll-target="#crl-composition-readiness-level"><span class="header-section-number">23.3.3</span> CRL — Composition Readiness Level</a></li>
+  <li><a href="#integration-of-maturity-models" id="toc-integration-of-maturity-models" class="nav-link" data-scroll-target="#integration-of-maturity-models"><span class="header-section-number">23.3.4</span> Integration of Maturity Models</a></li>
+  </ul></li>
+  <li><a href="#evaluation-report-format" id="toc-evaluation-report-format" class="nav-link" data-scroll-target="#evaluation-report-format"><span class="header-section-number">23.4</span> 17.4 Evaluation Report Format</a>
+  <ul class="collapse">
+  <li><a href="#dual-format-reporting-system" id="toc-dual-format-reporting-system" class="nav-link" data-scroll-target="#dual-format-reporting-system"><span class="header-section-number">23.4.1</span> Dual-Format Reporting System</a></li>
+  <li><a href="#human-readable-report-structure" id="toc-human-readable-report-structure" class="nav-link" data-scroll-target="#human-readable-report-structure"><span class="header-section-number">23.4.2</span> Human-Readable Report Structure</a></li>
+  <li><a href="#machine-readable-report-structure" id="toc-machine-readable-report-structure" class="nav-link" data-scroll-target="#machine-readable-report-structure"><span class="header-section-number">23.4.3</span> Machine-Readable Report Structure</a></li>
+  <li><a href="#integration-use-cases" id="toc-integration-use-cases" class="nav-link" data-scroll-target="#integration-use-cases"><span class="header-section-number">23.4.4</span> Integration Use Cases</a></li>
+  <li><a href="#report-generation-workflow" id="toc-report-generation-workflow" class="nav-link" data-scroll-target="#report-generation-workflow"><span class="header-section-number">23.4.5</span> Report Generation Workflow</a></li>
+  <li><a href="#report-customization" id="toc-report-customization" class="nav-link" data-scroll-target="#report-customization"><span class="header-section-number">23.4.6</span> Report Customization</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">23.5</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-15.html">Part V — Evaluation Pipeline: How to Run It Repeatably</a></li><li class="breadcrumb-item"><a href="./chapter-17.html"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Chapter 17 — Levels and Gates: AQL v0.1</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Chapter 17 — Levels and Gates: AQL v0.1</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Architecture evaluation produces comprehensive metrics, detailed findings, and actionable recommendations. However, organizations making architectural decisions require more than raw data—they need <strong>clear, actionable maturity levels</strong>.</p>
+<p>A development team needs to know whether an architecture is ready for implementation. An integration team needs to know whether two systems can be safely composed. An automated generation system needs to know whether a blueprint is suitable for machine-driven implementation.</p>
+<p>To address these needs, the evaluation framework defines <strong>Architecture Quality Levels (AQL)</strong>.</p>
+<p>AQL provides a progressive maturity model that summarizes architectural quality into five distinct levels, each corresponding to specific readiness conditions within the system lifecycle.</p>
+<p>Objects<br>
+Architecture evaluation results</p>
+<p>States<br>
+AQL-0, AQL-1, AQL-2, AQL-3, AQL-4</p>
+<p>Actions<br>
+Classify architecture maturity</p>
+<p>Flows</p>
+<p>Evaluation Metrics<br>
+→ Gate Validation<br>
+→ Quality Classification</p>
+<p>Parameters</p>
+<p>Metric thresholds<br>
+Gate rules</p>
+<p>Constraints</p>
+<p>Evaluation specification</p>
+<p>This chapter defines the Architecture Quality Level model in detail, including level-specific criteria, gate rules, relationships with other maturity models, and the dual-format reporting system.</p>
+<hr>
+<section id="architecture-quality-levels-aql-0-to-aql-4" class="level2" data-number="23.1">
+<h2 data-number="23.1" class="anchored" data-anchor-id="architecture-quality-levels-aql-0-to-aql-4"><span class="header-section-number">23.1</span> 17.1 Architecture Quality Levels (AQL-0 to AQL-4)</h2>
+<section id="the-progressive-maturity-model" class="level3" data-number="23.1.1">
+<h3 data-number="23.1.1" class="anchored" data-anchor-id="the-progressive-maturity-model"><span class="header-section-number">23.1.1</span> The Progressive Maturity Model</h3>
+<p>Architecture Quality Levels represent five progressive stages of architectural maturity. Each level corresponds to increasing readiness for specific phases of the architecture lifecycle:</p>
+<p><strong>AQL-0</strong>: Architecture cannot be evaluated or implemented</p>
+<p><strong>AQL-1</strong>: Architecture is conceptually understandable but not stable</p>
+<p><strong>AQL-2</strong>: Architecture is implementable by engineering teams</p>
+<p><strong>AQL-3</strong>: Architecture is composable with other systems</p>
+<p><strong>AQL-4</strong>: Architecture is suitable for automated generation</p>
+<p>This progression is not arbitrary. Each level builds upon the previous one, requiring additional structural completeness, consistency, and evidence support.</p>
+<p>Objects<br>
+Architecture blueprints</p>
+<p>States<br>
+Unusable, understandable, implementable, composable, generatable</p>
+<p>Actions<br>
+Evaluate structural readiness</p>
+<p>Flows</p>
+<p>Architecture Model<br>
+→ Evaluation Metrics<br>
+→ AQL Classification</p>
+<p>Parameters</p>
+<p>Metric thresholds</p>
+<p>Constraints</p>
+<p>Gate conditions</p>
+</section>
+<section id="aql-0-unusable-architecture" class="level3" data-number="23.1.2">
+<h3 data-number="23.1.2" class="anchored" data-anchor-id="aql-0-unusable-architecture"><span class="header-section-number">23.1.2</span> AQL-0 — Unusable Architecture</h3>
+<p><strong>Definition</strong>: Architectures that cannot be meaningfully evaluated or implemented due to fundamental structural deficiencies.</p>
+<p><strong>Failure Conditions</strong> (any one of which results in AQL-0):</p>
+<p><strong>Missing Blueprint Kernel</strong>: One or more kernel slots are undefined - Goal, Capability, Component, Interface, Data, or Workflow slots are missing - The Blueprint lacks essential structural elements</p>
+<p><strong>Unresolved References</strong>: Critical references cannot be resolved - Components reference interfaces that do not exist - Workflows reference components that are undefined - Data entities reference owners that cannot be identified</p>
+<p><strong>Unverifiable Claims</strong>: Architectural assertions lack supporting evidence - Constraints declared without verification mechanisms - Performance claims without supporting analysis - Security assertions without enforcement mechanisms</p>
+<p><strong>Schema Violations</strong>: Blueprint violates structural schema requirements - Required fields are missing - Field types are incorrect - Reference formats are invalid</p>
+<p><strong>Implications</strong>: Architectures at AQL-0 require fundamental structural completion before evaluation can proceed. They cannot serve as reliable foundations for system design.</p>
+<p><strong>Gate Requirements</strong>: - All kernel slots must be defined - All references must be resolvable - Evidence ratio must exceed minimum threshold (typically 0.3)</p>
+</section>
+<section id="aql-1-understandable-architecture" class="level3" data-number="23.1.3">
+<h3 data-number="23.1.3" class="anchored" data-anchor-id="aql-1-understandable-architecture"><span class="header-section-number">23.1.3</span> AQL-1 — Understandable Architecture</h3>
+<p><strong>Definition</strong>: Architectures that are structurally readable and conceptually clear, but lack the completeness and stability required for implementation.</p>
+<p><strong>Characteristics</strong>: - Blueprint structure exists with all kernel slots defined - Components, interfaces, and workflows are described - Basic relationships between elements are established</p>
+<p><strong>Typical Limitations</strong>: - Incomplete contract definitions (missing schemas, error conditions) - Unclear data ownership (ambiguous or multiple owners) - Missing resilience mechanisms (no retry, timeout, or isolation strategies) - Incomplete constraint specifications (vague or unmeasurable) - Limited evidence support (many inferred or unknown fields)</p>
+<p><strong>Evaluation Profile</strong>: - Structural completeness: Moderate (0.4-0.6) - Evidence ratio: Moderate (0.5-0.7) - Gate validation: Passes basic structural gates, fails detailed implementation gates</p>
+<p><strong>Implications</strong>: Architectures at AQL-1 allow conceptual understanding and architectural discussion. They can be used for design reviews and high-level planning. However, they are not ready for implementation because critical details required for construction are missing.</p>
+<p><strong>Gate Requirements</strong>: - All kernel slots defined and validated - Evidence ratio exceeds 0.5 - Basic structural gates passed (completeness, integrity) - No critical hard gate violations</p>
+<p><strong>Use Cases</strong>: - Early architectural reviews - Conceptual design validation - High-level system planning - Educational examples</p>
+</section>
+<section id="aql-2-implementable-architecture" class="level3" data-number="23.1.4">
+<h3 data-number="23.1.4" class="anchored" data-anchor-id="aql-2-implementable-architecture"><span class="header-section-number">23.1.4</span> AQL-2 — Implementable Architecture</h3>
+<p><strong>Definition</strong>: Architectures that contain sufficient detail, structure, and evidence to support reliable system implementation by engineering teams.</p>
+<p><strong>Characteristics</strong>: - Complete interface contracts with schemas, error conditions, and semantics - Defined workflows with clear control structures and failure handling - Clear data ownership with single-writer authority - Constraint definitions with measurable thresholds - Consistency models aligned with business requirements</p>
+<p><strong>Required Quality Metrics</strong>: - Kernel completeness: High (≥0.9) - Evidence ratio: High (≥0.8) - Contract completeness: High (≥0.9) - Ownership uniqueness: High (≥0.9) - Constraint completeness: High (≥0.8)</p>
+<p><strong>Gate Requirements</strong>: - All hard gates passed (kernel, contracts, security, compliance) - Implementation readiness gates passed (workflow completeness, constraint verification) - No critical structural issues unresolved</p>
+<p><strong>Implications</strong>: Architectures at AQL-2 provide a reliable foundation for engineering teams. Implementation can proceed with confidence that architectural decisions are well-defined, traceable, and consistent. However, the architecture may not yet be suitable for composition with other systems or automated generation.</p>
+<p><strong>Use Cases</strong>: - System implementation projects - Feature development - System refactoring initiatives - Architecture-driven development</p>
+</section>
+<section id="aql-3-composable-architecture" class="level3" data-number="23.1.5">
+<h3 data-number="23.1.5" class="anchored" data-anchor-id="aql-3-composable-architecture"><span class="header-section-number">23.1.5</span> AQL-3 — Composable Architecture</h3>
+<p><strong>Definition</strong>: Architectures that can be safely integrated with other systems through explicit compatibility declarations and conflict management strategies.</p>
+<p><strong>Characteristics</strong>: - All AQL-2 requirements satisfied - Explicit compatibility declarations (interface versions, protocol support) - Stable interface contracts with versioning discipline - Clear trust boundaries with authentication and authorization defined - Conflict management strategies for composition scenarios - Dependency transparency (external dependencies explicitly declared)</p>
+<p><strong>Additional Required Quality Metrics</strong>: - Interface versioning discipline: High (≥0.9) - Trust boundary coverage: High (≥0.9) - Compatibility score: High (≥0.8) - Dependency clarity: High (≥0.9)</p>
+<p><strong>Gate Requirements</strong>: - All AQL-2 gates passed - Composition readiness gates passed (interface compatibility, dependency transparency) - Trust boundary gates passed (authentication, authorization) - No unresolved composition conflicts</p>
+<p><strong>Implications</strong>: Architectures at AQL-3 can be safely integrated with other systems. They expose clear interfaces, declare compatibility requirements, and manage composition conflicts. This level enables system composition, architecture reuse, and library-based development.</p>
+<p><strong>Use Cases</strong>: - System composition and integration - Architecture library entries - Service-oriented architecture development - Platform and marketplace offerings</p>
+</section>
+<section id="aql-4-generatable-architecture" class="level3" data-number="23.1.6">
+<h3 data-number="23.1.6" class="anchored" data-anchor-id="aql-4-generatable-architecture"><span class="header-section-number">23.1.6</span> AQL-4 — Generatable Architecture</h3>
+<p><strong>Definition</strong>: Architectures that satisfy the rigorous conditions required for trusted automated system generation from Blueprints.</p>
+<p><strong>Characteristics</strong>: - All AQL-3 requirements satisfied - Fully deterministic blueprint structures (no ambiguity or inference required) - Machine-verifiable constraints and SLOs - Complete evidence support (evidence ratio ≥0.95) - Deterministic workflows with complete control structures - No human-in-the-loop decisions required for implementation</p>
+<p><strong>Additional Required Quality Metrics</strong>: - Evidence ratio: Very high (≥0.95) - Blueprint determinism: Complete (1.0) - Constraint verifiability: Complete (1.0) - Workflow determinism: Complete (1.0)</p>
+<p><strong>Gate Requirements</strong>: - All AQL-3 gates passed - Determinism gates passed (no ambiguous elements) - Automation readiness gates passed (complete evidence, verifiable constraints) - No human interpretation required for implementation</p>
+<p><strong>Implications</strong>: Architectures at AQL-4 satisfy the highest standard of architectural quality. They can be used for automated system generation with high confidence that the resulting implementation will match architectural intent. This level enables architecture-driven automation, generative design, and AI-assisted system construction.</p>
+<p><strong>Use Cases</strong>: - Automated code generation - Infrastructure-as-code generation - Configuration generation - AI-assisted system development - Architecture-driven DevOps pipelines</p>
+</section>
+<section id="aql-progression-summary" class="level3" data-number="23.1.7">
+<h3 data-number="23.1.7" class="anchored" data-anchor-id="aql-progression-summary"><span class="header-section-number">23.1.7</span> AQL Progression Summary</h3>
+<p>The AQL model forms a progressive maturity framework:</p>
+<pre><code>AQL-0 (Unusable)
+    → Structural completeness required
+    → Evidence support required
+    → Basic gates must pass
+
+AQL-1 (Understandable)
+    → Contract completeness required
+    → Workflow clarity required
+    → Implementation readiness gates must pass
+
+AQL-2 (Implementable)
+    → Interface stability required
+    → Compatibility declarations required
+    → Trust boundaries required
+    → Composition readiness gates must pass
+
+AQL-3 (Composable)
+    → Blueprint determinism required
+    → Machine-verifiable constraints required
+    → Complete evidence support required
+    → Automation readiness gates must pass
+
+AQL-4 (Generatable)</code></pre>
+<p>Each level builds upon the previous one, requiring incremental improvements in structural completeness, consistency, evidence support, and operational readiness.</p>
+<hr>
+</section>
+</section>
+<section id="gate-rules" class="level2" data-number="23.2">
+<h2 data-number="23.2" class="anchored" data-anchor-id="gate-rules"><span class="header-section-number">23.2</span> 17.2 Gate Rules</h2>
+<section id="the-role-of-gates-in-architecture-governance" class="level3" data-number="23.2.1">
+<h3 data-number="23.2.1" class="anchored" data-anchor-id="the-role-of-gates-in-architecture-governance"><span class="header-section-number">23.2.1</span> The Role of Gates in Architecture Governance</h3>
+<p>Metrics provide continuous evaluation signals, but architecture governance often requires binary decisions. Should implementation proceed? Should two systems be composed? Should an architecture be used for automated generation?</p>
+<p>Gate rules define <strong>mandatory conditions that must be satisfied for architectural progression</strong>. Unlike metrics, which produce graded scores, gates produce pass/fail decisions.</p>
+<p>Objects<br>
+Evaluation criteria</p>
+<p>States<br>
+Passed, failed</p>
+<p>Actions<br>
+Validate architectural readiness</p>
+<p>Flows</p>
+<p>Evaluation Metrics<br>
+→ Gate Validation<br>
+→ Lifecycle Decision</p>
+<p>Parameters</p>
+<p>Threshold values</p>
+<p>Constraints</p>
+<p>Non-negotiable requirements</p>
+</section>
+<section id="hard-gates-vs-soft-gates" class="level3" data-number="23.2.2">
+<h3 data-number="23.2.2" class="anchored" data-anchor-id="hard-gates-vs-soft-gates"><span class="header-section-number">23.2.2</span> Hard Gates vs Soft Gates</h3>
+<p>The evaluation framework distinguishes between two types of gates:</p>
+<p><strong>Hard Gates</strong>: Non-negotiable conditions that must be satisfied. If a hard gate fails, the architecture cannot advance regardless of other metrics or scores.</p>
+<p><strong>Soft Gates</strong>: Desirable conditions that contribute to overall quality but may be negotiated based on architectural context or business justification.</p>
+</section>
+<section id="hard-gate-specifications" class="level3" data-number="23.2.3">
+<h3 data-number="23.2.3" class="anchored" data-anchor-id="hard-gate-specifications"><span class="header-section-number">23.2.3</span> Hard Gate Specifications</h3>
+<section id="kernel-completeness-gate" class="level4" data-number="23.2.3.1">
+<h4 data-number="23.2.3.1" class="anchored" data-anchor-id="kernel-completeness-gate"><span class="header-section-number">23.2.3.1</span> Kernel Completeness Gate</h4>
+<p><strong>Purpose</strong>: Ensure fundamental structural elements exist</p>
+<p><strong>Conditions</strong>: - All kernel slots defined (Goal, Capability, Component, Interface, Data, Workflow) - Each slot contains minimum required content - References between slots are resolvable</p>
+<p><strong>Failure Consequence</strong>: Architecture assigned AQL-0</p>
+</section>
+<section id="contract-definition-gate" class="level4" data-number="23.2.3.2">
+<h4 data-number="23.2.3.2" class="anchored" data-anchor-id="contract-definition-gate"><span class="header-section-number">23.2.3.2</span> Contract Definition Gate</h4>
+<p><strong>Purpose</strong>: Ensure interface interactions are explicitly specified</p>
+<p><strong>Conditions</strong>: - All interfaces include schema definitions - Error conditions are defined - Behavioral semantics are documented</p>
+<p><strong>Failure Consequence</strong>: Architecture cannot advance beyond AQL-1</p>
+</section>
+<section id="security-enforcement-gate" class="level4" data-number="23.2.3.3">
+<h4 data-number="23.2.3.3" class="anchored" data-anchor-id="security-enforcement-gate"><span class="header-section-number">23.2.3.3</span> Security Enforcement Gate</h4>
+<p><strong>Purpose</strong>: Ensure system boundaries are protected</p>
+<p><strong>Conditions</strong>: - External interfaces require authentication - Privileged operations require authorization - Trust boundaries are explicitly defined</p>
+<p><strong>Failure Consequence</strong>: Architecture blocked from implementation or deployment</p>
+</section>
+<section id="compliance-requirements-gate" class="level4" data-number="23.2.3.4">
+<h4 data-number="23.2.3.4" class="anchored" data-anchor-id="compliance-requirements-gate"><span class="header-section-number">23.2.3.4</span> Compliance Requirements Gate</h4>
+<p><strong>Purpose</strong>: Ensure regulatory and organizational requirements are satisfied</p>
+<p><strong>Conditions</strong>: - Regulatory obligations are identified - Compliance mechanisms are implemented - Audit trails are maintained</p>
+<p><strong>Failure Consequence</strong>: Architecture blocked from deployment</p>
+</section>
+<section id="data-ownership-gate" class="level4" data-number="23.2.3.5">
+<h4 data-number="23.2.3.5" class="anchored" data-anchor-id="data-ownership-gate"><span class="header-section-number">23.2.3.5</span> Data Ownership Gate</h4>
+<p><strong>Purpose</strong>: Ensure data authority is clear</p>
+<p><strong>Conditions</strong>: - Critical data entities have single-writer ownership - Ownership conflicts are resolved - Data access boundaries are defined</p>
+<p><strong>Failure Consequence</strong>: Architecture blocked from implementation</p>
+</section>
+</section>
+<section id="soft-gate-specifications" class="level3" data-number="23.2.4">
+<h3 data-number="23.2.4" class="anchored" data-anchor-id="soft-gate-specifications"><span class="header-section-number">23.2.4</span> Soft Gate Specifications</h3>
+<section id="modularity-threshold-gate" class="level4" data-number="23.2.4.1">
+<h4 data-number="23.2.4.1" class="anchored" data-anchor-id="modularity-threshold-gate"><span class="header-section-number">23.2.4.1</span> Modularity Threshold Gate</h4>
+<p><strong>Purpose</strong>: Encourage reasonable component boundaries</p>
+<p><strong>Conditions</strong>: - Component count within reasonable range - Interface complexity manageable - No excessive centralization</p>
+<p><strong>Failure Consequence</strong>: Warning issued, quality score reduced, but not blocking</p>
+</section>
+<section id="observability-coverage-gate" class="level4" data-number="23.2.4.2">
+<h4 data-number="23.2.4.2" class="anchored" data-anchor-id="observability-coverage-gate"><span class="header-section-number">23.2.4.2</span> Observability Coverage Gate</h4>
+<p><strong>Purpose</strong>: Ensure system behavior is monitorable</p>
+<p><strong>Conditions</strong>: - Critical workflows emit observability signals - Monitoring coverage exceeds minimum threshold - Distributed tracing implemented</p>
+<p><strong>Failure Consequence</strong>: Warning issued, operational readiness flagged</p>
+</section>
+<section id="resilience-mechanism-gate" class="level4" data-number="23.2.4.3">
+<h4 data-number="23.2.4.3" class="anchored" data-anchor-id="resilience-mechanism-gate"><span class="header-section-number">23.2.4.3</span> Resilience Mechanism Gate</h4>
+<p><strong>Purpose</strong>: Encourage failure handling strategies</p>
+<p><strong>Conditions</strong>: - Retry mechanisms defined and bounded - Timeout strategies implemented - Failure isolation mechanisms present</p>
+<p><strong>Failure Consequence</strong>: Warning issued, resilience readiness flagged</p>
+</section>
+</section>
+<section id="gate-evaluation-process" class="level3" data-number="23.2.5">
+<h3 data-number="23.2.5" class="anchored" data-anchor-id="gate-evaluation-process"><span class="header-section-number">23.2.5</span> Gate Evaluation Process</h3>
+<p>Gate evaluation follows a structured process:</p>
+<ol type="1">
+<li><strong>Metric Computation</strong>: All relevant metrics are computed</li>
+<li><strong>Gate Condition Evaluation</strong>: Each gate condition is evaluated</li>
+<li><strong>Gate Classification</strong>: Gates classified as passed or failed</li>
+<li><strong>Hard Gate Check</strong>: If any hard gate fails, progression blocked</li>
+<li><strong>Soft Gate Summary</strong>: Soft gate failures compiled into warnings</li>
+<li><strong>AQL Assignment</strong>: AQL level assigned based on gate results</li>
+</ol>
+<p>Objects<br>
+Gate evaluation pipeline</p>
+<p>States<br>
+Evaluating, passed, failed</p>
+<p>Actions<br>
+Validate gate conditions</p>
+<p>Flows</p>
+<p>Metrics<br>
+→ Gate Evaluation<br>
+→ Hard Gate Check<br>
+→ Soft Gate Summary<br>
+→ Lifecycle Decision</p>
+<p>Parameters</p>
+<p>Gate rules<br>
+Threshold values</p>
+<p>Constraints</p>
+<p>Evaluation specification</p>
+</section>
+<section id="gate-rules-as-governance-tools" class="level3" data-number="23.2.6">
+<h3 data-number="23.2.6" class="anchored" data-anchor-id="gate-rules-as-governance-tools"><span class="header-section-number">23.2.6</span> Gate Rules as Governance Tools</h3>
+<p>Gate rules transform architectural evaluation from a measurement exercise into a governance mechanism. Organizations can define policies such as:</p>
+<ul>
+<li>“Only AQL-2 architectures may enter implementation”</li>
+<li>“Only AQL-3 architectures may be used in system composition”</li>
+<li>“Only AQL-4 architectures may be used for automated generation”</li>
+</ul>
+<p>These policies ensure that architectural quality requirements are systematically enforced across the organization.</p>
+<hr>
+</section>
+</section>
+<section id="relationship-with-eml-and-crl" class="level2" data-number="23.3">
+<h2 data-number="23.3" class="anchored" data-anchor-id="relationship-with-eml-and-crl"><span class="header-section-number">23.3</span> 17.3 Relationship with EML and CRL</h2>
+<section id="the-multi-dimensional-maturity-framework" class="level3" data-number="23.3.1">
+<h3 data-number="23.3.1" class="anchored" data-anchor-id="the-multi-dimensional-maturity-framework"><span class="header-section-number">23.3.1</span> The Multi-Dimensional Maturity Framework</h3>
+<p>Architecture evaluation does not exist in isolation. It interacts with other maturity models that describe different dimensions of architectural readiness:</p>
+<p><strong>EML (Extraction Maturity Level)</strong>: Quality of blueprint extraction from existing systems</p>
+<p><strong>CRL (Composition Readiness Level)</strong>: Readiness of architecture for composition with other systems</p>
+<p><strong>AQL (Architecture Quality Level)</strong>: Overall architectural quality and maturity</p>
+<p>These three models form a <strong>multi-dimensional maturity framework</strong>, each addressing a different aspect of architectural readiness.</p>
+<p>Objects<br>
+Architecture artifacts</p>
+<p>States<br>
+Extracted, composable, quality-assessed</p>
+<p>Actions<br>
+Evaluate maturity dimensions</p>
+<p>Flows</p>
+<p>System Artifacts<br>
+→ Blueprint Extraction (EML)<br>
+→ Architecture Evaluation (AQL)<br>
+→ Composition Readiness (CRL)</p>
+<p>Parameters</p>
+<p>Extraction completeness<br>
+Evaluation metrics<br>
+Compatibility declarations</p>
+<p>Constraints</p>
+<p>Evidence support<br>
+Traceability</p>
+</section>
+<section id="eml-extraction-maturity-level" class="level3" data-number="23.3.2">
+<h3 data-number="23.3.2" class="anchored" data-anchor-id="eml-extraction-maturity-level"><span class="header-section-number">23.3.2</span> EML — Extraction Maturity Level</h3>
+<p><strong>Definition</strong>: EML measures how reliably architecture can be reconstructed from system artifacts such as code, configurations, and deployment manifests.</p>
+<p><strong>EML Levels</strong>:</p>
+<p><strong>EML-0</strong>: No reliable extraction possible - System artifacts lack architectural structure - No clear component boundaries identifiable</p>
+<p><strong>EML-1</strong>: Partial structural signals detected - Some components and interfaces identifiable - Significant gaps and uncertainty remain</p>
+<p><strong>EML-2</strong>: Core architecture components identified - Major components and workflows extracted - Some details inferred or uncertain</p>
+<p><strong>EQL-3</strong>: Complete blueprint reconstruction possible - All kernel slots populated - Most relationships accurately identified - Some verification required</p>
+<p><strong>EML-4</strong>: Extraction fully automated and reliable - Complete blueprints automatically generated - High confidence in extracted structures - Minimal manual verification required</p>
+<p><strong>Relationship to AQL</strong>:</p>
+<p>EML influences evaluation confidence and quality:</p>
+<ul>
+<li><strong>High EML (3-4)</strong>: Extracted blueprints have high evidence ratio, evaluation confidence is high</li>
+<li><strong>Medium EML (2)</strong>: Extracted blueprints have moderate evidence ratio, evaluation confidence is moderate</li>
+<li><strong>Low EML (0-1)</strong>: Extracted blueprints have low evidence ratio, evaluation confidence is low</li>
+</ul>
+<p>Architectures extracted from low-EML sources may require additional manual validation before high AQL levels can be achieved.</p>
+</section>
+<section id="crl-composition-readiness-level" class="level3" data-number="23.3.3">
+<h3 data-number="23.3.3" class="anchored" data-anchor-id="crl-composition-readiness-level"><span class="header-section-number">23.3.3</span> CRL — Composition Readiness Level</h3>
+<p><strong>Definition</strong>: CRL measures how easily an architecture can integrate with other systems through composition.</p>
+<p><strong>CRL Levels</strong>:</p>
+<p><strong>CRL-0</strong>: Not composable - Interfaces undefined or unstable - No compatibility declarations - External dependencies unclear</p>
+<p><strong>CRL-1</strong>: Interfaces visible but unstable - Interfaces defined but frequently changing - No versioning strategy - Compatibility uncertain</p>
+<p><strong>CRL-2</strong>: Contracts defined - Interface contracts with schemas - Basic versioning present - Compatibility partially analyzable</p>
+<p><strong>CRL-3</strong>: Compatibility declared - Explicit compatibility requirements - Version discipline established - Conflict mechanisms defined</p>
+<p><strong>CRL-4</strong>: Fully composable architecture module - Stable, versioned interfaces - Complete compatibility declarations - Mature conflict management - Integration tested and verified</p>
+<p><strong>Relationship to AQL</strong>:</p>
+<p>CRL is closely related to AQL progression:</p>
+<ul>
+<li><strong>AQL-0-1</strong>: CRL typically 0-1 (architecture not yet composable)</li>
+<li><strong>AQL-2</strong>: CRL typically 2 (basic composition possible)</li>
+<li><strong>AQL-3</strong>: CRL typically 3-4 (architecture designed for composition)</li>
+<li><strong>AQL-4</strong>: CRL always 4 (architecture supports reliable composition)</li>
+</ul>
+<p>Architectures with high CRL tend to achieve higher AQL levels because composability requires the structural clarity and consistency that AQL evaluates.</p>
+</section>
+<section id="integration-of-maturity-models" class="level3" data-number="23.3.4">
+<h3 data-number="23.3.4" class="anchored" data-anchor-id="integration-of-maturity-models"><span class="header-section-number">23.3.4</span> Integration of Maturity Models</h3>
+<p>The three maturity models provide complementary insights:</p>
+<p><strong>EML</strong> addresses: How trustworthy is the blueprint extraction process?</p>
+<p><strong>CRL</strong> addresses: How ready is the architecture for integration?</p>
+<p><strong>AQL</strong> addresses: What is the overall quality and maturity of the architecture?</p>
+<p><strong>Practical Usage</strong>:</p>
+<p>When evaluating architectures, organizations should consider all three dimensions:</p>
+<p><strong>Scenario 1</strong>: Evaluating an architecture extracted from an existing system - Check EML to understand extraction confidence - Use AQL to evaluate architectural quality - If EML is low, interpret AQL results with caution</p>
+<p><strong>Scenario 2</strong>: Preparing an architecture for system composition - Use AQL to ensure architectural quality - Use CRL to verify composition readiness - Ensure both dimensions meet required thresholds</p>
+<p><strong>Scenario 3</strong>: Evaluating architectures for automated generation - Require AQL-4 (highest quality) - Verify EML-4 if architecture was extracted - Confirm CRL-4 for reliable integration</p>
+<p><strong>Multi-Dimensional Decision Matrix</strong>:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>AQL</th>
+<th>EML</th>
+<th>CRL</th>
+<th>Recommended Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0-1</td>
+<td>Any</td>
+<td>0-1</td>
+<td>Design discussion, conceptual review</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>2+</td>
+<td>2+</td>
+<td>System implementation</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>3+</td>
+<td>3+</td>
+<td>System composition, library entry</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>Automated generation, production deployment</td>
+</tr>
+</tbody>
+</table>
+<p>This multi-dimensional framework ensures that architectural readiness is evaluated comprehensively across all relevant dimensions.</p>
+<hr>
+</section>
+</section>
+<section id="evaluation-report-format" class="level2" data-number="23.4">
+<h2 data-number="23.4" class="anchored" data-anchor-id="evaluation-report-format"><span class="header-section-number">23.4</span> 17.4 Evaluation Report Format</h2>
+<section id="dual-format-reporting-system" class="level3" data-number="23.4.1">
+<h3 data-number="23.4.1" class="anchored" data-anchor-id="dual-format-reporting-system"><span class="header-section-number">23.4.1</span> Dual-Format Reporting System</h3>
+<p>Evaluation results must serve two distinct audiences:</p>
+<p><strong>Human stakeholders</strong>: Architects, engineers, managers who need interpretable insights for decision-making</p>
+<p><strong>Automated systems</strong>: Evaluation pipelines, governance tools, generation systems that need structured, machine-parsable data</p>
+<p>To serve both audiences effectively, the evaluation framework defines a <strong>dual-format reporting system</strong> that produces complementary human-readable and machine-readable outputs.</p>
+<p>Objects<br>
+Evaluation reports</p>
+<p>States<br>
+Human-readable, machine-readable</p>
+<p>Actions<br>
+Generate structured outputs</p>
+<p>Flows</p>
+<p>Evaluation Results<br>
+→ Report Generation</p>
+<p>Parameters</p>
+<p>Report schema</p>
+<p>Constraints</p>
+<p>Traceability</p>
+</section>
+<section id="human-readable-report-structure" class="level3" data-number="23.4.2">
+<h3 data-number="23.4.2" class="anchored" data-anchor-id="human-readable-report-structure"><span class="header-section-number">23.4.2</span> Human-Readable Report Structure</h3>
+<p>Human-readable reports are designed for readability, interpretability, and decision support. They transform quantitative evaluation data into qualitative insights.</p>
+<p><strong>Report Sections</strong>:</p>
+<p><strong>Executive Summary</strong> - Architecture name and version - Overall AQL level and score - Critical findings summary - Primary recommendations</p>
+<p><strong>Architecture Overview</strong> - System purpose and scope - Key architectural decisions - Component structure summary - Technology stack (if relevant)</p>
+<p><strong>Metric Results</strong> - Overall score breakdown - Category scores (modularity, contracts, data, workflows, constraints) - Key metric values with interpretation - Trend analysis (if historical data available)</p>
+<p><strong>Gate Status</strong> - Hard gate pass/fail status - Soft gate warnings - AQL qualification status - Blocking issues (if any)</p>
+<p><strong>Detailed Findings</strong> - Issues (sorted by severity) - Risks (sorted by likelihood and impact) - Opportunities (sorted by potential benefit) - Each finding includes: - Type and severity - Description and context - Affected components - Supporting evidence - Impact assessment</p>
+<p><strong>Tradeoff Analysis</strong> - Identified tradeoffs - Quantified impacts - Business implications - Recommended considerations</p>
+<p><strong>Recommended Actions</strong> - Prioritized action list - Each action includes: - Description - Expected impact - Implementation effort - Dependencies - Success criteria</p>
+<p><strong>Appendices</strong> - Detailed metric calculations - Evidence references - Supporting analysis - Historical comparisons</p>
+<p><strong>Format Characteristics</strong>: - Clear visual hierarchy - Executive summary for quick scanning - Detail levels for different stakeholders - Actionable recommendations - Professional formatting suitable for presentation</p>
+</section>
+<section id="machine-readable-report-structure" class="level3" data-number="23.4.3">
+<h3 data-number="23.4.3" class="anchored" data-anchor-id="machine-readable-report-structure"><span class="header-section-number">23.4.3</span> Machine-Readable Report Structure</h3>
+<p>Machine-readable reports are designed for automation, integration, and programmatic analysis. They transform evaluation data into structured formats suitable for processing by tools and systems.</p>
+<p><strong>Supported Formats</strong>: - JSON (for web APIs and modern tooling) - YAML (for configuration and DevOps pipelines) - XML (for legacy system integration) - Protocol Buffers (for high-performance scenarios)</p>
+<p><strong>Report Schema</strong>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">evaluation_report</span><span class="kw">:</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">metadata</span><span class="kw">:</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">blueprint_id</span><span class="kw">:</span><span class="at"> </span><span class="st">"string"</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">blueprint_version</span><span class="kw">:</span><span class="at"> </span><span class="st">"string"</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">evaluation_timestamp</span><span class="kw">:</span><span class="at"> </span><span class="st">"ISO 8601 timestamp"</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">evaluation_version</span><span class="kw">:</span><span class="at"> </span><span class="st">"string"</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">summary</span><span class="kw">:</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">aql_level</span><span class="kw">:</span><span class="at"> </span><span class="st">"AQL-0|AQL-1|AQL-2|AQL-3|AQL-4"</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">overall_score</span><span class="kw">:</span><span class="at"> </span><span class="st">"float (0.0-1.0)"</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">critical_findings_count</span><span class="kw">:</span><span class="at"> </span><span class="st">"integer"</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">blocking_gates</span><span class="kw">:</span><span class="at"> </span><span class="st">"array of gate IDs"</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">metrics</span><span class="kw">:</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">category_scores</span><span class="kw">:</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">category_name</span><span class="kw">:</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">score</span><span class="kw">:</span><span class="at"> </span><span class="st">"float (0.0-1.0)"</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">metric_breakdown</span><span class="kw">:</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">metric_name</span><span class="kw">:</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">value</span><span class="kw">:</span><span class="at"> </span><span class="st">"float or string"</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">weight</span><span class="kw">:</span><span class="at"> </span><span class="st">"float"</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">threshold</span><span class="kw">:</span><span class="at"> </span><span class="st">"float"</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">interpretation</span><span class="kw">:</span><span class="at"> </span><span class="st">"string"</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">gates</span><span class="kw">:</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">hard_gates</span><span class="kw">:</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">gate_id</span><span class="kw">:</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">name</span><span class="kw">:</span><span class="at"> </span><span class="st">"string"</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">status</span><span class="kw">:</span><span class="at"> </span><span class="st">"passed|failed"</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">conditions</span><span class="kw">:</span><span class="at"> </span><span class="st">"array of condition objects"</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">soft_gates</span><span class="kw">:</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">gate_id</span><span class="kw">:</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">name</span><span class="kw">:</span><span class="at"> </span><span class="st">"string"</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">status</span><span class="kw">:</span><span class="at"> </span><span class="st">"passed|warning|failed"</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">conditions</span><span class="kw">:</span><span class="at"> </span><span class="st">"array of condition objects"</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">findings</span><span class="kw">:</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">issues</span><span class="kw">:</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">type</span><span class="kw">:</span><span class="at"> </span><span class="st">"string"</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">severity</span><span class="kw">:</span><span class="at"> </span><span class="st">"critical|high|medium|low"</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">description</span><span class="kw">:</span><span class="at"> </span><span class="st">"string"</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">affected_components</span><span class="kw">:</span><span class="at"> </span><span class="st">"array of component IDs"</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">evidence</span><span class="kw">:</span><span class="at"> </span><span class="st">"array of evidence references"</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">recommendation</span><span class="kw">:</span><span class="at"> </span><span class="st">"string"</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">risks</span><span class="kw">:</span></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">type</span><span class="kw">:</span><span class="at"> </span><span class="st">"string"</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">likelihood</span><span class="kw">:</span><span class="at"> </span><span class="st">"high|medium|low"</span></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">impact</span><span class="kw">:</span><span class="at"> </span><span class="st">"high|medium|low"</span></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">description</span><span class="kw">:</span><span class="at"> </span><span class="st">"string"</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">affected_components</span><span class="kw">:</span><span class="at"> </span><span class="st">"array of component IDs"</span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">mitigation</span><span class="kw">:</span><span class="at"> </span><span class="st">"string"</span></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">opportunities</span><span class="kw">:</span></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">type</span><span class="kw">:</span><span class="at"> </span><span class="st">"string"</span></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">potential_benefit</span><span class="kw">:</span><span class="at"> </span><span class="st">"string"</span></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">description</span><span class="kw">:</span><span class="at"> </span><span class="st">"string"</span></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">affected_components</span><span class="kw">:</span><span class="at"> </span><span class="st">"array of component IDs"</span></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">implementation_effort</span><span class="kw">:</span><span class="at"> </span><span class="st">"string"</span></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">actions</span><span class="kw">:</span></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">action_id</span><span class="kw">:</span><span class="at"> </span><span class="st">"string"</span></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">type</span><span class="kw">:</span><span class="at"> </span><span class="st">"fix|mitigate|optimize|verify"</span></span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">priority</span><span class="kw">:</span><span class="at"> </span><span class="st">"critical|high|medium|low"</span></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">description</span><span class="kw">:</span><span class="at"> </span><span class="st">"string"</span></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">expected_impact</span><span class="kw">:</span><span class="at"> </span><span class="st">"string"</span></span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">implementation_effort</span><span class="kw">:</span><span class="at"> </span><span class="st">"string"</span></span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">dependencies</span><span class="kw">:</span><span class="at"> </span><span class="st">"array of action IDs"</span></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">success_criteria</span><span class="kw">:</span><span class="at"> </span><span class="st">"array of criteria"</span></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">maturity_levels</span><span class="kw">:</span></span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">em_level</span><span class="kw">:</span><span class="at"> </span><span class="st">"EML-0|EML-1|EML-2|EML-3|EML-4"</span></span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">crl_level</span><span class="kw">:</span><span class="at"> </span><span class="st">"CRL-0|CRL-1|CRL-2|CRL-3|CRL-4"</span></span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">aql_level</span><span class="kw">:</span><span class="at"> </span><span class="st">"AQL-0|AQL-1|AQL-2|AQL-3|AQL-4"</span></span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">evidence</span><span class="kw">:</span></span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">coverage_ratio</span><span class="kw">:</span><span class="at"> </span><span class="st">"float (0.0-1.0)"</span></span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">verified_fields</span><span class="kw">:</span><span class="at"> </span><span class="st">"integer"</span></span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">inferred_fields</span><span class="kw">:</span><span class="at"> </span><span class="st">"integer"</span></span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">unknown_fields</span><span class="kw">:</span><span class="at"> </span><span class="st">"integer"</span></span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">evidence_references</span><span class="kw">:</span><span class="at"> </span><span class="st">"array of evidence objects"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Format Characteristics</strong>: - Strict schema validation - Machine-parsable structure - Complete evaluation data - Traceability references - Version-controlled schema</p>
+</section>
+<section id="integration-use-cases" class="level3" data-number="23.4.4">
+<h3 data-number="23.4.4" class="anchored" data-anchor-id="integration-use-cases"><span class="header-section-number">23.4.4</span> Integration Use Cases</h3>
+<p><strong>Human-readable reports</strong> support: - Architecture review meetings - Governance decisions - Stakeholder communication - Design discussions - Educational purposes</p>
+<p><strong>Machine-readable reports</strong> support: - Automated evaluation pipelines - Continuous architecture validation - Architecture repositories - Longitudinal analysis - Integration with CI/CD pipelines - Automated generation workflows</p>
+</section>
+<section id="report-generation-workflow" class="level3" data-number="23.4.5">
+<h3 data-number="23.4.5" class="anchored" data-anchor-id="report-generation-workflow"><span class="header-section-number">23.4.5</span> Report Generation Workflow</h3>
+<p>Report generation follows this process:</p>
+<ol type="1">
+<li><strong>Evaluation Execution</strong>: Metrics computed, gates validated, findings identified</li>
+<li><strong>Data Structuring</strong>: Results organized into report schema</li>
+<li><strong>Human-Readable Formatting</strong>: Data transformed into narrative reports</li>
+<li><strong>Machine-Readable Export</strong>: Data exported in structured formats</li>
+<li><strong>Quality Validation</strong>: Reports validated for completeness and accuracy</li>
+<li><strong>Distribution</strong>: Reports delivered to appropriate audiences</li>
+</ol>
+<p>Objects<br>
+Report generation pipeline</p>
+<p>States<br>
+Evaluating, formatting, validating, distributing</p>
+<p>Actions<br>
+Generate reports</p>
+<p>Flows</p>
+<p>Evaluation Results<br>
+→ Data Structuring<br>
+→ Dual-Format Generation<br>
+→ Validation<br>
+→ Distribution</p>
+<p>Parameters</p>
+<p>Report schema Formatting rules Validation rules</p>
+</section>
+<section id="report-customization" class="level3" data-number="23.4.6">
+<h3 data-number="23.4.6" class="anchored" data-anchor-id="report-customization"><span class="header-section-number">23.4.6</span> Report Customization</h3>
+<p>Organizations can customize reports to meet specific needs:</p>
+<p><strong>Customization Options</strong>: - Add organization-specific metrics - Include compliance frameworks - Adjust severity thresholds - Modify action prioritization - Add custom report sections - Integrate with organizational tools</p>
+<p><strong>Governance Integration</strong>: - Link reports to project management systems - Integrate with compliance workflows - Connect to architecture decision records - Support audit and regulatory requirements</p>
+<hr>
+</section>
+</section>
+<section id="summary" class="level2" data-number="23.5">
+<h2 data-number="23.5" class="anchored" data-anchor-id="summary"><span class="header-section-number">23.5</span> Summary</h2>
+<p>This chapter defined the Architecture Quality Level (AQL) framework, which transforms complex evaluation results into clear, actionable maturity levels.</p>
+<p><strong>Key Takeaways</strong>:</p>
+<ol type="1">
+<li><p><strong>Five Progressive Levels</strong>: AQL ranges from AQL-0 (unusable) to AQL-4 (generatable), each with specific readiness conditions and gate requirements.</p></li>
+<li><p><strong>Gate-Based Governance</strong>: Hard gates enforce non-negotiable requirements; soft gates encourage desirable quality attributes. Together, they create a governance mechanism for architectural progression.</p></li>
+<li><p><strong>Multi-Dimensional Maturity</strong>: AQL interacts with EML (extraction quality) and CRL (composition readiness) to provide a comprehensive view of architectural readiness.</p></li>
+<li><p><strong>Dual-Format Reporting</strong>: Evaluation results are produced in both human-readable and machine-readable formats, supporting both decision-making and automation.</p></li>
+<li><p><strong>Lifecycle Alignment</strong>: Each AQL level corresponds to specific lifecycle phases—conceptual review, implementation, composition, and automated generation.</p></li>
+</ol>
+<p><strong>Structural Framework</strong>:</p>
+<p>Objects<br>
+Architecture evaluation results</p>
+<p>States<br>
+AQL-0, AQL-1, AQL-2, AQL-3, AQL-4</p>
+<p>Actions<br>
+Classify architecture maturity</p>
+<p>Flows</p>
+<p>Evaluation Metrics<br>
+→ Gate Validation<br>
+→ AQL Classification<br>
+→ Dual-Format Reports</p>
+<p>Parameters</p>
+<p>Metric thresholds<br>
+Gate rules<br>
+Report schema</p>
+<p>Constraints</p>
+<p>Evaluation specification</p>
+<p>Through the AQL framework, architecture evaluation becomes a <strong>governance mechanism</strong> that guides architectural decisions, ensures quality standards, and enables safe progression through the system lifecycle—from design to implementation, from composition to automated generation.</p>
+<p>The following chapters will demonstrate these evaluation concepts through real-world case studies, showing how AQL classification operates in practice across different architectural domains.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter-16.html" class="pagination-link" aria-label="Chapter 16 — Human-in-the-Loop Review &amp; Calibration">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Chapter 16 — Human-in-the-Loop Review &amp; Calibration</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter-18.html" class="pagination-link" aria-label="Chapter 18 — Evaluation Case Studies">
+        <span class="nav-page-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Chapter 18 — Evaluation Case Studies</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

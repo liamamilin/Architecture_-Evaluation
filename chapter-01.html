@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; Chapter 1 — Evaluation Targets: Blueprint, Views, and Systems – Architecture_Evaluation</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter-02.html" rel="next">
+<link href="./EvaluationasanEngineering_Artifact.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-01.html">Part I — Evaluation Foundations: What Are We Measuring?</a></li><li class="breadcrumb-item"><a href="./chapter-01.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 1 — Evaluation Targets: Blueprint, Views, and Systems</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Architecture_Evaluation</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Architecture Evaluation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">front-matter</span></span>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Why Evaluation Is the Missing Science</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ReaderContract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Reader Contract</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Notation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Notation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./EvaluationasanEngineering_Artifact.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Evaluation as an Engineering Artifact</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Evaluation Foundations: What Are We Measuring?</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-01.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 1 — Evaluation Targets: Blueprint, Views, and Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 2 — The Evaluation Stack</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 3 — Tradeoffs as First-Class Objects</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Evaluation Metrics v0.1: The Scorecard</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 4 — Kernel Completeness &amp; Integrity Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 5 — Consistency Metrics (Cross-Slot Alignment)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 6 — Modularity &amp; Coupling Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 7 — Interface &amp; Contract Quality Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 8 — Data Ownership &amp; Consistency Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 9 — Workflow &amp; Control-Plane Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 10 — Constraint &amp; SLO Fitness Metrics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Spec View Evaluation: Can It Be Verified?</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 11 — Requirements Quality Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 12 — Acceptance &amp; Verification Design</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Risk, Reliability, and Trust Evaluation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 13 — Failure Modes &amp; Resilience Scoring</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Chapter 14 — Security &amp; Trust Boundaries</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Evaluation Pipeline: How to Run It Repeatably</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Chapter 15 — The Evaluation Workflow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Chapter 16 — Human-in-the-Loop Review &amp; Calibration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Chapter 17 — Levels and Gates: AQL v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Case Studies &amp; Benchmarking the Evaluation System</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Chapter 18 — Evaluation Case Studies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Chapter 19 — Building an Evaluation Benchmark Set</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Capstone — Architecture Evaluation Spec v0.1 Release</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Chapter 20 — Architecture Evaluation Spec v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Appendix A — Metrics Catalog v0.1 (YAML)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Appendix B — Scoring &amp; Weighting Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Appendix C — Gate Rules v0.1 (Hard vs Soft Gates)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix D — Evaluation Report Schema (Machine + Human)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix E — AQL Score Sheet &amp; Evaluation Templates v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-f.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix F — Smell Catalog v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-g.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix G — Comprehensive Evaluation Reports v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-evaluation-target-is-not-code-but-the-blueprint" id="toc-the-evaluation-target-is-not-code-but-the-blueprint" class="nav-link active" data-scroll-target="#the-evaluation-target-is-not-code-but-the-blueprint"><span class="header-section-number">7.1</span> 1.1 The Evaluation Target Is Not Code, but the Blueprint</a>
+  <ul class="collapse">
+  <li><a href="#the-fundamental-shift-in-evaluation-focus" id="toc-the-fundamental-shift-in-evaluation-focus" class="nav-link" data-scroll-target="#the-fundamental-shift-in-evaluation-focus"><span class="header-section-number">7.1.1</span> The Fundamental Shift in Evaluation Focus</a></li>
+  <li><a href="#blueprint-as-the-primary-architectural-model" id="toc-blueprint-as-the-primary-architectural-model" class="nav-link" data-scroll-target="#blueprint-as-the-primary-architectural-model"><span class="header-section-number">7.1.2</span> Blueprint as the Primary Architectural Model</a></li>
+  <li><a href="#why-evaluating-blueprint-matters-more-than-evaluating-code" id="toc-why-evaluating-blueprint-matters-more-than-evaluating-code" class="nav-link" data-scroll-target="#why-evaluating-blueprint-matters-more-than-evaluating-code"><span class="header-section-number">7.1.3</span> Why Evaluating Blueprint Matters More Than Evaluating Code</a></li>
+  <li><a href="#the-distinction-between-blueprint-and-code" id="toc-the-distinction-between-blueprint-and-code" class="nav-link" data-scroll-target="#the-distinction-between-blueprint-and-code"><span class="header-section-number">7.1.4</span> The Distinction Between Blueprint and Code</a></li>
+  </ul></li>
+  <li><a href="#evaluating-views-architecture-operations-security-and-spec" id="toc-evaluating-views-architecture-operations-security-and-spec" class="nav-link" data-scroll-target="#evaluating-views-architecture-operations-security-and-spec"><span class="header-section-number">7.2</span> 1.2 Evaluating Views: Architecture, Operations, Security, and Spec</a>
+  <ul class="collapse">
+  <li><a href="#the-concept-of-views" id="toc-the-concept-of-views" class="nav-link" data-scroll-target="#the-concept-of-views"><span class="header-section-number">7.2.1</span> The Concept of Views</a></li>
+  <li><a href="#the-four-core-views" id="toc-the-four-core-views" class="nav-link" data-scroll-target="#the-four-core-views"><span class="header-section-number">7.2.2</span> The Four Core Views</a></li>
+  <li><a href="#view-consistency-and-generability" id="toc-view-consistency-and-generability" class="nav-link" data-scroll-target="#view-consistency-and-generability"><span class="header-section-number">7.2.3</span> View Consistency and Generability</a></li>
+  </ul></li>
+  <li><a href="#the-three-outputs-of-evaluation" id="toc-the-three-outputs-of-evaluation" class="nav-link" data-scroll-target="#the-three-outputs-of-evaluation"><span class="header-section-number">7.3</span> 1.3 The Three Outputs of Evaluation</a>
+  <ul class="collapse">
+  <li><a href="#score-quantitative-summary-of-quality" id="toc-score-quantitative-summary-of-quality" class="nav-link" data-scroll-target="#score-quantitative-summary-of-quality"><span class="header-section-number">7.3.1</span> Score: Quantitative Summary of Quality</a></li>
+  <li><a href="#findings-qualitative-discovery-of-issues" id="toc-findings-qualitative-discovery-of-issues" class="nav-link" data-scroll-target="#findings-qualitative-discovery-of-issues"><span class="header-section-number">7.3.2</span> Findings: Qualitative Discovery of Issues</a></li>
+  <li><a href="#actions-executable-improvement-path" id="toc-actions-executable-improvement-path" class="nav-link" data-scroll-target="#actions-executable-improvement-path"><span class="header-section-number">7.3.3</span> Actions: Executable Improvement Path</a></li>
+  <li><a href="#the-diagnostic-function-of-evaluation" id="toc-the-diagnostic-function-of-evaluation" class="nav-link" data-scroll-target="#the-diagnostic-function-of-evaluation"><span class="header-section-number">7.3.4</span> The Diagnostic Function of Evaluation</a></li>
+  </ul></li>
+  <li><a href="#the-boundary-of-evaluation-exposing-tradeoffs-without-making-business-decisions" id="toc-the-boundary-of-evaluation-exposing-tradeoffs-without-making-business-decisions" class="nav-link" data-scroll-target="#the-boundary-of-evaluation-exposing-tradeoffs-without-making-business-decisions"><span class="header-section-number">7.4</span> 1.4 The Boundary of Evaluation: Exposing Tradeoffs Without Making Business Decisions</a>
+  <ul class="collapse">
+  <li><a href="#the-scope-of-architecture-evaluation" id="toc-the-scope-of-architecture-evaluation" class="nav-link" data-scroll-target="#the-scope-of-architecture-evaluation"><span class="header-section-number">7.4.1</span> The Scope of Architecture Evaluation</a></li>
+  <li><a href="#the-role-of-evaluation-making-tradeoffs-explicit" id="toc-the-role-of-evaluation-making-tradeoffs-explicit" class="nav-link" data-scroll-target="#the-role-of-evaluation-making-tradeoffs-explicit"><span class="header-section-number">7.4.2</span> The Role of Evaluation: Making Tradeoffs Explicit</a></li>
+  <li><a href="#collaboration-between-evaluation-and-business-decisions" id="toc-collaboration-between-evaluation-and-business-decisions" class="nav-link" data-scroll-target="#collaboration-between-evaluation-and-business-decisions"><span class="header-section-number">7.4.3</span> Collaboration Between Evaluation and Business Decisions</a></li>
+  </ul></li>
+  <li><a href="#the-principle-of-evaluability-every-field-must-be-traceable" id="toc-the-principle-of-evaluability-every-field-must-be-traceable" class="nav-link" data-scroll-target="#the-principle-of-evaluability-every-field-must-be-traceable"><span class="header-section-number">7.5</span> 1.5 The Principle of Evaluability: Every Field Must Be Traceable</a>
+  <ul class="collapse">
+  <li><a href="#the-foundation-of-credible-evaluation" id="toc-the-foundation-of-credible-evaluation" class="nav-link" data-scroll-target="#the-foundation-of-credible-evaluation"><span class="header-section-number">7.5.1</span> The Foundation of Credible Evaluation</a></li>
+  <li><a href="#evidence-types-and-their-role" id="toc-evidence-types-and-their-role" class="nav-link" data-scroll-target="#evidence-types-and-their-role"><span class="header-section-number">7.5.2</span> Evidence Types and Their Role</a></li>
+  <li><a href="#evidence-status-classification" id="toc-evidence-status-classification" class="nav-link" data-scroll-target="#evidence-status-classification"><span class="header-section-number">7.5.3</span> Evidence Status Classification</a></li>
+  <li><a href="#the-evidence-ratio-metric" id="toc-the-evidence-ratio-metric" class="nav-link" data-scroll-target="#the-evidence-ratio-metric"><span class="header-section-number">7.5.4</span> The Evidence Ratio Metric</a></li>
+  <li><a href="#evaluability-as-a-quality-attribute" id="toc-evaluability-as-a-quality-attribute" class="nav-link" data-scroll-target="#evaluability-as-a-quality-attribute"><span class="header-section-number">7.5.5</span> Evaluability as a Quality Attribute</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">7.6</span> Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-01.html">Part I — Evaluation Foundations: What Are We Measuring?</a></li><li class="breadcrumb-item"><a href="./chapter-01.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 1 — Evaluation Targets: Blueprint, Views, and Systems</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 1 — Evaluation Targets: Blueprint, Views, and Systems</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Architecture evaluation operates at a critical juncture in the system lifecycle. It sits between design intent and implementation reality, serving as the bridge that transforms architectural vision into verifiable quality.</p>
+<p>Before defining metrics, scoring models, or gate rules, it is essential to establish a fundamental question: <strong>What, exactly, is being evaluated?</strong></p>
+<p>The answer to this question determines the entire evaluation framework. If we evaluate code, we measure implementation quality. If we evaluate runtime systems, we measure operational behavior. But if we evaluate architecture itself, we measure the structural foundations upon which both implementation and operation depend.</p>
+<p>This chapter defines the evaluation targets and establishes the structural boundaries of architecture evaluation.</p>
+<hr>
+<section id="the-evaluation-target-is-not-code-but-the-blueprint" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="the-evaluation-target-is-not-code-but-the-blueprint"><span class="header-section-number">7.1</span> 1.1 The Evaluation Target Is Not Code, but the Blueprint</h2>
+<section id="the-fundamental-shift-in-evaluation-focus" class="level3" data-number="7.1.1">
+<h3 data-number="7.1.1" class="anchored" data-anchor-id="the-fundamental-shift-in-evaluation-focus"><span class="header-section-number">7.1.1</span> The Fundamental Shift in Evaluation Focus</h3>
+<p>In traditional software engineering, evaluation typically targets one of three objects:</p>
+<p><strong>Code</strong>: Examining source code for quality patterns, bugs, or performance characteristics</p>
+<p><strong>Implementation</strong>: Analyzing built systems for correctness, efficiency, or reliability</p>
+<p><strong>Operations</strong>: Measuring running systems for throughput, latency, availability, or resource utilization</p>
+<p>Each of these approaches evaluates systems that already exist. They assess what has been built.</p>
+<p>Architecture evaluation operates earlier in the lifecycle. It evaluates systems that are being designed.</p>
+<p>The evaluation target is therefore not the implementation but the <strong>Blueprint</strong>—the structured representation that captures architectural intention before code is written.</p>
+</section>
+<section id="blueprint-as-the-primary-architectural-model" class="level3" data-number="7.1.2">
+<h3 data-number="7.1.2" class="anchored" data-anchor-id="blueprint-as-the-primary-architectural-model"><span class="header-section-number">7.1.2</span> Blueprint as the Primary Architectural Model</h3>
+<p>A Blueprint is a structured artifact that represents system architecture as explicit, analyzable elements. Unlike informal diagrams or narrative descriptions, a Blueprint contains:</p>
+<p><strong>Structural Elements</strong>: - Components and their boundaries - Interfaces and contracts - Data entities and ownership - Workflows and control flows - Constraints and operational expectations</p>
+<p><strong>Relationships</strong>: - Dependencies between components - Data flows across services - Control flow in workflows - Traceability from requirements to capabilities</p>
+<p><strong>Evidence</strong>: - Design rationale - Architecture decision records - Verification artifacts - Tradeoff documentation</p>
+<p>Objects<br>
+Blueprint components</p>
+<p>States<br>
+Declared, linked, constrained</p>
+<p>Actions<br>
+Inspect relationships</p>
+<p>Flows</p>
+<p>Capabilities<br>
+→ Components<br>
+→ Interfaces<br>
+→ Workflows<br>
+→ Constraints</p>
+<p>Parameters</p>
+<p>Ownership definitions<br>
+Interface contracts</p>
+<p>Constraints</p>
+<p>Structural consistency</p>
+<p>The Blueprint serves as the <strong>canonical representation of architectural intention</strong>. Code may evolve, implementations may change, but the Blueprint captures the intended system structure in a stable, analyzable form.</p>
+</section>
+<section id="why-evaluating-blueprint-matters-more-than-evaluating-code" class="level3" data-number="7.1.3">
+<h3 data-number="7.1.3" class="anchored" data-anchor-id="why-evaluating-blueprint-matters-more-than-evaluating-code"><span class="header-section-number">7.1.3</span> Why Evaluating Blueprint Matters More Than Evaluating Code</h3>
+<p>Evaluating the Blueprint, rather than code or runtime systems, provides several critical advantages.</p>
+<p><strong>Early Detection of Structural Problems</strong>:</p>
+<p>Structural issues can be detected before implementation begins:</p>
+<ul>
+<li>Unclear data ownership leading to conflicting updates</li>
+<li>Hidden coupling creating unbounded failure propagation</li>
+<li>Missing interfaces forcing undocumented dependencies</li>
+<li>Inconsistent constraints violating operational feasibility</li>
+</ul>
+<p>When these problems are discovered in code, fixing them requires expensive refactoring. When discovered in Blueprints, they are resolved through design refinement.</p>
+<p><strong>Technology Independence</strong>:</p>
+<p>Evaluation focuses on structural properties that apply regardless of technology choices:</p>
+<ul>
+<li>Boundary clarity matters whether using microservices or monoliths</li>
+<li>Interface quality matters whether using REST, GraphQL, or gRPC</li>
+<li>Coupling analysis applies whether using synchronous or asynchronous communication</li>
+</ul>
+<p>This allows evaluation rules to remain stable across technology evolution.</p>
+<p><strong>Automation Compatibility</strong>:</p>
+<p>Blueprints are structured artifacts with explicit schemas. This enables:</p>
+<ul>
+<li>Automatic metric computation</li>
+<li>Consistent evaluation across systems</li>
+<li>Reproducible quality assessments</li>
+<li>Integration with design tools and governance systems</li>
+</ul>
+<p><strong>Composition Readiness</strong>:</p>
+<p>Blueprint evaluation is essential for system composition:</p>
+<ul>
+<li>Interface compatibility can be verified before integration</li>
+<li>Constraint conflicts can be detected in advance</li>
+<li>Composition risks can be quantified systematically</li>
+</ul>
+<p>Without Blueprint evaluation, composition remains speculative.</p>
+</section>
+<section id="the-distinction-between-blueprint-and-code" class="level3" data-number="7.1.4">
+<h3 data-number="7.1.4" class="anchored" data-anchor-id="the-distinction-between-blueprint-and-code"><span class="header-section-number">7.1.4</span> The Distinction Between Blueprint and Code</h3>
+<p>It is crucial to understand the fundamental distinction:</p>
+<p>Code represents <strong>implementation reality</strong>—how the system is actually constructed in source code and deployment artifacts.</p>
+<p>Blueprint represents <strong>architectural intention</strong>—how the system is intended to be organized according to design decisions.</p>
+<p>Architecture evaluation focuses on the latter.</p>
+<p>This does not mean that implementation is unimportant. However, implementation follows architectural structure. If the Blueprint contains fundamental structural flaws, no amount of careful coding can fully compensate.</p>
+<p>Evaluating the Blueprint ensures that the foundation is sound before implementation begins.</p>
+<hr>
+</section>
+</section>
+<section id="evaluating-views-architecture-operations-security-and-spec" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="evaluating-views-architecture-operations-security-and-spec"><span class="header-section-number">7.2</span> 1.2 Evaluating Views: Architecture, Operations, Security, and Spec</h2>
+<section id="the-concept-of-views" class="level3" data-number="7.2.1">
+<h3 data-number="7.2.1" class="anchored" data-anchor-id="the-concept-of-views"><span class="header-section-number">7.2.1</span> The Concept of Views</h3>
+<p>A Blueprint represents the system as a unified model, but different stakeholders observe and interact with architecture from different perspectives:</p>
+<p><strong>Architects</strong> focus on structural organization and design patterns</p>
+<p><strong>Operations engineers</strong> focus on deployment, monitoring, and reliability</p>
+<p><strong>Security engineers</strong> focus on trust boundaries and access control</p>
+<p><strong>Product managers</strong> focus on requirements and acceptance criteria</p>
+<p>Each perspective requires a different representation of the same underlying system.</p>
+<p>Views are <strong>projections of the Blueprint</strong> that expose specific aspects relevant to particular stakeholders while maintaining consistency with the underlying model.</p>
+<p>Objects<br>
+Blueprint</p>
+<p>States<br>
+Projected views</p>
+<p>Actions<br>
+Transform blueprint structure into perspective-specific representations</p>
+<p>Flows</p>
+<p>Blueprint<br>
+→ View Projection<br>
+→ View Evaluation</p>
+<p>Parameters</p>
+<p>Projection rules</p>
+<p>Constraints</p>
+<p>Consistency with blueprint</p>
+</section>
+<section id="the-four-core-views" class="level3" data-number="7.2.2">
+<h3 data-number="7.2.2" class="anchored" data-anchor-id="the-four-core-views"><span class="header-section-number">7.2.2</span> The Four Core Views</h3>
+<p>This framework defines four core views that collectively represent the complete system architecture.</p>
+<section id="architecture-view" class="level4" data-number="7.2.2.1">
+<h4 data-number="7.2.2.1" class="anchored" data-anchor-id="architecture-view"><span class="header-section-number">7.2.2.1</span> Architecture View</h4>
+<p>The Architecture View focuses on the structural organization of the system.</p>
+<p><strong>Key Elements</strong>: - Components and their boundaries - Interface definitions and contracts - Dependency relationships - Modularity and coupling patterns</p>
+<p><strong>Evaluation Focus</strong>: - Boundary clarity and responsibility cohesion - Dependency direction and cycle detection - Interface surface area and complexity - Change impact radius</p>
+<p><strong>Stakeholders</strong>: Architects, system designers, technical leads</p>
+<p>Objects<br>
+Components, interfaces</p>
+<p>States<br>
+Connected, dependent</p>
+<p>Actions<br>
+Analyze structure</p>
+<p>Flows</p>
+<p>Component Graph<br>
+→ Coupling Metrics<br>
+→ Modularity Score</p>
+</section>
+<section id="operations-view" class="level4" data-number="7.2.2.2">
+<h4 data-number="7.2.2.2" class="anchored" data-anchor-id="operations-view"><span class="header-section-number">7.2.2.2</span> Operations View</h4>
+<p>The Operations View focuses on the system’s operational behavior and supportability.</p>
+<p><strong>Key Elements</strong>: - Deployment topology and boundaries - Monitoring and observability mechanisms - Scaling strategies and resource limits - Operational workflows and recovery procedures</p>
+<p><strong>Evaluation Focus</strong>: - Monitoring coverage and traceability - Failure detection and containment capability - Recovery mechanism completeness - Operational control unity</p>
+<p><strong>Stakeholders</strong>: Site reliability engineers, DevOps teams, operations managers</p>
+<p>Objects<br>
+Operational components</p>
+<p>States<br>
+Observable, manageable</p>
+<p>Actions<br>
+Evaluate operational readiness</p>
+<p>Flows</p>
+<p>Workflow<br>
+→ Monitoring Points<br>
+→ Observability Coverage</p>
+</section>
+<section id="security-view" class="level4" data-number="7.2.2.3">
+<h4 data-number="7.2.2.3" class="anchored" data-anchor-id="security-view"><span class="header-section-number">7.2.2.3</span> Security View</h4>
+<p>The Security View represents trust boundaries and access control structures.</p>
+<p><strong>Key Elements</strong>: - Trust zones and their boundaries - Authentication and authorization mechanisms - Secret management and credential handling - Data classification and access policies</p>
+<p><strong>Evaluation Focus</strong>: - Trust boundary mapping and coverage - Authentication and authorization posture - Secret handling readiness - Data access boundary enforcement</p>
+<p><strong>Stakeholders</strong>: Security engineers, compliance officers, risk managers</p>
+<p>Objects<br>
+Trust zones, identity systems</p>
+<p>States<br>
+Protected, exposed</p>
+<p>Actions<br>
+Validate boundary definitions</p>
+<p>Flows</p>
+<p>Request Flow<br>
+→ Authentication<br>
+→ Authorization<br>
+→ Resource Access</p>
+</section>
+<section id="spec-view" class="level4" data-number="7.2.2.4">
+<h4 data-number="7.2.2.4" class="anchored" data-anchor-id="spec-view"><span class="header-section-number">7.2.2.4</span> Spec View</h4>
+<p>The Spec View represents requirements and acceptance criteria.</p>
+<p>Unlike other views that describe structure and behavior, the Spec View describes <strong>what the system must achieve</strong>—the functional and non-functional goals that drive architectural decisions.</p>
+<p><strong>Key Elements</strong>: - Functional requirements - Non-functional requirements (performance, security, compliance) - Acceptance criteria - Verification mechanisms</p>
+<p><strong>Evaluation Focus</strong>: - Requirement clarity and ambiguity - Traceability to architectural elements - Testability and verifiability - Scope definition and boundary clarity</p>
+<p><strong>Stakeholders</strong>: Product managers, business analysts, QA teams</p>
+<p>Objects<br>
+Requirements</p>
+<p>States<br>
+Defined, verifiable</p>
+<p>Actions<br>
+Trace requirement relationships</p>
+<p>Flows</p>
+<p>Requirement<br>
+→ Capability<br>
+→ Workflow<br>
+→ Interface</p>
+</section>
+</section>
+<section id="view-consistency-and-generability" class="level3" data-number="7.2.3">
+<h3 data-number="7.2.3" class="anchored" data-anchor-id="view-consistency-and-generability"><span class="header-section-number">7.2.3</span> View Consistency and Generability</h3>
+<p>Views are not independent documents. They are projections of a single Blueprint, which means they must remain consistent:</p>
+<ul>
+<li>A capability declared in the Spec View must appear in the Architecture View</li>
+<li>An interface defined in the Architecture View must appear in the Operations View</li>
+<li>A trust boundary identified in the Security View must align with component boundaries in the Architecture View</li>
+</ul>
+<p>View consistency evaluation ensures that different perspectives describe a coherent system rather than conflicting realities.</p>
+<p>Furthermore, high-quality Blueprints must support <strong>automatic view generation</strong>. If the Blueprint contains complete, structured information, all four views should be generable without manual effort.</p>
+<p>View generability is therefore a key metric of Blueprint completeness and quality.</p>
+<hr>
+</section>
+</section>
+<section id="the-three-outputs-of-evaluation" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="the-three-outputs-of-evaluation"><span class="header-section-number">7.3</span> 1.3 The Three Outputs of Evaluation</h2>
+<p>Architecture evaluation is not merely a scoring exercise. It produces structured outputs that guide design decisions and architectural improvement.</p>
+<p>These outputs fall into three categories, each serving a distinct purpose.</p>
+<p>Objects<br>
+Evaluation results</p>
+<p>States<br>
+Computed, interpreted</p>
+<p>Actions<br>
+Report results</p>
+<p>Flows</p>
+<p>Metrics<br>
+→ Scores<br>
+→ Findings<br>
+→ Actions</p>
+<p>Parameters</p>
+<p>Evaluation thresholds</p>
+<p>Constraints</p>
+<p>Traceability</p>
+<section id="score-quantitative-summary-of-quality" class="level3" data-number="7.3.1">
+<h3 data-number="7.3.1" class="anchored" data-anchor-id="score-quantitative-summary-of-quality"><span class="header-section-number">7.3.1</span> Score: Quantitative Summary of Quality</h3>
+<p>Scores provide a numerical representation of architectural quality within specific dimensions.</p>
+<p><strong>Score Types</strong>:</p>
+<p><strong>Metric Score</strong>: Result of a single measurement metric - Example: Boundary Clarity = 0.85</p>
+<p><strong>Category Score</strong>: Aggregated score for related metrics - Example: Modularity Score = 0.78 (aggregated from boundary clarity, coupling, and interface metrics)</p>
+<p><strong>View Score</strong>: Quality score for a specific view - Example: Security View Score = 0.92</p>
+<p><strong>Overall Architecture Score</strong>: Global quality assessment - Example: Overall AQL Score = 0.81</p>
+<p><strong>Purpose of Scores</strong>:</p>
+<p>Scores enable: - Comparison between different architectures - Governance policies based on minimum quality thresholds - Trend analysis of architectural quality over time - Objective criteria for architecture approval</p>
+</section>
+<section id="findings-qualitative-discovery-of-issues" class="level3" data-number="7.3.2">
+<h3 data-number="7.3.2" class="anchored" data-anchor-id="findings-qualitative-discovery-of-issues"><span class="header-section-number">7.3.2</span> Findings: Qualitative Discovery of Issues</h3>
+<p>Scores summarize quality but do not explain why quality is high or low. Findings provide the explanatory layer.</p>
+<p><strong>Finding Types</strong>:</p>
+<p><strong>Issues</strong>: Clear structural problems or defects - Examples: - Missing data ownership declarations - Circular dependencies between services - Incomplete interface contracts - Undefined trust boundaries</p>
+<p><strong>Risks</strong>: Potential problems that may manifest under certain conditions - Examples: - Cascading failure risk from tight coupling - Dual-write risk in data ownership - Performance risk from synchronous dependencies - Security risk from unauthenticated interfaces</p>
+<p><strong>Opportunities</strong>: Areas where architectural quality can be improved - Examples: - Simplification opportunities through interface consolidation - Optimization opportunities through workflow redesign - Standardization opportunities through consistent patterns</p>
+<p><strong>Finding Structure</strong>:</p>
+<p>Each finding includes: - <strong>Type</strong>: Issue, Risk, or Opportunity - <strong>Severity</strong>: Critical, High, Medium, Low - <strong>Description</strong>: Clear explanation of the problem - <strong>Affected Elements</strong>: Specific components or fields - <strong>Evidence</strong>: Architectural evidence supporting the finding - <strong>Impact</strong>: Consequences for system behavior or quality - <strong>Recommendations</strong>: Suggested remediation actions</p>
+</section>
+<section id="actions-executable-improvement-path" class="level3" data-number="7.3.3">
+<h3 data-number="7.3.3" class="anchored" data-anchor-id="actions-executable-improvement-path"><span class="header-section-number">7.3.3</span> Actions: Executable Improvement Path</h3>
+<p>Findings identify problems, but actions provide the path to resolution.</p>
+<p><strong>Action Types</strong>:</p>
+<p><strong>Fix Actions</strong>: Correct identified issues - Example: “Introduce explicit data ownership for user profile entity”</p>
+<p><strong>Mitigate Actions</strong>: Reduce identified risks - Example: “Implement circuit breakers to limit cascading failure risk”</p>
+<p><strong>Optimize Actions</strong>: Seize improvement opportunities - Example: “Consolidate duplicate interfaces to reduce surface area”</p>
+<p><strong>Verify Actions</strong>: Validate evaluation results - Example: “Manually review automated findings for false positives”</p>
+<p><strong>Action Prioritization</strong>:</p>
+<p>Actions are prioritized based on: - <strong>Impact</strong>: Potential improvement to architectural quality - <strong>Cost</strong>: Resources and time required for implementation - <strong>Dependencies</strong>: Relationships between actions - <strong>Urgency</strong>: Time windows and business pressure</p>
+<p><strong>Action Specifications</strong>:</p>
+<p>Each action should be specific enough to enable: - Clear assignment of responsibility - Unambiguous implementation steps - Verifiable completion criteria - Measurable expected impact</p>
+</section>
+<section id="the-diagnostic-function-of-evaluation" class="level3" data-number="7.3.4">
+<h3 data-number="7.3.4" class="anchored" data-anchor-id="the-diagnostic-function-of-evaluation"><span class="header-section-number">7.3.4</span> The Diagnostic Function of Evaluation</h3>
+<p>Architecture evaluation functions as a <strong>diagnostic system</strong>, not merely a scoring mechanism.</p>
+<p>The three outputs work together:</p>
+<ul>
+<li><strong>Scores</strong> provide rapid quality assessment</li>
+<li><strong>Findings</strong> explain the reasons behind scores</li>
+<li><strong>Actions</strong> provide the improvement path</li>
+</ul>
+<p>Together, they transform evaluation from a measurement exercise into a tool for architectural improvement.</p>
+<hr>
+</section>
+</section>
+<section id="the-boundary-of-evaluation-exposing-tradeoffs-without-making-business-decisions" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="the-boundary-of-evaluation-exposing-tradeoffs-without-making-business-decisions"><span class="header-section-number">7.4</span> 1.4 The Boundary of Evaluation: Exposing Tradeoffs Without Making Business Decisions</h2>
+<section id="the-scope-of-architecture-evaluation" class="level3" data-number="7.4.1">
+<h3 data-number="7.4.1" class="anchored" data-anchor-id="the-scope-of-architecture-evaluation"><span class="header-section-number">7.4.1</span> The Scope of Architecture Evaluation</h3>
+<p>Architecture evaluation has a clearly defined scope. It evaluates <strong>structural properties of systems</strong>, but it does not determine business strategy, technology choices, or organizational priorities.</p>
+<p>This boundary is crucial. Without it, evaluation would attempt to make decisions that belong outside its domain, overstepping its expertise and authority.</p>
+<p><strong>What Evaluation Does</strong>:</p>
+<p>Evaluation analyzes: - Whether architectural structure is complete and consistent - Whether interfaces are well-defined and compatible - Whether data ownership is clear and unambiguous - Whether workflows are coherent and observable - Whether constraints are verifiable and satisfied - Whether risks are identified and manageable</p>
+<p><strong>What Evaluation Does Not Do</strong>:</p>
+<p>Evaluation does not determine: - Which technology stack is appropriate - Whether latency or throughput should be prioritized - Whether security or usability should receive more emphasis - Whether the system should be built as microservices or monolith - Whether the cost of a particular architectural choice is acceptable</p>
+<p>These decisions involve business context, organizational capabilities, market conditions, and strategic priorities—factors that lie outside the scope of structural evaluation.</p>
+</section>
+<section id="the-role-of-evaluation-making-tradeoffs-explicit" class="level3" data-number="7.4.2">
+<h3 data-number="7.4.2" class="anchored" data-anchor-id="the-role-of-evaluation-making-tradeoffs-explicit"><span class="header-section-number">7.4.2</span> The Role of Evaluation: Making Tradeoffs Explicit</h3>
+<p>Architecture is fundamentally about tradeoffs. Every design choice involves competing objectives:</p>
+<ul>
+<li><strong>Latency vs Throughput</strong>: Low latency often reduces throughput</li>
+<li><strong>Consistency vs Availability</strong>: Strong consistency often reduces availability</li>
+<li><strong>Security vs Usability</strong>: Strong security often increases user friction</li>
+<li><strong>Cost vs Performance</strong>: Lower costs often limit performance</li>
+<li><strong>Simplicity vs Flexibility</strong>: Simple designs often reduce adaptability</li>
+</ul>
+<p>These tradeoffs cannot be resolved by structural analysis alone. They depend on business context, user requirements, organizational priorities, and strategic objectives.</p>
+<p><strong>However, evaluation has a crucial role</strong>:</p>
+<p>It does not determine which tradeoff is correct, but it makes the consequences of tradeoffs <strong>explicit, quantifiable, and transparent</strong>.</p>
+<p>Objects<br>
+Design decisions</p>
+<p>States<br>
+Tradeoff conditions</p>
+<p>Actions<br>
+Reveal implications</p>
+<p>Flows</p>
+<p>Design Choice<br>
+→ Metric Evaluation<br>
+→ Tradeoff Analysis</p>
+<p>Parameters</p>
+<p>Constraint definitions</p>
+<p>Constraints</p>
+<p>Decision transparency</p>
+<p><strong>Example: Latency vs Reliability Tradeoff</strong></p>
+<p>An architect chooses synchronous communication between services to simplify error handling.</p>
+<p>Evaluation analyzes this choice and reports: - <strong>Latency Impact</strong>: Synchronous calls add network round-trip time - <strong>Reliability Impact</strong>: Synchronous calls create tight coupling; if one service fails, the entire workflow fails - <strong>Failure Propagation Risk</strong>: A single downstream failure can cascade through the system</p>
+<p>The evaluation does not say whether this tradeoff is acceptable. However, it quantifies the costs and risks, enabling informed business decisions.</p>
+</section>
+<section id="collaboration-between-evaluation-and-business-decisions" class="level3" data-number="7.4.3">
+<h3 data-number="7.4.3" class="anchored" data-anchor-id="collaboration-between-evaluation-and-business-decisions"><span class="header-section-number">7.4.3</span> Collaboration Between Evaluation and Business Decisions</h3>
+<p>Evaluation and business decision-making are complementary, not competing, activities.</p>
+<p><strong>Evaluation provides</strong>: - Quantified architectural quality - Identified structural problems - Exposed tradeoffs and their consequences - Recommended remediation actions</p>
+<p><strong>Business decisions provide</strong>: - Strategic priorities and objectives - Resource constraints and budgets - Organizational capabilities and limitations - Market conditions and competitive pressures</p>
+<p><strong>The Ideal Collaboration Model</strong>:</p>
+<ol type="1">
+<li>Evaluation analyzes architectural options</li>
+<li>Evaluation quantifies tradeoffs and risks</li>
+<li>Business stakeholders make informed decisions based on evaluation results</li>
+<li>Implementation proceeds with clear understanding of structural implications</li>
+</ol>
+<p>In this model, evaluation provides the analytical foundation, while business decisions provide the strategic direction.</p>
+<hr>
+</section>
+</section>
+<section id="the-principle-of-evaluability-every-field-must-be-traceable" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="the-principle-of-evaluability-every-field-must-be-traceable"><span class="header-section-number">7.5</span> 1.5 The Principle of Evaluability: Every Field Must Be Traceable</h2>
+<section id="the-foundation-of-credible-evaluation" class="level3" data-number="7.5.1">
+<h3 data-number="7.5.1" class="anchored" data-anchor-id="the-foundation-of-credible-evaluation"><span class="header-section-number">7.5.1</span> The Foundation of Credible Evaluation</h3>
+<p>Architecture evaluation must be grounded in <strong>observable and verifiable evidence</strong>. If architectural claims cannot be traced to concrete artifacts, evaluation becomes speculative and unreliable.</p>
+<p>This leads to the fundamental principle of <strong>evaluability</strong>:</p>
+<p><strong>An architecture is evaluable only when its claims can be verified through traceable evidence.</strong></p>
+<p>This principle establishes several requirements for Blueprints:</p>
+<p><strong>Explicit Definition</strong>: Every architectural element must be clearly defined</p>
+<p><strong>Structural Connection</strong>: Elements must be explicitly linked to related components</p>
+<p><strong>Evidence Support</strong>: Every claim must reference supporting artifacts</p>
+<p><strong>Verification Path</strong>: Each assertion must have a verifiable truth condition</p>
+<p>Objects<br>
+Blueprint fields</p>
+<p>States<br>
+Traceable, inferred, unknown</p>
+<p>Actions<br>
+Map evidence to architecture fields</p>
+<p>Flows</p>
+<p>Blueprint Field<br>
+→ Evidence Mapping<br>
+→ Verification</p>
+<p>Parameters</p>
+<p>Evidence coverage</p>
+<p>Constraints</p>
+<p>Traceability requirement</p>
+</section>
+<section id="evidence-types-and-their-role" class="level3" data-number="7.5.2">
+<h3 data-number="7.5.2" class="anchored" data-anchor-id="evidence-types-and-their-role"><span class="header-section-number">7.5.2</span> Evidence Types and Their Role</h3>
+<p>Evaluation draws on multiple types of evidence to verify architectural claims:</p>
+<p><strong>Design Evidence</strong>: - Architecture decision records (ADRs) - Design documents and specifications - Meeting notes and design discussions - Email or chat records documenting decisions</p>
+<p><strong>Implementation Evidence</strong>: - Source code implementations - Configuration files - Deployment manifests - Infrastructure-as-code definitions</p>
+<p><strong>Operational Evidence</strong>: - Monitoring data and metrics - System logs and audit trails - Performance benchmarks - Incident reports and postmortems</p>
+<p><strong>External Evidence</strong>: - Industry standards and best practices - Regulatory requirements and compliance documents - Vendor specifications and technical documentation</p>
+</section>
+<section id="evidence-status-classification" class="level3" data-number="7.5.3">
+<h3 data-number="7.5.3" class="anchored" data-anchor-id="evidence-status-classification"><span class="header-section-number">7.5.3</span> Evidence Status Classification</h3>
+<p>Evaluation systems classify architectural fields according to their evidence status:</p>
+<p><strong>Verified</strong>: The field is directly supported by concrete evidence - Example: A data ownership declaration references the actual database schema ownership configuration</p>
+<p><strong>Inferred</strong>: The field is derived indirectly from related evidence - Example: Interface complexity is inferred from schema definitions and endpoint counts</p>
+<p><strong>Unknown</strong>: The field lacks supporting evidence - Example: A constraint declaration exists without verification mechanisms</p>
+<p><strong>Ambiguous</strong>: The field has conflicting evidence - Example: Different design documents provide contradictory information about component responsibilities</p>
+</section>
+<section id="the-evidence-ratio-metric" class="level3" data-number="7.5.4">
+<h3 data-number="7.5.4" class="anchored" data-anchor-id="the-evidence-ratio-metric"><span class="header-section-number">7.5.4</span> The Evidence Ratio Metric</h3>
+<p>The degree of evaluability can be measured through the <strong>evidence ratio</strong>:</p>
+<pre><code>Evidence Ratio = Fields with Verified Evidence / Total Critical Fields</code></pre>
+<p>Interpretation: - <strong>0.9-1.0</strong>: Highly evaluable—most claims are verifiable - <strong>0.7-0.9</strong>: Moderately evaluable—some claims require inference - <strong>0.5-0.7</strong>: Questionably evaluable—many claims lack evidence - <strong>0.0-0.5</strong>: Poorly evaluable—evaluation would be speculative</p>
+<p>High evidence ratios produce evaluation results with high confidence. Low evidence ratios produce evaluation results with low confidence, requiring manual verification and interpretation.</p>
+</section>
+<section id="evaluability-as-a-quality-attribute" class="level3" data-number="7.5.5">
+<h3 data-number="7.5.5" class="anchored" data-anchor-id="evaluability-as-a-quality-attribute"><span class="header-section-number">7.5.5</span> Evaluability as a Quality Attribute</h3>
+<p>Evaluability is not just a technical requirement—it is a <strong>quality attribute of architecture itself</strong>.</p>
+<p>Architectures with high evaluability: - Enable automated quality assessment - Support reproducible evaluation - Facilitate knowledge transfer - Improve architectural decision-making</p>
+<p>Architectures with low evaluability: - Rely on expert judgment - Create knowledge silos - Hide structural risks - Impede governance and compliance</p>
+<p>The principle of evaluability therefore serves a dual purpose: it ensures the credibility of evaluation results, while also encouraging architects to produce more structured, documented, and verifiable designs.</p>
+<hr>
+</section>
+</section>
+<section id="summary" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="summary"><span class="header-section-number">7.6</span> Summary</h2>
+<p>This chapter established the fundamental targets and principles of architecture evaluation.</p>
+<p><strong>Key Takeaways</strong>:</p>
+<ol type="1">
+<li><p><strong>Evaluation Target</strong>: Architecture evaluates Blueprints, not code or runtime systems. This enables early detection of structural problems, technology independence, and automation compatibility.</p></li>
+<li><p><strong>View Projections</strong>: Blueprints are evaluated through four core views—Architecture, Operations, Security, and Spec—each representing different perspectives while maintaining consistency with the underlying model.</p></li>
+<li><p><strong>Three Output Types</strong>: Evaluation produces scores (quantitative quality), findings (qualitative issues), and actions (remediation paths). Together, they form a diagnostic system for architectural improvement.</p></li>
+<li><p><strong>Evaluation Boundaries</strong>: Evaluation exposes tradeoffs and their consequences but does not make business decisions. It provides analytical foundation; business stakeholders provide strategic direction.</p></li>
+<li><p><strong>Evaluability Principle</strong>: Every architectural field must be traceable to evidence. Evaluation credibility depends on the evidence ratio—the proportion of claims that can be verified.</p></li>
+</ol>
+<p><strong>Structural Framework</strong>:</p>
+<p>Objects<br>
+Blueprint, Views</p>
+<p>States<br>
+Described, projected, evaluatable</p>
+<p>Actions<br>
+Measure, score, validate</p>
+<p>Flows</p>
+<p>Blueprint<br>
+→ View Projection<br>
+→ Metrics<br>
+→ Scores<br>
+→ Findings<br>
+→ Actions</p>
+<p>Parameters</p>
+<p>Metric definitions<br>
+Evidence coverage<br>
+Constraint declarations</p>
+<p>Constraints</p>
+<p>Traceability<br>
+Structural completeness</p>
+<p>With the evaluation targets and principles clearly established, the next chapter examines the <strong>evaluation stack</strong>—the layered mechanisms through which architectural properties are systematically measured, interpreted, and transformed into actionable insights.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./EvaluationasanEngineering_Artifact.html" class="pagination-link" aria-label="Evaluation as an Engineering Artifact">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Evaluation as an Engineering Artifact</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter-02.html" class="pagination-link" aria-label="Chapter 2 — The Evaluation Stack">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 2 — The Evaluation Stack</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

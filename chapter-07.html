@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>13&nbsp; Chapter 7 — Interface &amp; Contract Quality Metrics – Architecture_Evaluation</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter-08.html" rel="next">
+<link href="./chapter-06.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-04.html">Part II — Evaluation Metrics v0.1: The Scorecard</a></li><li class="breadcrumb-item"><a href="./chapter-07.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 7 — Interface &amp; Contract Quality Metrics</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Architecture_Evaluation</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Architecture Evaluation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">front-matter</span></span>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Why Evaluation Is the Missing Science</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ReaderContract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Reader Contract</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Notation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Notation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./EvaluationasanEngineering_Artifact.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Evaluation as an Engineering Artifact</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Evaluation Foundations: What Are We Measuring?</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 1 — Evaluation Targets: Blueprint, Views, and Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 2 — The Evaluation Stack</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 3 — Tradeoffs as First-Class Objects</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Evaluation Metrics v0.1: The Scorecard</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 4 — Kernel Completeness &amp; Integrity Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 5 — Consistency Metrics (Cross-Slot Alignment)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 6 — Modularity &amp; Coupling Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-07.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 7 — Interface &amp; Contract Quality Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 8 — Data Ownership &amp; Consistency Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 9 — Workflow &amp; Control-Plane Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 10 — Constraint &amp; SLO Fitness Metrics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Spec View Evaluation: Can It Be Verified?</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 11 — Requirements Quality Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 12 — Acceptance &amp; Verification Design</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Risk, Reliability, and Trust Evaluation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 13 — Failure Modes &amp; Resilience Scoring</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Chapter 14 — Security &amp; Trust Boundaries</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Evaluation Pipeline: How to Run It Repeatably</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Chapter 15 — The Evaluation Workflow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Chapter 16 — Human-in-the-Loop Review &amp; Calibration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Chapter 17 — Levels and Gates: AQL v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Case Studies &amp; Benchmarking the Evaluation System</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Chapter 18 — Evaluation Case Studies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Chapter 19 — Building an Evaluation Benchmark Set</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Capstone — Architecture Evaluation Spec v0.1 Release</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Chapter 20 — Architecture Evaluation Spec v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Appendix A — Metrics Catalog v0.1 (YAML)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Appendix B — Scoring &amp; Weighting Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Appendix C — Gate Rules v0.1 (Hard vs Soft Gates)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix D — Evaluation Report Schema (Machine + Human)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix E — AQL Score Sheet &amp; Evaluation Templates v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-f.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix F — Smell Catalog v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-g.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix G — Comprehensive Evaluation Reports v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#contract-completeness" id="toc-contract-completeness" class="nav-link active" data-scroll-target="#contract-completeness"><span class="header-section-number">14</span> 7.1 Contract Completeness</a>
+  <ul class="collapse">
+  <li><a href="#contract-structure" id="toc-contract-structure" class="nav-link" data-scroll-target="#contract-structure"><span class="header-section-number">14.1</span> Contract Structure</a></li>
+  <li><a href="#completeness-metric" id="toc-completeness-metric" class="nav-link" data-scroll-target="#completeness-metric"><span class="header-section-number">14.2</span> Completeness Metric</a></li>
+  </ul></li>
+  <li><a href="#versioning-discipline" id="toc-versioning-discipline" class="nav-link" data-scroll-target="#versioning-discipline"><span class="header-section-number">15</span> 7.2 Versioning Discipline</a>
+  <ul class="collapse">
+  <li><a href="#versioning-policies" id="toc-versioning-policies" class="nav-link" data-scroll-target="#versioning-policies"><span class="header-section-number">15.1</span> Versioning Policies</a></li>
+  <li><a href="#compatibility-declarations" id="toc-compatibility-declarations" class="nav-link" data-scroll-target="#compatibility-declarations"><span class="header-section-number">15.2</span> Compatibility Declarations</a></li>
+  </ul></li>
+  <li><a href="#compatibility-score-for-composition" id="toc-compatibility-score-for-composition" class="nav-link" data-scroll-target="#compatibility-score-for-composition"><span class="header-section-number">16</span> 7.3 Compatibility Score for Composition</a>
+  <ul class="collapse">
+  <li><a href="#schema-compatibility" id="toc-schema-compatibility" class="nav-link" data-scroll-target="#schema-compatibility"><span class="header-section-number">16.1</span> Schema Compatibility</a></li>
+  <li><a href="#protocol-compatibility" id="toc-protocol-compatibility" class="nav-link" data-scroll-target="#protocol-compatibility"><span class="header-section-number">16.2</span> Protocol Compatibility</a></li>
+  <li><a href="#compatibility-metric" id="toc-compatibility-metric" class="nav-link" data-scroll-target="#compatibility-metric"><span class="header-section-number">16.3</span> Compatibility Metric</a></li>
+  </ul></li>
+  <li><a href="#security-posture-in-interface-contracts" id="toc-security-posture-in-interface-contracts" class="nav-link" data-scroll-target="#security-posture-in-interface-contracts"><span class="header-section-number">17</span> 7.4 Security Posture in Interface Contracts</a>
+  <ul class="collapse">
+  <li><a href="#authentication-coverage" id="toc-authentication-coverage" class="nav-link" data-scroll-target="#authentication-coverage"><span class="header-section-number">17.1</span> Authentication Coverage</a></li>
+  <li><a href="#authorization-coverage" id="toc-authorization-coverage" class="nav-link" data-scroll-target="#authorization-coverage"><span class="header-section-number">17.2</span> Authorization Coverage</a></li>
+  <li><a href="#boundary-protection" id="toc-boundary-protection" class="nav-link" data-scroll-target="#boundary-protection"><span class="header-section-number">17.3</span> Boundary Protection</a></li>
+  </ul></li>
+  <li><a href="#contract-smell-catalog" id="toc-contract-smell-catalog" class="nav-link" data-scroll-target="#contract-smell-catalog"><span class="header-section-number">18</span> 7.5 Contract Smell Catalog</a>
+  <ul class="collapse">
+  <li><a href="#ambiguous-schema" id="toc-ambiguous-schema" class="nav-link" data-scroll-target="#ambiguous-schema"><span class="header-section-number">18.1</span> Ambiguous Schema</a></li>
+  <li><a href="#hidden-semantics" id="toc-hidden-semantics" class="nav-link" data-scroll-target="#hidden-semantics"><span class="header-section-number">18.2</span> Hidden Semantics</a></li>
+  <li><a href="#versionless-interfaces" id="toc-versionless-interfaces" class="nav-link" data-scroll-target="#versionless-interfaces"><span class="header-section-number">18.3</span> Versionless Interfaces</a></li>
+  <li><a href="#overloaded-interfaces" id="toc-overloaded-interfaces" class="nav-link" data-scroll-target="#overloaded-interfaces"><span class="header-section-number">18.4</span> Overloaded Interfaces</a></li>
+  <li><a href="#unprotected-entry-points" id="toc-unprotected-entry-points" class="nav-link" data-scroll-target="#unprotected-entry-points"><span class="header-section-number">18.5</span> Unprotected Entry Points</a></li>
+  </ul></li>
+  <li><a href="#contracts-as-architectural-guarantees" id="toc-contracts-as-architectural-guarantees" class="nav-link" data-scroll-target="#contracts-as-architectural-guarantees"><span class="header-section-number">19</span> Contracts as Architectural Guarantees</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-04.html">Part II — Evaluation Metrics v0.1: The Scorecard</a></li><li class="breadcrumb-item"><a href="./chapter-07.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 7 — Interface &amp; Contract Quality Metrics</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 7 — Interface &amp; Contract Quality Metrics</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Interfaces define how components interact.<br>
+Contracts define the rules governing those interactions.</p>
+<p>In modular architectures, the stability and clarity of system behavior depend heavily on <strong>contract quality</strong>. Components may evolve internally, but their interactions must remain predictable and verifiable.</p>
+<p>Poorly defined contracts introduce several risks:</p>
+<ul>
+<li><p>integration failures</p></li>
+<li><p>unexpected behavior between services</p></li>
+<li><p>fragile system evolution</p></li>
+<li><p>security vulnerabilities</p></li>
+<li><p>hidden coupling</p></li>
+</ul>
+<p>For this reason, architecture evaluation must treat interfaces and contracts as <strong>first-class architectural elements</strong>.</p>
+<p>Objects<br>
+Interfaces, interaction protocols, contracts</p>
+<p>States<br>
+Complete, ambiguous, unstable</p>
+<p>Actions<br>
+Validate contract definitions</p>
+<p>Flows</p>
+<p>Component<br>
+→ Interface<br>
+→ Contract<br>
+→ Interaction</p>
+<p>Parameters</p>
+<p>Schema definitions<br>
+Protocol semantics</p>
+<p>Constraints</p>
+<p>Compatibility guarantees<br>
+Security policies</p>
+<p>This chapter introduces the metrics used to evaluate the quality of architectural contracts.</p>
+<hr>
+<section id="contract-completeness" class="level1" data-number="14">
+<h1 data-number="14"><span class="header-section-number">14</span> 7.1 Contract Completeness</h1>
+<p>A contract defines the formal expectations between interacting components.</p>
+<p>Incomplete contracts force developers to rely on implicit assumptions, which often leads to system failures.</p>
+<p>Contract completeness measures whether an interface defines all required structural elements.</p>
+<p>Objects<br>
+Interface contracts</p>
+<p>States<br>
+Complete, partial, undefined</p>
+<p>Actions<br>
+Validate contract fields</p>
+<p>Flows</p>
+<p>Interface<br>
+→ Contract Fields<br>
+→ Completeness Check</p>
+<p>Parameters</p>
+<p>Schema definitions</p>
+<p>Constraints</p>
+<p>Interaction clarity</p>
+<hr>
+<section id="contract-structure" class="level2" data-number="14.1">
+<h2 data-number="14.1" class="anchored" data-anchor-id="contract-structure"><span class="header-section-number">14.1</span> Contract Structure</h2>
+<p>A well-defined contract typically contains three layers.</p>
+<p>Type Definition<br>
+Defines data types exchanged across the interface.</p>
+<p>Schema Definition<br>
+Defines structure and validation rules for data.</p>
+<p>Semantic Definition<br>
+Defines the meaning and expected behavior of the interaction.</p>
+<p>Objects<br>
+Data structures</p>
+<p>States<br>
+Defined, ambiguous</p>
+<p>Actions<br>
+Validate schema coverage</p>
+<hr>
+</section>
+<section id="completeness-metric" class="level2" data-number="14.2">
+<h2 data-number="14.2" class="anchored" data-anchor-id="completeness-metric"><span class="header-section-number">14.2</span> Completeness Metric</h2>
+<p>Contract Completeness =</p>
+<p>Defined Contract Fields / Expected Contract Fields</p>
+<p>Example expected fields include:</p>
+<ul>
+<li><p>input schema</p></li>
+<li><p>output schema</p></li>
+<li><p>error conditions</p></li>
+<li><p>protocol behavior</p></li>
+<li><p>semantic descriptions</p></li>
+</ul>
+<p>Incomplete contracts may cause downstream integration ambiguity.</p>
+<p>High completeness ensures that interface behavior is <strong>explicitly specified</strong>.</p>
+<hr>
+</section>
+</section>
+<section id="versioning-discipline" class="level1" data-number="15">
+<h1 data-number="15"><span class="header-section-number">15</span> 7.2 Versioning Discipline</h1>
+<p>Interfaces evolve as systems change.</p>
+<p>Without versioning discipline, changes to interfaces may break dependent components.</p>
+<p>Versioning discipline measures whether interfaces follow controlled evolution policies.</p>
+<p>Objects<br>
+Interface versions</p>
+<p>States<br>
+Versioned, unstable</p>
+<p>Actions<br>
+Inspect version declarations</p>
+<p>Flows</p>
+<p>Interface Change<br>
+→ Version Increment<br>
+→ Compatibility Check</p>
+<p>Parameters</p>
+<p>Version numbers<br>
+Deprecation policies</p>
+<p>Constraints</p>
+<p>Backward compatibility</p>
+<hr>
+<section id="versioning-policies" class="level2" data-number="15.1">
+<h2 data-number="15.1" class="anchored" data-anchor-id="versioning-policies"><span class="header-section-number">15.1</span> Versioning Policies</h2>
+<p>Common versioning strategies include:</p>
+<p>Semantic Versioning<br>
+Major / minor / patch increments reflecting change types.</p>
+<p>Explicit Version Endpoints<br>
+Separate API versions exposed through different endpoints.</p>
+<p>Contract Version Metadata<br>
+Version identifiers embedded within protocol definitions.</p>
+<p>Objects<br>
+Version identifiers</p>
+<p>States<br>
+Consistently applied, inconsistent</p>
+<p>Actions<br>
+Verify version policy</p>
+<hr>
+</section>
+<section id="compatibility-declarations" class="level2" data-number="15.2">
+<h2 data-number="15.2" class="anchored" data-anchor-id="compatibility-declarations"><span class="header-section-number">15.2</span> Compatibility Declarations</h2>
+<p>Versioned interfaces should specify compatibility guarantees.</p>
+<p>Examples include:</p>
+<ul>
+<li><p>backward compatible changes</p></li>
+<li><p>breaking changes</p></li>
+<li><p>deprecation timelines</p></li>
+</ul>
+<p>Objects<br>
+Compatibility rules</p>
+<p>States<br>
+Declared, unspecified</p>
+<p>Actions<br>
+Verify compatibility statements</p>
+<p>Strong versioning discipline enables <strong>safe system evolution</strong>.</p>
+<hr>
+</section>
+</section>
+<section id="compatibility-score-for-composition" class="level1" data-number="16">
+<h1 data-number="16"><span class="header-section-number">16</span> 7.3 Compatibility Score for Composition</h1>
+<p>Modern architectures frequently combine multiple systems through composition.</p>
+<p>For composition to succeed, interface contracts must be compatible across system boundaries.</p>
+<p>Compatibility score measures whether interfaces can integrate without modification.</p>
+<p>Objects<br>
+Interface contracts</p>
+<p>States<br>
+Compatible, incompatible</p>
+<p>Actions<br>
+Compare interface definitions</p>
+<p>Flows</p>
+<p>System A Interface<br>
+↔︎ System B Interface<br>
+→ Compatibility Evaluation</p>
+<p>Parameters</p>
+<p>Schema alignment<br>
+Protocol compatibility</p>
+<p>Constraints</p>
+<p>Interaction consistency</p>
+<hr>
+<section id="schema-compatibility" class="level2" data-number="16.1">
+<h2 data-number="16.1" class="anchored" data-anchor-id="schema-compatibility"><span class="header-section-number">16.1</span> Schema Compatibility</h2>
+<p>Schema compatibility examines whether data structures exchanged between components match expected formats.</p>
+<p>Schema mismatches may include:</p>
+<ul>
+<li><p>incompatible data types</p></li>
+<li><p>missing required fields</p></li>
+<li><p>conflicting field semantics</p></li>
+</ul>
+<p>Objects<br>
+Data schemas</p>
+<p>States<br>
+Aligned, mismatched</p>
+<p>Actions<br>
+Validate schema compatibility</p>
+<hr>
+</section>
+<section id="protocol-compatibility" class="level2" data-number="16.2">
+<h2 data-number="16.2" class="anchored" data-anchor-id="protocol-compatibility"><span class="header-section-number">16.2</span> Protocol Compatibility</h2>
+<p>Protocols define interaction patterns such as:</p>
+<ul>
+<li><p>request-response communication</p></li>
+<li><p>event streaming</p></li>
+<li><p>batch processing</p></li>
+</ul>
+<p>Systems attempting to integrate must share compatible protocols.</p>
+<p>Objects<br>
+Interaction protocols</p>
+<p>States<br>
+Matching, incompatible</p>
+<p>Actions<br>
+Compare protocol definitions</p>
+<hr>
+</section>
+<section id="compatibility-metric" class="level2" data-number="16.3">
+<h2 data-number="16.3" class="anchored" data-anchor-id="compatibility-metric"><span class="header-section-number">16.3</span> Compatibility Metric</h2>
+<p>Compatibility Score =</p>
+<p>Compatible Interfaces / Total Interfaces</p>
+<p>High compatibility scores indicate that systems can be composed with minimal adaptation.</p>
+<p>Compatibility metrics therefore support <strong>system interoperability evaluation</strong>.</p>
+<hr>
+</section>
+</section>
+<section id="security-posture-in-interface-contracts" class="level1" data-number="17">
+<h1 data-number="17"><span class="header-section-number">17</span> 7.4 Security Posture in Interface Contracts</h1>
+<p>Interfaces frequently represent <strong>security boundaries</strong>.</p>
+<p>Each interaction point may expose sensitive operations or data.</p>
+<p>Security posture metrics evaluate whether interface contracts enforce appropriate authentication and authorization mechanisms.</p>
+<p>Objects<br>
+Interfaces</p>
+<p>States<br>
+Protected, exposed</p>
+<p>Actions<br>
+Inspect security controls</p>
+<p>Flows</p>
+<p>Request<br>
+→ Authentication<br>
+→ Authorization<br>
+→ Resource Access</p>
+<p>Parameters</p>
+<p>Authentication methods<br>
+Authorization policies</p>
+<p>Constraints</p>
+<p>Trust boundaries</p>
+<hr>
+<section id="authentication-coverage" class="level2" data-number="17.1">
+<h2 data-number="17.1" class="anchored" data-anchor-id="authentication-coverage"><span class="header-section-number">17.1</span> Authentication Coverage</h2>
+<p>Authentication mechanisms verify the identity of requesters.</p>
+<p>Examples include:</p>
+<ul>
+<li><p>token-based authentication</p></li>
+<li><p>API keys</p></li>
+<li><p>certificate-based authentication</p></li>
+</ul>
+<p>Authentication Coverage =</p>
+<p>Authenticated Interfaces / Total Interfaces</p>
+<hr>
+</section>
+<section id="authorization-coverage" class="level2" data-number="17.2">
+<h2 data-number="17.2" class="anchored" data-anchor-id="authorization-coverage"><span class="header-section-number">17.2</span> Authorization Coverage</h2>
+<p>Authorization mechanisms control which operations authenticated users may perform.</p>
+<p>Examples include:</p>
+<ul>
+<li><p>role-based access control</p></li>
+<li><p>attribute-based policies</p></li>
+<li><p>permission scopes</p></li>
+</ul>
+<p>Authorization Coverage =</p>
+<p>Interfaces with access control / Total Interfaces</p>
+<hr>
+</section>
+<section id="boundary-protection" class="level2" data-number="17.3">
+<h2 data-number="17.3" class="anchored" data-anchor-id="boundary-protection"><span class="header-section-number">17.3</span> Boundary Protection</h2>
+<p>Interfaces crossing trust boundaries require additional security mechanisms.</p>
+<p>Examples include:</p>
+<ul>
+<li><p>encrypted communication</p></li>
+<li><p>rate limiting</p></li>
+<li><p>request validation</p></li>
+</ul>
+<p>Objects<br>
+Trust zones</p>
+<p>States<br>
+Protected, exposed</p>
+<p>Actions<br>
+Verify boundary protections</p>
+<p>Security posture metrics ensure that contracts enforce <strong>safe interaction boundaries</strong>.</p>
+<hr>
+</section>
+</section>
+<section id="contract-smell-catalog" class="level1" data-number="18">
+<h1 data-number="18"><span class="header-section-number">18</span> 7.5 Contract Smell Catalog</h1>
+<p>During architecture evaluation, recurring patterns of poor contract design often emerge.</p>
+<p>These patterns can be cataloged as <strong>contract smells</strong>.</p>
+<p>Objects<br>
+Interface definitions</p>
+<p>States<br>
+Healthy, problematic</p>
+<p>Actions<br>
+Detect smell patterns</p>
+<p>Flows</p>
+<p>Contract<br>
+→ Pattern Detection<br>
+→ Smell Report</p>
+<p>Parameters</p>
+<p>Pattern definitions</p>
+<p>Constraints</p>
+<p>Interaction clarity</p>
+<hr>
+<section id="ambiguous-schema" class="level2" data-number="18.1">
+<h2 data-number="18.1" class="anchored" data-anchor-id="ambiguous-schema"><span class="header-section-number">18.1</span> Ambiguous Schema</h2>
+<p>The contract lacks precise schema definitions.</p>
+<p>Example:</p>
+<ul>
+<li><p>loosely typed payloads</p></li>
+<li><p>undocumented fields</p></li>
+</ul>
+<p>Implication<br>
+Consumers must infer data structure.</p>
+<hr>
+</section>
+<section id="hidden-semantics" class="level2" data-number="18.2">
+<h2 data-number="18.2" class="anchored" data-anchor-id="hidden-semantics"><span class="header-section-number">18.2</span> Hidden Semantics</h2>
+<p>The contract defines structure but not behavioral meaning.</p>
+<p>Example:</p>
+<ul>
+<li><p>fields whose semantics are not documented</p></li>
+<li><p>responses whose interpretation varies across components</p></li>
+</ul>
+<p>Implication<br>
+Integration logic becomes inconsistent.</p>
+<hr>
+</section>
+<section id="versionless-interfaces" class="level2" data-number="18.3">
+<h2 data-number="18.3" class="anchored" data-anchor-id="versionless-interfaces"><span class="header-section-number">18.3</span> Versionless Interfaces</h2>
+<p>Interfaces change behavior without version identifiers.</p>
+<p>Implication<br>
+Clients cannot detect compatibility changes.</p>
+<hr>
+</section>
+<section id="overloaded-interfaces" class="level2" data-number="18.4">
+<h2 data-number="18.4" class="anchored" data-anchor-id="overloaded-interfaces"><span class="header-section-number">18.4</span> Overloaded Interfaces</h2>
+<p>A single interface supports multiple unrelated behaviors.</p>
+<p>Implication<br>
+Interface complexity increases and boundaries blur.</p>
+<hr>
+</section>
+<section id="unprotected-entry-points" class="level2" data-number="18.5">
+<h2 data-number="18.5" class="anchored" data-anchor-id="unprotected-entry-points"><span class="header-section-number">18.5</span> Unprotected Entry Points</h2>
+<p>Interfaces expose sensitive operations without proper authentication or authorization.</p>
+<p>Implication<br>
+Security vulnerabilities across trust boundaries.</p>
+<hr>
+</section>
+</section>
+<section id="contracts-as-architectural-guarantees" class="level1" data-number="19">
+<h1 data-number="19"><span class="header-section-number">19</span> Contracts as Architectural Guarantees</h1>
+<p>Interfaces and contracts define the <strong>formal boundaries of interaction within a system</strong>.</p>
+<p>Objects<br>
+Component interactions</p>
+<p>States<br>
+Predictable, ambiguous</p>
+<p>Actions<br>
+Validate interaction definitions</p>
+<p>Flows</p>
+<p>Component<br>
+→ Interface<br>
+→ Contract<br>
+→ Interaction</p>
+<p>Parameters</p>
+<p>Schema definitions<br>
+Protocol rules</p>
+<p>Constraints</p>
+<p>Compatibility guarantees<br>
+Security policies</p>
+<p>High-quality contracts provide:</p>
+<ul>
+<li><p>predictable system interactions</p></li>
+<li><p>safe system evolution</p></li>
+<li><p>reliable system composition</p></li>
+</ul>
+<p>Weak contracts introduce instability and integration risks.</p>
+<p>The metrics defined in this chapter therefore ensure that architectural interactions are <strong>explicit, stable, and secure</strong>.</p>
+<p>In the next chapter, the evaluation framework examines another critical dimension of system architecture: <strong>data ownership and consistency management</strong>.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter-06.html" class="pagination-link" aria-label="Chapter 6 — Modularity &amp; Coupling Metrics">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 6 — Modularity &amp; Coupling Metrics</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter-08.html" class="pagination-link" aria-label="Chapter 8 — Data Ownership &amp; Consistency Metrics">
+        <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 8 — Data Ownership &amp; Consistency Metrics</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

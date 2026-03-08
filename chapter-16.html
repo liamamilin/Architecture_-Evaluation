@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>22&nbsp; Chapter 16 — Human-in-the-Loop Review &amp; Calibration – Architecture_Evaluation</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter-17.html" rel="next">
+<link href="./chapter-15.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-15.html">Part V — Evaluation Pipeline: How to Run It Repeatably</a></li><li class="breadcrumb-item"><a href="./chapter-16.html"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Chapter 16 — Human-in-the-Loop Review &amp; Calibration</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Architecture_Evaluation</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Architecture Evaluation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">front-matter</span></span>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Preface — Why Evaluation Is the Missing Science</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ReaderContract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Reader Contract</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Notation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Notation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./EvaluationasanEngineering_Artifact.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Evaluation as an Engineering Artifact</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Evaluation Foundations: What Are We Measuring?</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 1 — Evaluation Targets: Blueprint, Views, and Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 2 — The Evaluation Stack</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 3 — Tradeoffs as First-Class Objects</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Evaluation Metrics v0.1: The Scorecard</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 4 — Kernel Completeness &amp; Integrity Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 5 — Consistency Metrics (Cross-Slot Alignment)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 6 — Modularity &amp; Coupling Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 7 — Interface &amp; Contract Quality Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 8 — Data Ownership &amp; Consistency Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 9 — Workflow &amp; Control-Plane Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 10 — Constraint &amp; SLO Fitness Metrics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Spec View Evaluation: Can It Be Verified?</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 11 — Requirements Quality Metrics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 12 — Acceptance &amp; Verification Design</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Risk, Reliability, and Trust Evaluation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 13 — Failure Modes &amp; Resilience Scoring</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Chapter 14 — Security &amp; Trust Boundaries</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Evaluation Pipeline: How to Run It Repeatably</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Chapter 15 — The Evaluation Workflow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-16.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Chapter 16 — Human-in-the-Loop Review &amp; Calibration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Chapter 17 — Levels and Gates: AQL v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Case Studies &amp; Benchmarking the Evaluation System</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Chapter 18 — Evaluation Case Studies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Chapter 19 — Building an Evaluation Benchmark Set</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Capstone — Architecture Evaluation Spec v0.1 Release</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Chapter 20 — Architecture Evaluation Spec v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Appendix A — Metrics Catalog v0.1 (YAML)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Appendix B — Scoring &amp; Weighting Spec v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Appendix C — Gate Rules v0.1 (Hard vs Soft Gates)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Appendix D — Evaluation Report Schema (Machine + Human)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Appendix E — AQL Score Sheet &amp; Evaluation Templates v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-f.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Appendix F — Smell Catalog v0.1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-g.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Appendix G — Comprehensive Evaluation Reports v0.1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#human-review-in-architecture-evaluation" id="toc-human-review-in-architecture-evaluation" class="nav-link active" data-scroll-target="#human-review-in-architecture-evaluation"><span class="header-section-number">23</span> 16.1 Human Review in Architecture Evaluation</a>
+  <ul class="collapse">
+  <li><a href="#weight-interpretation" id="toc-weight-interpretation" class="nav-link" data-scroll-target="#weight-interpretation"><span class="header-section-number">23.1</span> Weight Interpretation</a></li>
+  <li><a href="#tradeoff-evaluation" id="toc-tradeoff-evaluation" class="nav-link" data-scroll-target="#tradeoff-evaluation"><span class="header-section-number">23.2</span> Tradeoff Evaluation</a></li>
+  <li><a href="#business-context-validation" id="toc-business-context-validation" class="nav-link" data-scroll-target="#business-context-validation"><span class="header-section-number">23.3</span> Business Context Validation</a></li>
+  </ul></li>
+  <li><a href="#calibration-through-real-world-cases" id="toc-calibration-through-real-world-cases" class="nav-link" data-scroll-target="#calibration-through-real-world-cases"><span class="header-section-number">24</span> 16.2 Calibration Through Real-World Cases</a>
+  <ul class="collapse">
+  <li><a href="#benchmark-architectures" id="toc-benchmark-architectures" class="nav-link" data-scroll-target="#benchmark-architectures"><span class="header-section-number">24.1</span> Benchmark Architectures</a></li>
+  <li><a href="#metric-sensitivity-analysis" id="toc-metric-sensitivity-analysis" class="nav-link" data-scroll-target="#metric-sensitivity-analysis"><span class="header-section-number">24.2</span> Metric Sensitivity Analysis</a></li>
+  <li><a href="#calibration-outcome" id="toc-calibration-outcome" class="nav-link" data-scroll-target="#calibration-outcome"><span class="header-section-number">24.3</span> Calibration Outcome</a></li>
+  </ul></li>
+  <li><a href="#disagreement-handling" id="toc-disagreement-handling" class="nav-link" data-scroll-target="#disagreement-handling"><span class="header-section-number">25</span> 16.3 Disagreement Handling</a>
+  <ul class="collapse">
+  <li><a href="#sources-of-disagreement" id="toc-sources-of-disagreement" class="nav-link" data-scroll-target="#sources-of-disagreement"><span class="header-section-number">25.1</span> Sources of Disagreement</a></li>
+  <li><a href="#arbitration-process" id="toc-arbitration-process" class="nav-link" data-scroll-target="#arbitration-process"><span class="header-section-number">25.2</span> Arbitration Process</a></li>
+  </ul></li>
+  <li><a href="#governance-and-evolution-of-evaluation-standards" id="toc-governance-and-evolution-of-evaluation-standards" class="nav-link" data-scroll-target="#governance-and-evolution-of-evaluation-standards"><span class="header-section-number">26</span> 16.4 Governance and Evolution of Evaluation Standards</a>
+  <ul class="collapse">
+  <li><a href="#versioning-evaluation-standards" id="toc-versioning-evaluation-standards" class="nav-link" data-scroll-target="#versioning-evaluation-standards"><span class="header-section-number">26.1</span> Versioning Evaluation Standards</a></li>
+  <li><a href="#governance-bodies" id="toc-governance-bodies" class="nav-link" data-scroll-target="#governance-bodies"><span class="header-section-number">26.2</span> Governance Bodies</a></li>
+  <li><a href="#continuous-improvement" id="toc-continuous-improvement" class="nav-link" data-scroll-target="#continuous-improvement"><span class="header-section-number">26.3</span> Continuous Improvement</a></li>
+  </ul></li>
+  <li><a href="#human-oversight-as-evaluation-stability" id="toc-human-oversight-as-evaluation-stability" class="nav-link" data-scroll-target="#human-oversight-as-evaluation-stability"><span class="header-section-number">27</span> Human Oversight as Evaluation Stability</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-15.html">Part V — Evaluation Pipeline: How to Run It Repeatably</a></li><li class="breadcrumb-item"><a href="./chapter-16.html"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Chapter 16 — Human-in-the-Loop Review &amp; Calibration</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Chapter 16 — Human-in-the-Loop Review &amp; Calibration</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Architecture evaluation aims to introduce rigor, repeatability, and automation into system design assessment. Metrics, scoring models, and gates provide a structured framework for evaluating architectural quality.</p>
+<p>However, architecture remains a <strong>design discipline shaped by context, constraints, and judgment</strong>. Purely automated evaluation cannot capture every nuance of architectural tradeoffs.</p>
+<p>Evaluation systems must therefore incorporate <strong>human oversight and calibration mechanisms</strong>.</p>
+<p>Human reviewers play several essential roles:</p>
+<ul>
+<li><p>interpreting complex tradeoffs</p></li>
+<li><p>validating scoring assumptions</p></li>
+<li><p>resolving evaluation disagreements</p></li>
+<li><p>evolving evaluation standards as architecture practices mature</p></li>
+</ul>
+<p>Objects<br>
+Evaluation metrics, architectural context, human reviewers</p>
+<p>States<br>
+Automated evaluation, human review, calibrated evaluation</p>
+<p>Actions<br>
+Review, interpret, adjust, approve</p>
+<p>Flows</p>
+<p>Evaluation Results<br>
+→ Human Review<br>
+→ Calibration<br>
+→ Final Assessment</p>
+<p>Parameters</p>
+<p>Metric weights<br>
+Evaluation thresholds</p>
+<p>Constraints</p>
+<p>Governance policies<br>
+Traceability</p>
+<p>This chapter defines the role of human oversight in maintaining <strong>reliable and evolving architecture evaluation systems</strong>.</p>
+<hr>
+<section id="human-review-in-architecture-evaluation" class="level1" data-number="23">
+<h1 data-number="23"><span class="header-section-number">23</span> 16.1 Human Review in Architecture Evaluation</h1>
+<p>Metrics and scoring systems provide quantitative insights into architecture structure.<br>
+However, architecture evaluation often involves <strong>tradeoffs that cannot be interpreted solely through numerical scores</strong>.</p>
+<p>Human review is necessary to interpret evaluation outcomes within the context of system goals and operational constraints.</p>
+<p>Objects<br>
+Evaluation results</p>
+<p>States<br>
+Accepted, questioned</p>
+<p>Actions<br>
+Review evaluation outcomes</p>
+<p>Flows</p>
+<p>Metric Scores<br>
+→ Reviewer Interpretation<br>
+→ Evaluation Adjustment</p>
+<p>Parameters</p>
+<p>Architectural priorities</p>
+<p>Constraints</p>
+<p>Organizational objectives</p>
+<hr>
+<section id="weight-interpretation" class="level2" data-number="23.1">
+<h2 data-number="23.1" class="anchored" data-anchor-id="weight-interpretation"><span class="header-section-number">23.1</span> Weight Interpretation</h2>
+<p>Evaluation scoring models rely on weights assigned to different metrics.</p>
+<p>These weights represent organizational priorities.</p>
+<p>For example:</p>
+<p>An infrastructure platform may prioritize reliability over cost.<br>
+A consumer-facing application may prioritize latency and user experience.</p>
+<p>Human reviewers ensure that weighting models reflect <strong>current organizational priorities</strong>.</p>
+<p>Objects<br>
+Metric weights</p>
+<p>States<br>
+Appropriate, misaligned</p>
+<p>Actions<br>
+Adjust weighting configuration</p>
+<hr>
+</section>
+<section id="tradeoff-evaluation" class="level2" data-number="23.2">
+<h2 data-number="23.2" class="anchored" data-anchor-id="tradeoff-evaluation"><span class="header-section-number">23.2</span> Tradeoff Evaluation</h2>
+<p>Architecture evaluation often exposes tradeoffs between competing properties.</p>
+<p>Examples include:</p>
+<p>Latency vs Reliability<br>
+Security vs Usability<br>
+Flexibility vs Simplicity</p>
+<p>Metrics may highlight these tensions but cannot determine whether a particular tradeoff is acceptable.</p>
+<p>Human reviewers evaluate tradeoffs relative to:</p>
+<ul>
+<li><p>business priorities</p></li>
+<li><p>operational constraints</p></li>
+<li><p>system lifecycle stage</p></li>
+</ul>
+<p>Objects<br>
+Architectural tradeoffs</p>
+<p>States<br>
+Acceptable, problematic</p>
+<p>Actions<br>
+Interpret tradeoff impact</p>
+<hr>
+</section>
+<section id="business-context-validation" class="level2" data-number="23.3">
+<h2 data-number="23.3" class="anchored" data-anchor-id="business-context-validation"><span class="header-section-number">23.3</span> Business Context Validation</h2>
+<p>Some architectural decisions are justified by domain-specific considerations.</p>
+<p>Examples include:</p>
+<ul>
+<li><p>regulatory constraints</p></li>
+<li><p>performance-sensitive workloads</p></li>
+<li><p>cost optimization strategies</p></li>
+</ul>
+<p>Human reviewers validate whether the architecture aligns with the <strong>real-world context of the system</strong>.</p>
+<p>Automated metrics alone cannot fully capture these contextual considerations.</p>
+<hr>
+</section>
+</section>
+<section id="calibration-through-real-world-cases" class="level1" data-number="24">
+<h1 data-number="24"><span class="header-section-number">24</span> 16.2 Calibration Through Real-World Cases</h1>
+<p>Evaluation systems must remain aligned with real-world architecture outcomes.</p>
+<p>Calibration ensures that evaluation metrics and scoring models accurately reflect architectural quality.</p>
+<p>Objects<br>
+Evaluation benchmarks</p>
+<p>States<br>
+Calibrated, misaligned</p>
+<p>Actions<br>
+Compare evaluation results with real system outcomes</p>
+<p>Flows</p>
+<p>Real System Case<br>
+→ Evaluation Execution<br>
+→ Score Comparison<br>
+→ Calibration Adjustment</p>
+<p>Parameters</p>
+<p>Reference architectures</p>
+<p>Constraints</p>
+<p>Benchmark validity</p>
+<hr>
+<section id="benchmark-architectures" class="level2" data-number="24.1">
+<h2 data-number="24.1" class="anchored" data-anchor-id="benchmark-architectures"><span class="header-section-number">24.1</span> Benchmark Architectures</h2>
+<p>Calibration requires a collection of reference architectures with known quality characteristics.</p>
+<p>Examples include:</p>
+<ul>
+<li><p>well-established production systems</p></li>
+<li><p>known architectural anti-patterns</p></li>
+<li><p>successful scalable platforms</p></li>
+</ul>
+<p>Objects<br>
+Benchmark systems</p>
+<p>States<br>
+High-quality, low-quality</p>
+<p>Actions<br>
+Evaluate using evaluation framework</p>
+<p>Comparing evaluation scores with known architectural quality allows the evaluation framework to detect misaligned metrics.</p>
+<hr>
+</section>
+<section id="metric-sensitivity-analysis" class="level2" data-number="24.2">
+<h2 data-number="24.2" class="anchored" data-anchor-id="metric-sensitivity-analysis"><span class="header-section-number">24.2</span> Metric Sensitivity Analysis</h2>
+<p>Calibration also examines how sensitive evaluation results are to metric changes.</p>
+<p>Objects<br>
+Metric definitions</p>
+<p>States<br>
+Stable, overly sensitive</p>
+<p>Actions<br>
+Adjust scoring parameters</p>
+<p>If small changes in architecture cause disproportionately large score changes, metric definitions may require adjustment.</p>
+<hr>
+</section>
+<section id="calibration-outcome" class="level2" data-number="24.3">
+<h2 data-number="24.3" class="anchored" data-anchor-id="calibration-outcome"><span class="header-section-number">24.3</span> Calibration Outcome</h2>
+<p>Calibration updates the evaluation specification by refining:</p>
+<ul>
+<li><p>metric weights</p></li>
+<li><p>scoring thresholds</p></li>
+<li><p>evaluation gates</p></li>
+</ul>
+<p>This process ensures that evaluation results remain <strong>representative of architectural reality</strong>.</p>
+<hr>
+</section>
+</section>
+<section id="disagreement-handling" class="level1" data-number="25">
+<h1 data-number="25"><span class="header-section-number">25</span> 16.3 Disagreement Handling</h1>
+<p>Evaluation results may sometimes produce conflicting interpretations.</p>
+<p>Disagreements may arise between:</p>
+<ul>
+<li><p>automated evaluation results and human judgment</p></li>
+<li><p>different human reviewers</p></li>
+<li><p>different organizational priorities</p></li>
+</ul>
+<p>Evaluation systems must therefore include structured processes for resolving such disagreements.</p>
+<p>Objects<br>
+Evaluation disputes</p>
+<p>States<br>
+Unresolved, resolved</p>
+<p>Actions<br>
+Review and arbitrate</p>
+<p>Flows</p>
+<p>Evaluation Result<br>
+→ Disagreement<br>
+→ Arbitration Process</p>
+<p>Parameters</p>
+<p>Review authority</p>
+<p>Constraints</p>
+<p>Governance policies</p>
+<hr>
+<section id="sources-of-disagreement" class="level2" data-number="25.1">
+<h2 data-number="25.1" class="anchored" data-anchor-id="sources-of-disagreement"><span class="header-section-number">25.1</span> Sources of Disagreement</h2>
+<p>Common sources of disagreement include:</p>
+<p>Metric Interpretation<br>
+Reviewers disagree about how to interpret certain scores.</p>
+<p>Tradeoff Priorities<br>
+Different stakeholders prioritize architectural properties differently.</p>
+<p>Contextual Exceptions<br>
+Architectural decisions may deviate from standard rules due to domain-specific constraints.</p>
+<p>Objects<br>
+Disputed evaluation elements</p>
+<p>States<br>
+Contested</p>
+<p>Actions<br>
+Review evidence and context</p>
+<hr>
+</section>
+<section id="arbitration-process" class="level2" data-number="25.2">
+<h2 data-number="25.2" class="anchored" data-anchor-id="arbitration-process"><span class="header-section-number">25.2</span> Arbitration Process</h2>
+<p>A structured arbitration process ensures that disagreements are resolved transparently.</p>
+<p>Typical steps include:</p>
+<ol type="1">
+<li><p>Identify the disputed evaluation result.</p></li>
+<li><p>Review supporting evidence and decision logs.</p></li>
+<li><p>Evaluate tradeoffs relative to system objectives.</p></li>
+<li><p>Document the resolution decision.</p></li>
+</ol>
+<p>Objects<br>
+Dispute records</p>
+<p>States<br>
+Resolved, documented</p>
+<p>Actions<br>
+Record arbitration outcome</p>
+<p>This process ensures that evaluation disagreements produce <strong>documented architectural knowledge</strong> rather than unresolved conflict.</p>
+<hr>
+</section>
+</section>
+<section id="governance-and-evolution-of-evaluation-standards" class="level1" data-number="26">
+<h1 data-number="26"><span class="header-section-number">26</span> 16.4 Governance and Evolution of Evaluation Standards</h1>
+<p>Architecture evaluation frameworks must evolve as systems and technologies change.</p>
+<p>New architectural patterns, operational challenges, and regulatory requirements may require updates to evaluation metrics and rules.</p>
+<p>Governance mechanisms ensure that these changes occur systematically.</p>
+<p>Objects<br>
+Evaluation specifications</p>
+<p>States<br>
+Draft, approved, deprecated</p>
+<p>Actions<br>
+Propose updates, review changes, publish new versions</p>
+<p>Flows</p>
+<p>Evaluation Feedback<br>
+→ Specification Revision<br>
+→ Version Release</p>
+<p>Parameters</p>
+<p>Version identifiers</p>
+<p>Constraints</p>
+<p>Backward compatibility</p>
+<hr>
+<section id="versioning-evaluation-standards" class="level2" data-number="26.1">
+<h2 data-number="26.1" class="anchored" data-anchor-id="versioning-evaluation-standards"><span class="header-section-number">26.1</span> Versioning Evaluation Standards</h2>
+<p>Evaluation specifications should be versioned in the same way as other engineering artifacts.</p>
+<p>Objects<br>
+Evaluation specification versions</p>
+<p>States<br>
+Active, outdated</p>
+<p>Actions<br>
+Reference specification versions</p>
+<p>Each evaluation report should include the version of the evaluation specification used during analysis.</p>
+<p>This ensures that historical evaluation results remain interpretable.</p>
+<hr>
+</section>
+<section id="governance-bodies" class="level2" data-number="26.2">
+<h2 data-number="26.2" class="anchored" data-anchor-id="governance-bodies"><span class="header-section-number">26.2</span> Governance Bodies</h2>
+<p>Organizations may establish governance groups responsible for maintaining evaluation standards.</p>
+<p>Responsibilities include:</p>
+<ul>
+<li><p>approving metric changes</p></li>
+<li><p>reviewing calibration results</p></li>
+<li><p>resolving cross-team disagreements</p></li>
+</ul>
+<p>Objects<br>
+Governance committees</p>
+<p>States<br>
+Active oversight</p>
+<p>Actions<br>
+Approve specification updates</p>
+<hr>
+</section>
+<section id="continuous-improvement" class="level2" data-number="26.3">
+<h2 data-number="26.3" class="anchored" data-anchor-id="continuous-improvement"><span class="header-section-number">26.3</span> Continuous Improvement</h2>
+<p>Evaluation systems should incorporate feedback loops.</p>
+<p>Objects<br>
+Evaluation feedback</p>
+<p>States<br>
+Collected, analyzed</p>
+<p>Actions<br>
+Refine evaluation rules</p>
+<p>Flows</p>
+<p>Evaluation Results<br>
+→ Feedback Analysis<br>
+→ Framework Improvement</p>
+<p>Continuous improvement ensures that the evaluation framework remains <strong>relevant as architecture practices evolve</strong>.</p>
+<hr>
+</section>
+</section>
+<section id="human-oversight-as-evaluation-stability" class="level1" data-number="27">
+<h1 data-number="27"><span class="header-section-number">27</span> Human Oversight as Evaluation Stability</h1>
+<p>Human-in-the-loop processes ensure that architecture evaluation remains:</p>
+<ul>
+<li><p>context-aware</p></li>
+<li><p>adaptable</p></li>
+<li><p>aligned with real-world architectural outcomes</p></li>
+</ul>
+<p>Objects<br>
+Evaluation systems and human reviewers</p>
+<p>States<br>
+Automated, reviewed</p>
+<p>Actions<br>
+Interpret, calibrate, evolve</p>
+<p>Flows</p>
+<p>Automated Evaluation<br>
+→ Human Review<br>
+→ Calibration<br>
+→ Governance</p>
+<p>Parameters</p>
+<p>Metric weights<br>
+Evaluation thresholds</p>
+<p>Constraints</p>
+<p>Organizational objectives</p>
+<p>Through structured human oversight, the architecture evaluation framework maintains both <strong>analytical rigor and practical relevance</strong>.</p>
+<p>The next chapter introduces <strong>Architecture Quality Levels (AQL)</strong> and evaluation gates, which translate evaluation metrics and findings into standardized architecture maturity classifications.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter-15.html" class="pagination-link" aria-label="Chapter 15 — The Evaluation Workflow">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Chapter 15 — The Evaluation Workflow</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter-17.html" class="pagination-link" aria-label="Chapter 17 — Levels and Gates: AQL v0.1">
+        <span class="nav-page-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Chapter 17 — Levels and Gates: AQL v0.1</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
