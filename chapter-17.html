@@ -2,13 +2,16 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.9.36">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>23&nbsp; Levels and Gates: AQL v0.1 – Architecture Evaluation</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -69,19 +72,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="./chapter-16.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-f418161beb48e0141c760e455f12af2c.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-234501a227967ac462f24af7be37efa8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-b9eaee60a963b5d74e9d33cc267de6a6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-aa873432a3c62897e6c2091c0d30a948.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-b9eaee60a963b5d74e9d33cc267de6a6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -298,9 +300,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
-      <a href="./index.html" class="sidebar-logo-link">
-      </a>
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Architecture Evaluation</a> 
         <div class="sidebar-tools-main">
@@ -669,7 +669,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#report-generation-workflow" id="toc-report-generation-workflow" class="nav-link" data-scroll-target="#report-generation-workflow"><span class="header-section-number">23.4.5</span> Report Generation Workflow</a></li>
   <li><a href="#report-customization" id="toc-report-customization" class="nav-link" data-scroll-target="#report-customization"><span class="header-section-number">23.4.6</span> Report Customization</a></li>
   </ul></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">23.5</span> Summary</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">23.5</span> Summary</a>
+  <ul class="collapse">
+  <li><a href="#knowledge-summary-must-remember" id="toc-knowledge-summary-must-remember" class="nav-link" data-scroll-target="#knowledge-summary-must-remember"><span class="header-section-number">23.5.1</span> Knowledge Summary — Must Remember</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -1226,37 +1229,64 @@ Generate reports</p>
 </section>
 <section id="summary" class="level2" data-number="23.5">
 <h2 data-number="23.5" class="anchored" data-anchor-id="summary"><span class="header-section-number">23.5</span> Summary</h2>
-<p>This chapter defined the Architecture Quality Level (AQL) framework, which transforms complex evaluation results into clear, actionable maturity levels.</p>
-<p><strong>Key Takeaways</strong>:</p>
-<ol type="1">
-<li><p><strong>Five Progressive Levels</strong>: AQL ranges from AQL-0 (unusable) to AQL-4 (generatable), each with specific readiness conditions and gate requirements.</p></li>
-<li><p><strong>Gate-Based Governance</strong>: Hard gates enforce non-negotiable requirements; soft gates encourage desirable quality attributes. Together, they create a governance mechanism for architectural progression.</p></li>
-<li><p><strong>Multi-Dimensional Maturity</strong>: AQL interacts with EML (extraction quality) and CRL (composition readiness) to provide a comprehensive view of architectural readiness.</p></li>
-<li><p><strong>Dual-Format Reporting</strong>: Evaluation results are produced in both human-readable and machine-readable formats, supporting both decision-making and automation.</p></li>
-<li><p><strong>Lifecycle Alignment</strong>: Each AQL level corresponds to specific lifecycle phases—conceptual review, implementation, composition, and automated generation.</p></li>
-</ol>
-<p><strong>Structural Framework</strong>:</p>
-<p>Objects<br>
-Architecture evaluation results</p>
-<p>States<br>
-AQL-0, AQL-1, AQL-2, AQL-3, AQL-4</p>
-<p>Actions<br>
-Classify architecture maturity</p>
-<p>Flows</p>
-<p>Evaluation Metrics<br>
-→ Gate Validation<br>
-→ AQL Classification<br>
-→ Dual-Format Reports</p>
-<p>Parameters</p>
-<p>Metric thresholds<br>
-Gate rules<br>
-Report schema</p>
-<p>Constraints</p>
-<p>Evaluation specification</p>
-<p>Through the AQL framework, architecture evaluation becomes a <strong>governance mechanism</strong> that guides architectural decisions, ensures quality standards, and enables safe progression through the system lifecycle—from design to implementation, from composition to automated generation.</p>
-<p>The following chapters will demonstrate these evaluation concepts through real-world case studies, showing how AQL classification operates in practice across different architectural domains.</p>
+<p>This chapter defined the Architecture Quality Level (AQL) framework, which transforms complex evaluation results into clear, actionable maturity levels with gate-based governance and dual-format reporting.</p>
+<section id="knowledge-summary-must-remember" class="level3" data-number="23.5.1">
+<h3 data-number="23.5.1" class="anchored" data-anchor-id="knowledge-summary-must-remember"><span class="header-section-number">23.5.1</span> Knowledge Summary — Must Remember</h3>
+<p><strong>The Five AQL Levels</strong> — memorize the progression and what each level enables:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 13%">
+<col style="width: 31%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Level</th>
+<th>Name</th>
+<th>What It Means</th>
+<th>Gate Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>AQL-0</strong></td>
+<td>Unusable</td>
+<td>Kernel incomplete, references broken, claims unverifiable</td>
+<td>All kernel slots defined, references resolvable, evidence ratio &gt; 0.3</td>
+</tr>
+<tr class="even">
+<td><strong>AQL-1</strong></td>
+<td>Understandable</td>
+<td>Structurally readable but not implementation-ready</td>
+<td>All kernel slots validated, evidence ratio &gt; 0.5, no hard gate violations</td>
+</tr>
+<tr class="odd">
+<td><strong>AQL-2</strong></td>
+<td>Implementable</td>
+<td>Sufficient detail for engineering teams to build</td>
+<td>Kernel ≥ 0.9, evidence ≥ 0.8, contracts ≥ 0.9, ownership ≥ 0.9</td>
+</tr>
+<tr class="even">
+<td><strong>AQL-3</strong></td>
+<td>Composable</td>
+<td>Safe integration with other systems via explicit compatibility</td>
+<td>All AQL-2 gates + interface versioning ≥ 0.9, trust boundaries ≥ 0.9</td>
+</tr>
+<tr class="odd">
+<td><strong>AQL-4</strong></td>
+<td>Generatable</td>
+<td>Suitable for trusted automated system generation</td>
+<td>All AQL-3 gates + evidence ≥ 0.95, determinism = 1.0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Hard Gates vs Soft Gates</strong>: - <strong>Hard Gates</strong>: Non-negotiable (kernel completeness, contract schema, security, compliance, data ownership) — failure = blocked - <strong>Soft Gates</strong>: Desirable (modularity, observability, resilience) — failure = warning, scores reduced</p>
+<p><strong>Multi-Dimensional Maturity Framework</strong>: - <strong>AQL</strong> (Architecture Quality Level): Overall quality and maturity - <strong>EML</strong> (Extraction Maturity Level): How reliably architecture is extracted from system artifacts - <strong>CRL</strong> (Composition Readiness Level): How easily the architecture integrates with other systems</p>
+<p><strong>Dual-Format Reporting</strong>: Human-readable reports for decision-making; Machine-readable (JSON/YAML) reports for automation pipelines, governance dashboards, and CI/CD integration.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

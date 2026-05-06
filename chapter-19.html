@@ -2,13 +2,16 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.9.36">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>25&nbsp; Building an Evaluation Benchmark Set – Architecture Evaluation</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -34,19 +37,18 @@ ul.task-list li input[type="checkbox"] {
 <link href="./chapter-18.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-f418161beb48e0141c760e455f12af2c.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-234501a227967ac462f24af7be37efa8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-b9eaee60a963b5d74e9d33cc267de6a6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-aa873432a3c62897e6c2091c0d30a948.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-b9eaee60a963b5d74e9d33cc267de6a6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -263,9 +265,7 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
-      <a href="./index.html" class="sidebar-logo-link">
-      </a>
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Architecture Evaluation</a> 
         <div class="sidebar-tools-main">
@@ -619,6 +619,10 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#dsl-improvements" id="toc-dsl-improvements" class="nav-link" data-scroll-target="#dsl-improvements"><span class="header-section-number">25.18</span> DSL Improvements</a></li>
   <li><a href="#pattern-library-expansion" id="toc-pattern-library-expansion" class="nav-link" data-scroll-target="#pattern-library-expansion"><span class="header-section-number">25.19</span> Pattern Library Expansion</a></li>
   <li><a href="#benchmark-systems-as-evaluation-infrastructure" id="toc-benchmark-systems-as-evaluation-infrastructure" class="nav-link" data-scroll-target="#benchmark-systems-as-evaluation-infrastructure"><span class="header-section-number">25.20</span> Benchmark Systems as Evaluation Infrastructure</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">25.21</span> Summary</a>
+  <ul class="collapse">
+  <li><a href="#knowledge-summary-must-remember" id="toc-knowledge-summary-must-remember" class="nav-link" data-scroll-target="#knowledge-summary-must-remember"><span class="header-section-number">25.21.1</span> Knowledge Summary — Must Remember</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -996,8 +1000,57 @@ Evaluate, compare, refine</p>
 </ul>
 <p>Through continuous benchmarking and calibration, architecture evaluation evolves from theoretical analysis into a <strong>data-driven engineering discipline</strong>.</p>
 <p>The final chapter of this book consolidates these concepts into the formal specification of the <strong>Architecture Evaluation Spec v0.1</strong>, which defines the complete structure of the evaluation system.</p>
+</section>
+<section id="summary" class="level2" data-number="25.21">
+<h2 data-number="25.21" class="anchored" data-anchor-id="summary"><span class="header-section-number">25.21</span> Summary</h2>
+<p>Benchmark datasets form the <strong>empirical foundation</strong> of architecture evaluation. Without reference systems, evaluation scores like “0.68” lack interpretability — benchmarks provide the comparative context that makes scores meaningful.</p>
+<section id="knowledge-summary-must-remember" class="level3" data-number="25.21.1">
+<h3 data-number="25.21.1" class="anchored" data-anchor-id="knowledge-summary-must-remember"><span class="header-section-number">25.21.1</span> Knowledge Summary — Must Remember</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 31%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Concept</th>
+<th>What It Is</th>
+<th>Why It Matters</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Benchmark Diversity</strong></td>
+<td>Collection of architectures across types (CLI, pipeline, agent, enterprise, etc.)</td>
+<td>Ensures metrics perform reliably across different system types — not just one category</td>
+</tr>
+<tr class="even">
+<td><strong>Gold Labels</strong></td>
+<td>Expert-annotated reference evaluations (ground truth)</td>
+<td>Provides the standard against which the evaluation framework itself is measured</td>
+</tr>
+<tr class="odd">
+<td><strong>Inter-Rater Agreement</strong></td>
+<td>Statistical consistency of expert judgments (Cohen’s Kappa ≥ 0.75 = high)</td>
+<td>Low agreement → evaluation guidelines need refinement</td>
+</tr>
+<tr class="even">
+<td><strong>Drift Detection</strong></td>
+<td>Comparing benchmark results across framework versions</td>
+<td>Detects unintended score changes when metrics or weights are updated — acts as regression testing for the evaluation framework</td>
+</tr>
+<tr class="odd">
+<td><strong>Feedback Loop</strong></td>
+<td>Benchmark findings → Ontology refinement → DSL improvements → Pattern library expansion</td>
+<td>Benchmarks improve not just evaluation, but the entire architectural ecosystem</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key Principle</strong>: A score without context is meaningless. Benchmarks provide the distribution that lets you answer: “Is 0.68 good or bad?”</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

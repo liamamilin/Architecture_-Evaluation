@@ -2,13 +2,16 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.9.36">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>8&nbsp; The Evaluation Stack – Architecture Evaluation</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -34,19 +37,18 @@ ul.task-list li input[type="checkbox"] {
 <link href="./chapter-01.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-f418161beb48e0141c760e455f12af2c.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-234501a227967ac462f24af7be37efa8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-b9eaee60a963b5d74e9d33cc267de6a6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-aa873432a3c62897e6c2091c0d30a948.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-b9eaee60a963b5d74e9d33cc267de6a6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -263,9 +265,7 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
-      <a href="./index.html" class="sidebar-logo-link">
-      </a>
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Architecture Evaluation</a> 
         <div class="sidebar-tools-main">
@@ -617,7 +617,10 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#testability" id="toc-testability" class="nav-link" data-scroll-target="#testability"><span class="header-section-number">8.16</span> Testability</a></li>
   <li><a href="#observability" id="toc-observability" class="nav-link" data-scroll-target="#observability"><span class="header-section-number">8.17</span> Observability</a></li>
   <li><a href="#evolvability" id="toc-evolvability" class="nav-link" data-scroll-target="#evolvability"><span class="header-section-number">8.18</span> Evolvability</a></li>
-  <li><a href="#conclusion-evaluation-as-a-structured-process" id="toc-conclusion-evaluation-as-a-structured-process" class="nav-link" data-scroll-target="#conclusion-evaluation-as-a-structured-process"><span class="header-section-number">8.19</span> Conclusion: Evaluation as a Structured Process</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">8.19</span> Summary</a>
+  <ul class="collapse">
+  <li><a href="#knowledge-summary-must-remember" id="toc-knowledge-summary-must-remember" class="nav-link" data-scroll-target="#knowledge-summary-must-remember"><span class="header-section-number">8.19.1</span> Knowledge Summary — Must Remember</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -1048,49 +1051,82 @@ Analyze change propagation</p>
 <p>Operational evaluation therefore measures <strong>architectural sustainability over time</strong>.</p>
 <hr>
 </section>
-<section id="conclusion-evaluation-as-a-structured-process" class="level2" data-number="8.19">
-<h2 data-number="8.19" class="anchored" data-anchor-id="conclusion-evaluation-as-a-structured-process"><span class="header-section-number">8.19</span> Conclusion: Evaluation as a Structured Process</h2>
-<p>The evaluation stack demonstrates that architecture analysis must integrate multiple perspectives.</p>
-<p>Each layer answers a different question.</p>
-<p>Static evaluation asks:</p>
-<p>Is the structure well-formed?</p>
-<p>Semantic evaluation asks:</p>
-<p>Does the architecture mean what it claims?</p>
-<p>Risk evaluation asks:</p>
-<p>How does the system behave under failure?</p>
-<p>Operational evaluation asks:</p>
-<p>Can the system be reliably operated and evolved?</p>
-<p>These analyses produce raw observations.</p>
-<p>To transform them into actionable outcomes, evaluation requires three additional mechanisms.</p>
-<p>Objects<br>
-Metric results</p>
-<p>States<br>
-Measured, interpreted</p>
-<p>Actions<br>
-Aggregate, enforce</p>
-<p>Flows</p>
-<p>Metrics<br>
-→ Interpretation<br>
-→ Gate Validation<br>
-→ Evaluation Output</p>
-<p>Parameters</p>
-<p>Metric weights<br>
-Gate rules</p>
-<p>Constraints</p>
-<p>Evidence-driven reasoning</p>
-<p>The complete evaluation system therefore consists of three components.</p>
-<p>Metrics<br>
-Quantitative measurements of architectural properties.</p>
-<p>Interpretation<br>
-Analysis of what those measurements imply.</p>
-<p>Gates<br>
-Structural rules that determine architectural acceptability.</p>
-<p>Together they form the fundamental equation of architecture evaluation:</p>
-<p>Evaluation = Metrics + Interpretation + Gates</p>
-<p>This equation converts architectural analysis into a systematic engineering discipline.</p>
+<section id="summary" class="level2" data-number="8.19">
+<h2 data-number="8.19" class="anchored" data-anchor-id="summary"><span class="header-section-number">8.19</span> Summary</h2>
+<p>Architecture evaluation must integrate four analytical layers, each answering a different question about the system. Together with the foundational equation <strong>Evaluation = Metrics + Interpretation + Gates</strong>, this stack converts architectural analysis into a systematic engineering discipline.</p>
+<section id="knowledge-summary-must-remember" class="level3" data-number="8.19.1">
+<h3 data-number="8.19.1" class="anchored" data-anchor-id="knowledge-summary-must-remember"><span class="header-section-number">8.19.1</span> Knowledge Summary — Must Remember</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 35%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>Question It Answers</th>
+<th>Key Properties to Evaluate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Static Evaluation</strong></td>
+<td>Is the structure well-formed?</td>
+<td>Completeness, Consistency, Coupling, Boundary Clarity</td>
+</tr>
+<tr class="even">
+<td><strong>Semantic Evaluation</strong></td>
+<td>Does the architecture mean what it claims?</td>
+<td>Ownership, Control Flow, Contracts, Constraints</td>
+</tr>
+<tr class="odd">
+<td><strong>Risk Evaluation</strong></td>
+<td>How does the system behave under failure?</td>
+<td>Failure Modes, Trust Boundaries, Blast Radius</td>
+</tr>
+<tr class="even">
+<td><strong>Operational Evaluation</strong></td>
+<td>Can the system be reliably operated and evolved?</td>
+<td>Testability, Observability, Evolvability</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The Fundamental Equation</strong> (must internalize):</p>
+<blockquote class="blockquote">
+<p><strong>Evaluation = Metrics + Interpretation + Gates</strong></p>
+</blockquote>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 64%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Metrics</strong></td>
+<td>Quantitative measurements of architectural properties</td>
+</tr>
+<tr class="even">
+<td><strong>Interpretation</strong></td>
+<td>Analysis of what those measurements imply in context</td>
+</tr>
+<tr class="odd">
+<td><strong>Gates</strong></td>
+<td>Structural rules that determine architectural acceptability</td>
+</tr>
+</tbody>
+</table>
+<p>Without all three components, evaluation is incomplete: metrics without interpretation are meaningless numbers; interpretation without gates produces no actionable decision.</p>
 <p>In the next chapter, we examine an essential principle underlying architecture design itself: <strong>tradeoffs as first-class objects</strong>.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

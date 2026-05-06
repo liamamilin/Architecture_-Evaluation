@@ -2,13 +2,16 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.9.36">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>26&nbsp; Architecture Evaluation Spec v0.1 – Architecture Evaluation</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -34,19 +37,18 @@ ul.task-list li input[type="checkbox"] {
 <link href="./chapter-19.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-f418161beb48e0141c760e455f12af2c.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-234501a227967ac462f24af7be37efa8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-22e83d4e5eff2a99ccc45532742ac980.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-b9eaee60a963b5d74e9d33cc267de6a6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-aa873432a3c62897e6c2091c0d30a948.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-b9eaee60a963b5d74e9d33cc267de6a6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -263,9 +265,7 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
-      <a href="./index.html" class="sidebar-logo-link">
-      </a>
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Architecture Evaluation</a> 
         <div class="sidebar-tools-main">
@@ -616,6 +616,10 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#aql-levels" id="toc-aql-levels" class="nav-link" data-scroll-target="#aql-levels"><span class="header-section-number">26.15</span> AQL Levels</a></li>
   <li><a href="#level-determination" id="toc-level-determination" class="nav-link" data-scroll-target="#level-determination"><span class="header-section-number">26.16</span> Level Determination</a></li>
   <li><a href="#the-architecture-evaluation-system" id="toc-the-architecture-evaluation-system" class="nav-link" data-scroll-target="#the-architecture-evaluation-system"><span class="header-section-number">26.17</span> The Architecture Evaluation System</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">26.18</span> Summary</a>
+  <ul class="collapse">
+  <li><a href="#knowledge-summary-must-remember" id="toc-knowledge-summary-must-remember" class="nav-link" data-scroll-target="#knowledge-summary-must-remember"><span class="header-section-number">26.18.1</span> Knowledge Summary — Must Remember</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -1022,8 +1026,64 @@ Gate rules</p>
 <li><p>evolvable</p></li>
 </ul>
 <p>The specification enables organizations to transform architecture evaluation from informal judgment into a <strong>structured engineering discipline</strong> that supports reliable system design and governance.</p>
+</section>
+<section id="summary" class="level2" data-number="26.18">
+<h2 data-number="26.18" class="anchored" data-anchor-id="summary"><span class="header-section-number">26.18</span> Summary</h2>
+<p>Architecture Evaluation Spec v0.1 formalizes the entire evaluation framework as a <strong>machine-readable engineering artifact</strong>. It consolidates metrics, scoring models, gate rules, report schemas, and AQL classification into a single, versioned specification.</p>
+<section id="knowledge-summary-must-remember" class="level3" data-number="26.18.1">
+<h3 data-number="26.18.1" class="anchored" data-anchor-id="knowledge-summary-must-remember"><span class="header-section-number">26.18.1</span> Knowledge Summary — Must Remember</h3>
+<p><strong>The Five Pillars of the Evaluation Specification</strong>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 50%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pillar</th>
+<th>What It Contains</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Metrics Catalog</strong></td>
+<td>All measurable indicators organized by category (Structural, Interface, Data, Workflow, Resilience, Security, Specification)</td>
+<td>Defines what gets measured and how</td>
+</tr>
+<tr class="even">
+<td><strong>Scoring Model</strong></td>
+<td>Weighted aggregation: Metric → Category Score → Overall Score</td>
+<td>Translates raw metric values into interpretable scores reflecting organizational priorities</td>
+</tr>
+<tr class="odd">
+<td><strong>Gate Rules</strong></td>
+<td>Hard gates (non-negotiable) and Soft gates (advisory) with pass/fail logic</td>
+<td>Enforces architectural safety constraints — gates override scores</td>
+</tr>
+<tr class="even">
+<td><strong>Report Schema</strong></td>
+<td>Dual-format: Human-readable (narrative) + Machine-readable (JSON/YAML)</td>
+<td>Serves both decision-makers and automation pipelines</td>
+</tr>
+<tr class="odd">
+<td><strong>AQL Classification</strong></td>
+<td>AQL-0 to AQL-4 based on metric scores AND gate conditions</td>
+<td>Provides clear, actionable maturity levels for governance decisions</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The Evaluation Pipeline</strong> (the complete flow to remember):</p>
+<pre><code>Blueprint → Metric Computation → Score Aggregation → Gate Validation → AQL Classification → Evaluation Report</code></pre>
+<p><strong>Core Equation</strong> (from Chapter 2, now formalized as a spec):</p>
+<blockquote class="blockquote">
+<p><strong>Evaluation = Metrics + Interpretation + Gates</strong></p>
+</blockquote>
+<p>This specification is versioned (v0.1), making it <strong>repeatable, auditable, automatable, and evolvable</strong> — the foundation for architecture evaluation as a structured engineering discipline.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

@@ -422,7 +422,7 @@
     "href": "chapter-01.html#summary",
     "title": "7  Evaluation Targets: Blueprint, Views, and Systems",
     "section": "7.6 Summary",
-    "text": "7.6 Summary\nThis chapter established the fundamental targets and principles of architecture evaluation.\nKey Takeaways:\n\nEvaluation Target: Architecture evaluates Blueprints, not code or runtime systems. This enables early detection of structural problems, technology independence, and automation compatibility.\nView Projections: Blueprints are evaluated through four core views—Architecture, Operations, Security, and Spec—each representing different perspectives while maintaining consistency with the underlying model.\nThree Output Types: Evaluation produces scores (quantitative quality), findings (qualitative issues), and actions (remediation paths). Together, they form a diagnostic system for architectural improvement.\nEvaluation Boundaries: Evaluation exposes tradeoffs and their consequences but does not make business decisions. It provides analytical foundation; business stakeholders provide strategic direction.\nEvaluability Principle: Every architectural field must be traceable to evidence. Evaluation credibility depends on the evidence ratio—the proportion of claims that can be verified.\n\nStructural Framework:\nObjects\nBlueprint, Views\nStates\nDescribed, projected, evaluatable\nActions\nMeasure, score, validate\nFlows\nBlueprint\n→ View Projection\n→ Metrics\n→ Scores\n→ Findings\n→ Actions\nParameters\nMetric definitions\nEvidence coverage\nConstraint declarations\nConstraints\nTraceability\nStructural completeness\nWith the evaluation targets and principles clearly established, the next chapter examines the evaluation stack—the layered mechanisms through which architectural properties are systematically measured, interpreted, and transformed into actionable insights.",
+    "text": "7.6 Summary\nThis chapter established the fundamental targets and principles of architecture evaluation. Architecture evaluates Blueprints (design intent), not code or runtime — enabling early detection of structural problems, technology independence, and automation compatibility.\n\n7.6.1 Knowledge Summary — Must Remember\n\n\n\n\n\n\n\n\nConcept\nCore Principle\nWhy You Must Remember\n\n\n\n\nBlueprint as Target\nEvaluate the structured design artifact (Blueprint), not the implementation\nCatches structural flaws before they become expensive refactoring problems in code\n\n\nFour Views\nArchitecture, Operations, Security, Spec — each is a projection of the same Blueprint\nAll views must remain consistent and generable from a single Blueprint, or the architecture describes conflicting realities\n\n\nThree Outputs\nScores (quantitative), Findings (qualitative), Actions (remediation paths)\nEvaluation is a diagnostic system: scores tell you what, findings tell you why, actions tell you how to fix\n\n\nEvaluation Boundary\nExpose tradeoffs and quantify consequences, but do not make business decisions\nSeparates structural analysis from strategy — prevents evaluation from overstepping its expertise\n\n\nEvaluability Principle\nEvery architectural claim must be traceable to verifiable evidence\nWithout traceability, evaluation is speculation. The Evidence Ratio (verified / total fields) quantifies your confidence\n\n\n\nStructural Framework:\nObjects\nBlueprint, Views\nStates\nDescribed, projected, evaluatable\nActions\nMeasure, score, validate\nFlows\nBlueprint\n→ View Projection\n→ Metrics\n→ Scores\n→ Findings\n→ Actions\nParameters\nMetric definitions\nEvidence coverage\nConstraint declarations\nConstraints\nTraceability\nStructural completeness\nWith the evaluation targets and principles clearly established, the next chapter examines the evaluation stack—the layered mechanisms through which architectural properties are systematically measured, interpreted, and transformed into actionable insights.",
     "crumbs": [
       "Part I — Evaluation Foundations: What Are We Measuring?",
       "<span class='chapter-number'>7</span>  <span class='chapter-title'>Evaluation Targets: Blueprint, Views, and Systems</span>"
@@ -2732,7 +2732,7 @@
     "href": "chapter-17.html#summary",
     "title": "23  Levels and Gates: AQL v0.1",
     "section": "23.5 Summary",
-    "text": "23.5 Summary\nThis chapter defined the Architecture Quality Level (AQL) framework, which transforms complex evaluation results into clear, actionable maturity levels.\nKey Takeaways:\n\nFive Progressive Levels: AQL ranges from AQL-0 (unusable) to AQL-4 (generatable), each with specific readiness conditions and gate requirements.\nGate-Based Governance: Hard gates enforce non-negotiable requirements; soft gates encourage desirable quality attributes. Together, they create a governance mechanism for architectural progression.\nMulti-Dimensional Maturity: AQL interacts with EML (extraction quality) and CRL (composition readiness) to provide a comprehensive view of architectural readiness.\nDual-Format Reporting: Evaluation results are produced in both human-readable and machine-readable formats, supporting both decision-making and automation.\nLifecycle Alignment: Each AQL level corresponds to specific lifecycle phases—conceptual review, implementation, composition, and automated generation.\n\nStructural Framework:\nObjects\nArchitecture evaluation results\nStates\nAQL-0, AQL-1, AQL-2, AQL-3, AQL-4\nActions\nClassify architecture maturity\nFlows\nEvaluation Metrics\n→ Gate Validation\n→ AQL Classification\n→ Dual-Format Reports\nParameters\nMetric thresholds\nGate rules\nReport schema\nConstraints\nEvaluation specification\nThrough the AQL framework, architecture evaluation becomes a governance mechanism that guides architectural decisions, ensures quality standards, and enables safe progression through the system lifecycle—from design to implementation, from composition to automated generation.\nThe following chapters will demonstrate these evaluation concepts through real-world case studies, showing how AQL classification operates in practice across different architectural domains.",
+    "text": "23.5 Summary\nThis chapter defined the Architecture Quality Level (AQL) framework, which transforms complex evaluation results into clear, actionable maturity levels with gate-based governance and dual-format reporting.\n\n23.5.1 Knowledge Summary — Must Remember\nThe Five AQL Levels — memorize the progression and what each level enables:\n\n\n\n\n\n\n\n\n\nLevel\nName\nWhat It Means\nGate Requirement\n\n\n\n\nAQL-0\nUnusable\nKernel incomplete, references broken, claims unverifiable\nAll kernel slots defined, references resolvable, evidence ratio &gt; 0.3\n\n\nAQL-1\nUnderstandable\nStructurally readable but not implementation-ready\nAll kernel slots validated, evidence ratio &gt; 0.5, no hard gate violations\n\n\nAQL-2\nImplementable\nSufficient detail for engineering teams to build\nKernel ≥ 0.9, evidence ≥ 0.8, contracts ≥ 0.9, ownership ≥ 0.9\n\n\nAQL-3\nComposable\nSafe integration with other systems via explicit compatibility\nAll AQL-2 gates + interface versioning ≥ 0.9, trust boundaries ≥ 0.9\n\n\nAQL-4\nGeneratable\nSuitable for trusted automated system generation\nAll AQL-3 gates + evidence ≥ 0.95, determinism = 1.0\n\n\n\nHard Gates vs Soft Gates: - Hard Gates: Non-negotiable (kernel completeness, contract schema, security, compliance, data ownership) — failure = blocked - Soft Gates: Desirable (modularity, observability, resilience) — failure = warning, scores reduced\nMulti-Dimensional Maturity Framework: - AQL (Architecture Quality Level): Overall quality and maturity - EML (Extraction Maturity Level): How reliably architecture is extracted from system artifacts - CRL (Composition Readiness Level): How easily the architecture integrates with other systems\nDual-Format Reporting: Human-readable reports for decision-making; Machine-readable (JSON/YAML) reports for automation pipelines, governance dashboards, and CI/CD integration.",
     "crumbs": [
       "Part V — Evaluation Pipeline: How to Run It Repeatably",
       "<span class='chapter-number'>23</span>  <span class='chapter-title'>Levels and Gates: AQL v0.1</span>"
@@ -4384,7 +4384,7 @@
     "href": "chapter-03.html#summary",
     "title": "9  Tradeoffs as First-Class Objects",
     "section": "14.2 Summary",
-    "text": "14.2 Summary\nArchitecture design is governed by competing constraints rather than ideal solutions.\nEvaluation must therefore treat tradeoffs as explicit architectural objects.\nObjects\nDesign choices, system properties\nStates\nBalanced, constrained\nActions\nMeasure consequences\nFlows\nDesign Choice\n→ Tradeoff Effects\n→ Metric Evaluation\n→ Decision Documentation\nTradeoff slots provide structured categories for analyzing architectural tensions.\nPriority weights determine how these tensions are interpreted.\nDecision trace mechanisms such as ADR ensure that tradeoffs remain auditable and understandable.\nEvaluation thus becomes a system that exposes risk, cost, and structural consequences, enabling informed architectural decisions rather than enforcing simplistic judgments.\nWith the conceptual foundation established, the next section of the book defines the metrics used to measure architectural quality.",
+    "text": "14.2 Summary\nArchitecture design is governed by competing constraints rather than ideal solutions. There is no “best architecture” — only architectures that are optimal under a given set of constraints. Evaluation must treat tradeoffs as explicit architectural objects, not incidental side effects.\n\n14.2.1 Knowledge Summary — Must Remember\n\n\n\n\n\n\n\n\nConcept\nCore Principle\nWhy You Must Remember\n\n\n\n\nNo Perfect Architecture\nEvery choice optimizes some properties at the expense of others\nAbandon the search for a single best design — seek optimal-under-constraints\n\n\nTradeoff Slots\nRecurring tension dimensions (Latency vs Reliability, Security vs Usability, Consistency vs Availability, Flexibility vs Simplicity)\nProvides a structured vocabulary for discussing architectural consequences instead of debating subjective preferences\n\n\nPriority Weights\nOrganizational priorities determine how tradeoff tensions are resolved\nWithout explicit weights, evaluation results become ambiguous and non-reproducible\n\n\nDecision Trace (ADR)\nArchitecture Decision Records capture why a choice was made, not just what was chosen\nConnects metrics with intent — a low latency score paired with an ADR saying “reliability was prioritized” is an intentional tradeoff, not a flaw\n\n\nEvaluation as Disclosure\nExpose risks, costs, and structural consequences — do not judge architectures as good or bad\nEnables informed decision-making rather than enforcing simplistic judgments that ignore business context\n\n\n\nThe Role of Evaluation: Not to pick the winning architecture, but to make tradeoffs explicit, quantifiable, and transparent so that business stakeholders can make informed strategic decisions.\nWith the conceptual foundation established, the next section of the book defines the metrics used to measure architectural quality.",
     "crumbs": [
       "Part I — Evaluation Foundations: What Are We Measuring?",
       "<span class='chapter-number'>9</span>  <span class='chapter-title'>Tradeoffs as First-Class Objects</span>"
@@ -5884,6 +5884,193 @@
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>33</span>  <span class='chapter-title'>Comprehensive Evaluation Reports v0.1</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-02.html#summary",
+    "href": "chapter-02.html#summary",
+    "title": "8  The Evaluation Stack",
+    "section": "8.19 Summary",
+    "text": "8.19 Summary\nArchitecture evaluation must integrate four analytical layers, each answering a different question about the system. Together with the foundational equation Evaluation = Metrics + Interpretation + Gates, this stack converts architectural analysis into a systematic engineering discipline.\n\n8.19.1 Knowledge Summary — Must Remember\n\n\n\n\n\n\n\n\nLayer\nQuestion It Answers\nKey Properties to Evaluate\n\n\n\n\nStatic Evaluation\nIs the structure well-formed?\nCompleteness, Consistency, Coupling, Boundary Clarity\n\n\nSemantic Evaluation\nDoes the architecture mean what it claims?\nOwnership, Control Flow, Contracts, Constraints\n\n\nRisk Evaluation\nHow does the system behave under failure?\nFailure Modes, Trust Boundaries, Blast Radius\n\n\nOperational Evaluation\nCan the system be reliably operated and evolved?\nTestability, Observability, Evolvability\n\n\n\nThe Fundamental Equation (must internalize):\n\nEvaluation = Metrics + Interpretation + Gates\n\n\n\n\n\n\n\n\nComponent\nRole\n\n\n\n\nMetrics\nQuantitative measurements of architectural properties\n\n\nInterpretation\nAnalysis of what those measurements imply in context\n\n\nGates\nStructural rules that determine architectural acceptability\n\n\n\nWithout all three components, evaluation is incomplete: metrics without interpretation are meaningless numbers; interpretation without gates produces no actionable decision.\nIn the next chapter, we examine an essential principle underlying architecture design itself: tradeoffs as first-class objects.",
+    "crumbs": [
+      "Part I — Evaluation Foundations: What Are We Measuring?",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>The Evaluation Stack</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-04.html#summary",
+    "href": "chapter-04.html#summary",
+    "title": "10  Kernel Completeness & Integrity Metrics",
+    "section": "10.15 Summary",
+    "text": "10.15 Summary\nKernel completeness and integrity form the entry gate for architecture evaluation. If the kernel is incomplete or structurally unsound, all downstream metrics become unreliable.\n\n10.15.1 Knowledge Summary — Must Remember\n\n\n\n\n\n\n\n\nMetric\nWhat It Measures\nThreshold to Remember\n\n\n\n\nKernel Coverage\nPresence of all 6 required slots: Capability, Component, Interface, Workflow, Data Ownership, Constraint\n&lt; 0.6 → architecture incomplete; ≥ 0.9 → ready for deeper evaluation\n\n\nReference Integrity\nWhether all references between elements resolve to valid targets\n&lt; 0.9 → architecture model structurally unstable\n\n\nView Coverage\nWhether the Blueprint contains enough information to generate all 4 views (Architecture, Operations, Security, Spec)\n&lt; 0.5 → architecture description incomplete\n\n\nEvidence Ratio\nProportion of architectural fields backed by verifiable artifacts\n&lt; 0.4 → unreliable documentation; ≥ 0.8 → strongly supported\n\n\nGap Risk Classification\nUnknown and inferred fields classified by risk level (High: missing ownership, undefined trust boundaries; Medium: partial constraints; Low: non-critical metadata)\nHigh-risk gaps must be resolved before proceeding\n\n\n\nThe Principle: Kernel evaluation acts as the structural foundation — if the kernel is broken, no amount of higher-level analysis can compensate.",
+    "crumbs": [
+      "Part II — Evaluation Metrics v0.1: The Scorecard",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Kernel Completeness & Integrity Metrics</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-05.html#summary",
+    "href": "chapter-05.html#summary",
+    "title": "11  Consistency Metrics (Cross-Slot Alignment)",
+    "section": "11.22 Summary",
+    "text": "11.22 Summary\nConsistency evaluation ensures that the different slots of the Blueprint describe the same system reality. Even a complete and structurally valid Blueprint may contain internal contradictions that make it unimplementable.\n\n11.22.1 Knowledge Summary — Must Remember\n\n\n\n\n\n\n\n\nAlignment Dimension\nWhat Must Align\nCommon Failure (Must Detect)\n\n\n\n\nCapability ↔︎ Workflow ↔︎ Interface\nEvery capability must have a workflow; every workflow step must map to an interface; every interface must be justified by a workflow\nCapability without Workflow (intent cannot execute), Workflow without Interface (undocumented dependencies), Interface without Purpose (architectural drift)\n\n\nData Ownership ↔︎ Component Responsibility\nEach critical data resource must have exactly one authoritative owner; the owning component must appear in related workflows\nData Without Owner (consistency responsibility undefined), Dual-Write Conflicts (multiple components modifying same data)\n\n\nConstraint ↔︎ Design\nDesign choices must satisfy declared constraints (latency, security, cost, compliance)\nConstraint Without Enforcement (informational rather than enforceable)\n\n\nNaming ↔︎ Canonicalization\nEvery architectural object must have a unique, consistent identifier\nDuplicate Entities (same capability under different names), Ambiguous References (retrievability broken)\n\n\n\nSix Consistency Smells (memorize these patterns): Capability Without Workflow, Workflow Without Interface, Interface Without Purpose, Data Without Owner, Constraint Without Enforcement, Naming Inconsistency.",
+    "crumbs": [
+      "Part II — Evaluation Metrics v0.1: The Scorecard",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Consistency Metrics (Cross-Slot Alignment)</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-06.html#summary",
+    "href": "chapter-06.html#summary",
+    "title": "12  Modularity & Coupling Metrics",
+    "section": "12.19 Summary",
+    "text": "12.19 Summary\nModularity and coupling metrics determine whether the system can evolve safely. An architecture with clear boundaries and controlled coupling enables independent development, failure containment, and scalable growth.\n\n12.19.1 Knowledge Summary — Must Remember\n\n\n\n\n\n\n\n\nMetric\nWhat It Measures\nInterpretation Guide\n\n\n\n\nBoundary Clarity\nWhether each component has defined responsibility, controlled interfaces, and limited internal leakage\nResponsibility Cohesion + Encapsulation Strength → clearer boundaries = higher modularity\n\n\nCoupling Profile\nType and strength of dependencies between components\nControl coupling is tighter than data coupling; synchronous coupling creates higher failure propagation risk than asynchronous\n\n\nCyclic Dependency Density\nNumber of cyclic dependencies / total dependencies\nAny cycles are dangerous — they create tight coupling, complex deployment, and failure feedback loops\n\n\nInterface Surface Area\nSize and complexity of exposed component boundaries\nHigh interface count + high complexity → component is a central hub with excessive responsibilities\n\n\nChange Impact Radius\nAffected Components / Total Components when one component changes\nSmall radius = strong modularity; large radius = architecture is tightly coupled and fragile\n\n\n\nGolden Rule: A modular architecture should allow you to change one component without a cascading chain of changes across the system.",
+    "crumbs": [
+      "Part II — Evaluation Metrics v0.1: The Scorecard",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Modularity & Coupling Metrics</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-07.html#summary",
+    "href": "chapter-07.html#summary",
+    "title": "13  Interface & Contract Quality Metrics",
+    "section": "13.22 Summary",
+    "text": "13.22 Summary\nInterfaces and contracts define the formal boundaries of interaction within a system. Poorly defined contracts cause integration failures, fragile evolution, and security vulnerabilities. High-quality contracts make interactions predictable, composable, and safe.\n\n13.22.1 Knowledge Summary — Must Remember\n\n\n\n\n\n\n\n\nQuality Dimension\nWhat to Evaluate\nKey Threshold / Rule\n\n\n\n\nContract Completeness\nInput schema, output schema, error conditions, protocol behavior, semantic descriptions\nMissing any field → downstream integration ambiguity\n\n\nVersioning Discipline\nWhether interfaces follow controlled evolution policies (semantic versioning, explicit endpoints, or metadata)\nVersionless interfaces = untracked breaking changes\n\n\nCompatibility Score\nCompatible Interfaces / Total Interfaces in a composition\nHigh score = system can be composed with minimal adaptation\n\n\nSecurity Posture\nAuthentication Coverage, Authorization Coverage, Boundary Protection\nEvery interface crossing a trust boundary must be authenticated and authorized\n\n\n\nFive Contract Smells (must recognize and avoid): 1. Ambiguous Schema — consumers must infer data structure 2. Hidden Semantics — structure is defined but behavioral meaning is not 3. Versionless Interfaces — clients cannot detect compatibility changes 4. Overloaded Interfaces — single interface supports multiple unrelated behaviors 5. Unprotected Entry Points — sensitive operations exposed without authentication",
+    "crumbs": [
+      "Part II — Evaluation Metrics v0.1: The Scorecard",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Interface & Contract Quality Metrics</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-08.html#summary",
+    "href": "chapter-08.html#summary",
+    "title": "14  Data Ownership & Consistency Metrics",
+    "section": "14.18 Summary",
+    "text": "14.18 Summary\nData ownership and consistency metrics describe the authority structure of the system. Without clear ownership and appropriate consistency models, distributed systems experience conflicting updates, inconsistent state, and data corruption.\n\n14.18.1 Knowledge Summary — Must Remember\n\n\n\n\n\n\n\n\nConcept\nDefinition\nWhy You Must Remember\n\n\n\n\nSingle-Writer Principle\nEach authoritative data resource must have exactly one component responsible for its mutation\nViolating this is the #1 cause of data inconsistency in distributed systems — multiple writers competing for the same data guarantees conflicts\n\n\nOwnership Uniqueness\nResources with single owner / Total critical resources\nLow uniqueness → conflicting updates; High uniqueness → clear authority\n\n\nConsistency Model Fit\nWhether the chosen consistency model (strong, eventual, session) matches the domain’s operational requirements\nFinancial transactions need strong consistency; user feeds tolerate eventual consistency — choosing wrong model breaks correctness or performance\n\n\nDual-Write Risk\nMultiple components updating related data across different systems without coordination\nThe risk heatmap identifies where consistency may break under failure conditions\n\n\nReconciliation Readiness\nData flows with reconciliation mechanisms / Total distributed data flows\nHigh readiness = system can recover from temporary inconsistencies; Low readiness = inconsistencies may persist indefinitely\n\n\nGovernance Readiness\nSensitive resources with defined policies / Total sensitive resources\nMissing governance = exposure to security breaches, compliance violations, and data misuse",
+    "crumbs": [
+      "Part II — Evaluation Metrics v0.1: The Scorecard",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Data Ownership & Consistency Metrics</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-09.html#summary",
+    "href": "chapter-09.html#summary",
+    "title": "15  Workflow & Control-Plane Metrics",
+    "section": "15.24 Summary",
+    "text": "15.24 Summary\nWorkflow and control-plane metrics evaluate the behavioral coordination layer of the architecture. Even a well-structured component architecture behaves unpredictably if the control plane is fragmented or failure handling is unbounded.\n\n15.24.1 Knowledge Summary — Must Remember\n\n\n\n\n\n\n\n\nConcept\nWhat It Measures\nKey Rule\n\n\n\n\nControl Unity\nWhether workflow decisions have a clear arbitration mechanism\nHigh unity → predictable workflow behavior; Fragmented control → behavior scattered across components\n\n\nOrchestration Complexity\nWorkflow Depth × Average Branching Factor\nHigher complexity → harder to reason about and maintain\n\n\nFailure Amplification Risk\nAmplifying failure patterns / Total failure-handling mechanisms\nRetry storms, timeout cascades, and dead-letter queue accumulation can turn small failures into system-wide outages\n\n\nWorkflow Observability\nTrace Coverage (steps emitting trace events / total steps) and Correlation Coverage\nWithout observability, diagnosing failures becomes nearly impossible in distributed systems\n\n\n\nFive Workflow Smells (must recognize): 1. Hidden Orchestration — coordination through side effects, not explicit mechanisms 2. Infinite Retry Loops — retry mechanisms without upper bounds → unbounded resource consumption 3. Event Ping-Pong — two services repeatedly triggering each other → unstable cycles 4. Silent Failures — failures captured but not surfaced through monitoring 5. Opaque Workflow State — state scattered across systems without unified tracking",
+    "crumbs": [
+      "Part II — Evaluation Metrics v0.1: The Scorecard",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Workflow & Control-Plane Metrics</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-10.html#summary",
+    "href": "chapter-10.html#summary",
+    "title": "16  Constraint & SLO Fitness Metrics",
+    "section": "16.18 Summary",
+    "text": "16.18 Summary\nConstraint and SLO fitness metrics determine whether the architecture is operationally feasible within its declared limits. An architecture may be elegant in structure but worthless if it cannot meet its latency, cost, reliability, or compliance targets.\n\n16.18.1 Knowledge Summary — Must Remember\n\n\n\n\n\n\n\n\nConcept\nWhat It Measures\nKey Rule\n\n\n\n\nConstraint Completeness\nDefined constraints / Expected constraint categories\nWithout explicit, quantifiable constraints, an architecture cannot be meaningfully evaluated\n\n\nSLO Inheritance\nDerivable system SLOs / Total defined system SLOs\nSystem-level SLOs must be calculable from component-level metrics — otherwise operational planning is guesswork\n\n\nBudget Coherence\nWhether aggregate resource consumption stays within allocated budgets (latency, cost, reliability)\nIf the sum of component budgets exceeds the system budget, the architecture is infeasible by design\n\n\nConstraint Conflict Detection\nWhether pairs of constraints (e.g. low latency + strong encryption) can be simultaneously satisfied\nConflicts must be identified early — they represent design tensions that cannot be ignored\n\n\nHard Constraint Gates\nNon-negotiable requirements (security, compliance, safety) that override all other scores\nViolating a hard gate invalidates the architecture regardless of how good other metrics look\n\n\n\nCritical Distinction: Hard gates are absolute — they cannot be traded off. Soft gates are negotiable. Know which constraints in your system are hard and treat them accordingly.",
+    "crumbs": [
+      "Part II — Evaluation Metrics v0.1: The Scorecard",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Constraint & SLO Fitness Metrics</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-11.html#summary",
+    "href": "chapter-11.html#summary",
+    "title": "17  Requirements Quality Metrics",
+    "section": "17.22 Summary",
+    "text": "17.22 Summary\nRequirements act as the source of architectural intent. Even a perfectly organized architecture fails if the requirements that define it are unclear, ambiguous, or unverifiable.\n\n17.22.1 Knowledge Summary — Must Remember\n\n\n\n\n\n\n\n\nQuality Dimension\nWhat It Measures\nKey Threshold\n\n\n\n\nTestability\nRequirements with acceptance criteria / Total requirements\nWithout measurable acceptance conditions, there is no objective way to determine whether the system satisfies its requirements\n\n\nAmbiguity Index\nAmbiguous statements / Total requirement statements\nLower is better. Watch for words like “fast”, “efficient”, “user-friendly”, “should”, “typically”, “as needed”\n\n\nTraceability\nRequirements with complete trace chains / Total requirements\nEach requirement must connect: Requirement → Capability → Workflow → Interface → Implementation\n\n\nScope Hygiene\nRequirements with explicit scope classification / Total requirements\nClearly distinguish in-scope from out-of-scope — prevents uncontrolled feature expansion\n\n\n\nFive Requirement Smells (must detect and fix): 1. Vague Performance Claims — “The system should be fast” (unmeasurable) 2. Hidden Constraints — implicit assumptions that the architecture may violate 3. Orphan Requirements — requirements without connections to architectural capabilities 4. Scope Leakage — requirements expanding beyond the intended system boundary 5. Unverifiable Quality Goals — subjective terms like “intuitive” without criteria",
+    "crumbs": [
+      "Part III — Spec View Evaluation: Can It Be Verified?",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Requirements Quality Metrics</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-12.html#summary",
+    "href": "chapter-12.html#summary",
+    "title": "18  Acceptance & Verification Design",
+    "section": "18.22 Summary",
+    "text": "18.22 Summary\nAcceptance and verification design ensures that architectural specifications are operationally meaningful. A requirement without a verification mechanism is merely a wish, not a specification.\n\n18.22.1 Knowledge Summary — Must Remember\n\n\n\n\n\n\n\n\nConcept\nDefinition\nWhy It Matters\n\n\n\n\nStructured Acceptance Criteria\nEvery criterion must specify: Condition → Action → Expected Result → Validation Method\nUnstructured criteria introduce ambiguity and inconsistent evaluation\n\n\nVerification Hooks\nPoints within the system where validation can occur (testing hooks, observability hooks, audit hooks)\nWithout hooks, requirements remain theoretical declarations rather than enforceable constraints\n\n\nNon-Functional Acceptance\nPerformance, reliability, security, and cost requirements expressed as SLOs with measurable thresholds\nNon-functional requirements are the ones most often missed — and most often cause production failures\n\n\nCompliance Checks\nMinimum thresholds for privacy, security, and operational compliance\nThese are non-negotiable — the architecture must satisfy them to be deployable\n\n\nSpec View Gate\nRequirements must pass minimum thresholds (clarity, acceptance coverage, traceability, verification hooks) before implementation may begin\nThis gate prevents building systems that cannot be validated",
+    "crumbs": [
+      "Part III — Spec View Evaluation: Can It Be Verified?",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Acceptance & Verification Design</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-13.html#summary",
+    "href": "chapter-13.html#summary",
+    "title": "19  Failure Modes & Resilience Scoring",
+    "section": "19.19 Summary",
+    "text": "19.19 Summary\nResilience metrics evaluate the stability of system architecture under adverse conditions. Failures are inevitable — the question is whether the architecture can detect, contain, and recover from them.\n\n19.19.1 Knowledge Summary — Must Remember\n\n\n\n\n\n\n\n\nConcept\nWhat It Measures\nKey Threshold / Rule\n\n\n\n\nFailure Mode Coverage\nFailure modes with defined mitigation / Total identified failure modes\nLow coverage → unpredictable behavior during failures\n\n\nResilience Hooks\nWorkflows with resilience mechanisms (retry, idempotency, isolation, degradation) / Total workflows\nEvery critical workflow needs at least one resilience mechanism\n\n\nBlast Radius\nAffected Components / Total Components when a component fails\nLow radius → failures stay local; High radius → redesign needed for isolation\n\n\nCascading Risk Score\nPotential cascade paths / Total workflow paths\nHigh score → architecture vulnerable to system-wide incidents (fix with async communication, bounded retries, isolation)\n\n\nResilience Readiness Level (RRL)\nRRL-0 (none) through RRL-4 (systemic resilience with automation)\nTarget at least RRL-2 for production systems; RRL-4 for critical infrastructure\n\n\n\nThe Core Principle: Design for failure, not just for success. Every component should have a defined behavior when things go wrong — not just when everything works.",
+    "crumbs": [
+      "Part IV — Risk, Reliability, and Trust Evaluation",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Failure Modes & Resilience Scoring</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-14.html#summary",
+    "href": "chapter-14.html#summary",
+    "title": "20  Security & Trust Boundaries",
+    "section": "20.20 Summary",
+    "text": "20.20 Summary\nSecurity metrics describe how the system protects resources and controls authority across trust boundaries. Failure to define trust boundaries exposes systems to unauthorized access, privilege escalation, and data leakage.\n\n20.20.1 Knowledge Summary — Must Remember\n\n\n\n\n\n\n\n\nConcept\nWhat It Measures\nKey Rule\n\n\n\n\nTrust Boundary Coverage\nInteractions with defined boundaries / Total cross-domain interactions\nEvery cross-domain interaction (User→API, Service→DB, External→Internal) must have an explicit trust boundary\n\n\nAuthentication Coverage\nEndpoints requiring authentication / Total endpoints\nAll external access must require identity verification — no exceptions\n\n\nAuthorization Coverage\nProtected operations / Total operations\nAuthentication without authorization is just identity checking, not access control\n\n\nSecret Handling Readiness\nWhether credentials are stored securely, rotated, and never appear in source code or plaintext configs\nSecrets in source code = automatic security failure\n\n\nData Classification Fitness\nSensitive data with protection policies / Total sensitive data entities\nDifferent data sensitivity levels require different protection mechanisms\n\n\nSecurity Gates\nNon-negotiable minimum thresholds (authentication, encryption, access control, secret protection, data protection)\nSecurity gate failure overrides all positive scores — the architecture fails regardless",
+    "crumbs": [
+      "Part IV — Risk, Reliability, and Trust Evaluation",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Security & Trust Boundaries</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-15.html#summary",
+    "href": "chapter-15.html#summary",
+    "title": "21  The Evaluation Workflow",
+    "section": "21.20 Summary",
+    "text": "21.20 Summary\nThe evaluation workflow transforms architecture evaluation from ad-hoc judgment into a repeatable, automatable, auditable engineering process.\n\n21.20.1 Knowledge Summary — Must Remember\n\n\n\n\n\n\n\n\nStage\nPurpose\nKey Activity\n\n\n\n\n1. Input Collection\nGather all architecture artifacts\nBlueprint Pack, Evidence Bundle, Decision Logs (ADR)\n\n\n2. Static Validation\nVerify artifacts are structurally valid before computing metrics\nSchema validation + Semantic validation (reference resolution)\n\n\n3. Metric Scoring\nCompute quantitative measurements and aggregate with weights\nMetric values → Weighted aggregation → Category scores → Overall score\n\n\n4. Findings Generation\nIdentify issues, risks, and recommended actions\nIssues (structural defects) + Risks (potential problems) + Actions (remediation)\n\n\n5. Evaluation Report\nProduce structured output with scores, findings, gate decisions, and AQL classification\nHuman-readable report + Machine-readable data + Gate decisions\n\n\n\nThe AQL Scale (quick reference): - AQL-0: Unusable — kernel incomplete - AQL-1: Understandable — conceptually readable but not stable - AQL-2: Implementable — sufficient detail for engineering teams - AQL-3: Composable — safe integration with other systems - AQL-4: Generatable — suitable for automated generation\nGate Decisions: Convert evaluation results into actionable governance outcomes — pass/fail on hard gates determines whether architecture can proceed to next lifecycle stage.",
+    "crumbs": [
+      "Part V — Evaluation Pipeline: How to Run It Repeatably",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>The Evaluation Workflow</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-16.html#summary",
+    "href": "chapter-16.html#summary",
+    "title": "22  Human-in-the-Loop Review & Calibration",
+    "section": "22.17 Summary",
+    "text": "22.17 Summary\nHuman-in-the-loop processes ensure that architecture evaluation remains context-aware, adaptable, and aligned with real-world outcomes. Metrics provide rigor, but human judgment provides the contextual interpretation that makes metrics meaningful.\n\n22.17.1 Knowledge Summary — Must Remember\n\n\n\n\n\n\n\n\nHuman Role\nWhat They Do\nWhy It’s Essential\n\n\n\n\nWeight Interpretation\nEnsure metric weights reflect current organizational priorities\nWrong weights → correct architecture gets wrong score\n\n\nTradeoff Evaluation\nJudge whether a tension (e.g. low latency vs high reliability) is acceptable given business context\nMetrics highlight tradeoffs but cannot determine acceptability — that requires business judgment\n\n\nCalibration\nCompare evaluation results against real-world benchmark architectures to detect misalignment\nEnsures evaluation scores reflect actual architectural quality, not just internal metric consistency\n\n\nDisagreement Handling\nStructured arbitration process when automated evaluation and human judgment conflict\nProduces documented architectural knowledge instead of unresolved conflict\n\n\nGovernance & Evolution\nVersion-controlled specification updates, approval of metric changes, continuous improvement\nEvaluation frameworks must evolve as systems and technologies change — governance ensures this happens systematically",
+    "crumbs": [
+      "Part V — Evaluation Pipeline: How to Run It Repeatably",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>Human-in-the-Loop Review & Calibration</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-18.html#summary",
+    "href": "chapter-18.html#summary",
+    "title": "24  Evaluation Case Studies",
+    "section": "24.23 Summary",
+    "text": "24.23 Summary\nCase studies demonstrate how architecture evaluation operates in practice across diverse system types — CLI tools, data pipelines, agent systems, multi-tenant platforms, and composite architectures.\n\n24.23.1 Knowledge Summary — Must Remember\n\n\n\n\n\n\n\n\nSystem Type\nKey Evaluation Focus\nTypical AQL Outcome\n\n\n\n\nCLI Tool\nKernel completeness, contract clarity, modularity\nAQL-2 (implementable — lacks composability mechanisms)\n\n\nData Pipeline\nStage boundaries, coupling, data ownership, resilience\nAQL-3 (composable — well-defined interfaces and ownership)\n\n\nAgent System\nConsistency, coupling, observability, security boundaries\nAQL-2 to AQL-3 (needs improved trust boundaries)\n\n\nMulti-Tenant Platform\nSecurity, data ownership, isolation, coupling\nAQL-3 (composable — needs automation for AQL-4)\n\n\nComposite System\nCoupling increase, constraint conflicts, new trust boundaries\nTypically lower modularity score — requires explicit composition interfaces\n\n\n\nCritical Insight: Composition often reduces modularity scores due to new cross-system dependencies. However, with explicit compatibility declarations and interface contracts, composite architectures can still achieve AQL-3 or higher. Evaluation does not just classify — it identifies specific improvement opportunities.",
+    "crumbs": [
+      "Part VI — Case Studies & Benchmarking the Evaluation System",
+      "<span class='chapter-number'>24</span>  <span class='chapter-title'>Evaluation Case Studies</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-19.html#summary",
+    "href": "chapter-19.html#summary",
+    "title": "25  Building an Evaluation Benchmark Set",
+    "section": "25.21 Summary",
+    "text": "25.21 Summary\nBenchmark datasets form the empirical foundation of architecture evaluation. Without reference systems, evaluation scores like “0.68” lack interpretability — benchmarks provide the comparative context that makes scores meaningful.\n\n25.21.1 Knowledge Summary — Must Remember\n\n\n\n\n\n\n\n\nConcept\nWhat It Is\nWhy It Matters\n\n\n\n\nBenchmark Diversity\nCollection of architectures across types (CLI, pipeline, agent, enterprise, etc.)\nEnsures metrics perform reliably across different system types — not just one category\n\n\nGold Labels\nExpert-annotated reference evaluations (ground truth)\nProvides the standard against which the evaluation framework itself is measured\n\n\nInter-Rater Agreement\nStatistical consistency of expert judgments (Cohen’s Kappa ≥ 0.75 = high)\nLow agreement → evaluation guidelines need refinement\n\n\nDrift Detection\nComparing benchmark results across framework versions\nDetects unintended score changes when metrics or weights are updated — acts as regression testing for the evaluation framework\n\n\nFeedback Loop\nBenchmark findings → Ontology refinement → DSL improvements → Pattern library expansion\nBenchmarks improve not just evaluation, but the entire architectural ecosystem\n\n\n\nKey Principle: A score without context is meaningless. Benchmarks provide the distribution that lets you answer: “Is 0.68 good or bad?”",
+    "crumbs": [
+      "Part VI — Case Studies & Benchmarking the Evaluation System",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Building an Evaluation Benchmark Set</span>"
+    ]
+  },
+  {
+    "objectID": "chapter-20.html#summary",
+    "href": "chapter-20.html#summary",
+    "title": "26  Architecture Evaluation Spec v0.1",
+    "section": "26.18 Summary",
+    "text": "26.18 Summary\nArchitecture Evaluation Spec v0.1 formalizes the entire evaluation framework as a machine-readable engineering artifact. It consolidates metrics, scoring models, gate rules, report schemas, and AQL classification into a single, versioned specification.\n\n26.18.1 Knowledge Summary — Must Remember\nThe Five Pillars of the Evaluation Specification:\n\n\n\n\n\n\n\n\nPillar\nWhat It Contains\nPurpose\n\n\n\n\nMetrics Catalog\nAll measurable indicators organized by category (Structural, Interface, Data, Workflow, Resilience, Security, Specification)\nDefines what gets measured and how\n\n\nScoring Model\nWeighted aggregation: Metric → Category Score → Overall Score\nTranslates raw metric values into interpretable scores reflecting organizational priorities\n\n\nGate Rules\nHard gates (non-negotiable) and Soft gates (advisory) with pass/fail logic\nEnforces architectural safety constraints — gates override scores\n\n\nReport Schema\nDual-format: Human-readable (narrative) + Machine-readable (JSON/YAML)\nServes both decision-makers and automation pipelines\n\n\nAQL Classification\nAQL-0 to AQL-4 based on metric scores AND gate conditions\nProvides clear, actionable maturity levels for governance decisions\n\n\n\nThe Evaluation Pipeline (the complete flow to remember):\nBlueprint → Metric Computation → Score Aggregation → Gate Validation → AQL Classification → Evaluation Report\nCore Equation (from Chapter 2, now formalized as a spec):\n\nEvaluation = Metrics + Interpretation + Gates\n\nThis specification is versioned (v0.1), making it repeatable, auditable, automatable, and evolvable — the foundation for architecture evaluation as a structured engineering discipline.",
+    "crumbs": [
+      "Capstone — Architecture Evaluation Spec v0.1 Release",
+      "<span class='chapter-number'>26</span>  <span class='chapter-title'>Architecture Evaluation Spec v0.1</span>"
     ]
   }
 ]
